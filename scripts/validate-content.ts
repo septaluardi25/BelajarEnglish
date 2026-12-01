@@ -21,8 +21,8 @@ import {
 } from '../server/utils/grading.js';
 
 function validateAllChapters(): void {
-  // Invariant 2: Tepat 21 bab dengan order 1..21 berurutan
-  assert.equal(ALL_CHAPTERS.length, 21, 'Harus ada tepat 21 bab.');
+  // Invariant 2: Tepat 24 bab dengan order 1..24 berurutan
+  assert.equal(ALL_CHAPTERS.length, 24, 'Harus ada tepat 24 bab.');
 
   const seenSlugs = new Set<string>();
   const seenLessonIds = new Set<string>();
@@ -40,7 +40,7 @@ function validateAllChapters(): void {
     // Invariant 1: Lulus ServerChapterSchema.parse
     const parsed = ServerChapterSchema.parse(chapter);
 
-    // Invariant 2 (lanjutan): Urutan order 1..11 tanpa celah/duplikat
+    // Invariant 2 (lanjutan): Urutan order 1..24 tanpa celah/duplikat
     assert.equal(
       parsed.order,
       expectedOrder,
@@ -98,7 +98,7 @@ function validateAllChapters(): void {
       });
     });
 
-    // Invariant 5 & 6: Tepat 10 soal (Q1-Q6 PG, Q7-Q10 Essay) & question.id unik global
+    // Invariant 5 & 6: Tepat 10 soal pilihan ganda (Q1-Q10) & question.id unik global
     assert.equal(
       parsed.exercises.length,
       10,
@@ -151,7 +151,7 @@ function validateAllChapters(): void {
 
   // Validasi repository summaries & navigasi
   const summaries = getAllChapterSummaries();
-  assert.equal(summaries.length, 21);
+  assert.equal(summaries.length, 24);
   summaries.forEach((summary) => ChapterSummarySchema.parse(summary));
 
   assert.equal(getChapterNavigation('alphabet-greetings').previous, null);
@@ -160,10 +160,14 @@ function validateAllChapters(): void {
   assert.equal(getChapterNavigation('time-dates').next?.slug, 'pronouns');
   assert.equal(getChapterNavigation('singular-plural').next?.slug, 'possessive-imperatives');
   assert.equal(getChapterNavigation('possessive-imperatives').next?.slug, 'demonstratives');
+  assert.equal(getChapterNavigation('simple-past').next?.slug, 'past-continuous');
+  assert.equal(getChapterNavigation('past-continuous').next?.slug, 'wh-questions');
   assert.equal(getChapterNavigation('simple-future').next?.slug, 'present-perfect');
   assert.equal(getChapterNavigation('present-perfect').next?.slug, 'basic-modals');
-  assert.equal(getChapterNavigation('conjunctions').next?.slug, 'daily-expressions');
-  assert.equal(getChapterNavigation('daily-expressions').previous?.slug, 'conjunctions');
+  assert.equal(getChapterNavigation('conjunctions').next?.slug, 'gerund-infinitive');
+  assert.equal(getChapterNavigation('gerund-infinitive').next?.slug, 'conditionals-basic');
+  assert.equal(getChapterNavigation('conditionals-basic').next?.slug, 'daily-expressions');
+  assert.equal(getChapterNavigation('daily-expressions').previous?.slug, 'conditionals-basic');
   assert.equal(getChapterNavigation('daily-expressions').next, null);
 }
 

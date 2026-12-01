@@ -38,6 +38,20 @@ export const bab06SingularPlural: ServerChapter = {
           audioColumns: [1, 2],
         },
         {
+          type: 'example',
+          en: 'I have a book. → I have three books.',
+          id: 'Saya punya sebuah buku. → Saya punya tiga buku.',
+          audioText: 'I have a book. I have three books.',
+          note: 'Pada bentuk jamak, kata sandang "a" dihapus dan kata benda ditambah -s.',
+        },
+        {
+          type: 'example',
+          en: 'The bus is full. → The buses are full.',
+          id: 'Bus itu penuh. → Bus-bus itu penuh.',
+          audioText: 'The bus is full. The buses are full.',
+          note: 'Saat benda menjadi jamak, to be "is" juga ikut berubah menjadi "are".',
+        },
+        {
           type: 'tip',
           variant: 'warning',
           text: 'Tidak semua kata berakhiran f berubah menjadi ves. Contoh: roof → **roofs**, chef → **chefs**.',

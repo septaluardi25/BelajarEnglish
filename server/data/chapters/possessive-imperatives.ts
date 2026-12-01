@@ -75,6 +75,21 @@ export const bab19PossessiveImperatives: ServerChapter = {
         },
         {
           type: 'formula',
+          label: 'Perintah & Larangan dengan Kata Sifat (Be / Don’t be)',
+          pattern: "Be + Kata Sifat!   |   Don't be + Kata Sifat!",
+          examples: [
+            {
+              en: 'Be quiet, please.',
+              id: 'Tolong tenang.',
+            },
+            {
+              en: "Don't be late for class!",
+              id: 'Jangan terlambat masuk kelas!',
+            },
+          ],
+        },
+        {
+          type: 'formula',
           label: 'Ajakan Bersama (Let’s)',
           pattern: "Let's + V1 ...!   |   Let's not + V1 ...",
           examples: [

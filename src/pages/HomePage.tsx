@@ -17,7 +17,7 @@ function buildFeatures(chapterCount: number) {
       icon: 'menu_book',
       title: `Materi Terstruktur ${chapterCount} Bab`,
       description:
-        'Disusun bertahap dari alfabet, angka, waktu, to be, prepositions, 4 tenses inti, hingga perbandingan.',
+        'Disusun bertahap dari alfabet, angka, waktu, to be, 6 tenses inti, kalimat majemuk A2, hingga percakapan sehari-hari.',
       to: '/bab',
       ctaLabel: `Lihat ${chapterCount} Bab`,
     },

@@ -3,9 +3,9 @@
 
 | Atribut | Detail |
 |---|---|
-| **Versi Dokumen** | 1.4 |
+| **Versi Dokumen** | 1.5 |
 | **Status Arsitektur** | **Tanpa Database (Zero-DB)** sesuai `docs/PRD.md` Guardrail #2 |
-| **Lapis 1 (Server)** | Modul TypeScript statis read-only di `server/data/chapters/` (21 bab terurut CEFR A0–A2, 42 materi, 210 soal Pilihan Ganda) & `server/data/verbs.ts` (Kamus Verb 1–2–3, 85 kata kerja) + indeks `Map` di memori |
+| **Lapis 1 (Server)** | Modul TypeScript statis read-only di `server/data/chapters/<slug>.ts` (24 bab terurut CEFR A0 → A1 → A2, 48 materi, 240 soal Pilihan Ganda) & `server/data/verbs.ts` (Kamus Verb 1–2–3, 85 kata kerja) + indeks `Map` di memori |
 | **Lapis 2 (Client)** | Browser `localStorage` melalui Zustand `persist` (kunci: `dasarenglish-progress-v1` — dipertahankan demi backward compatibility) |
 | **Validasi Skema** | `zod` (`shared/schemas.ts`) + script verifikasi otomatis (`scripts/validate-content.ts`) |
 
@@ -155,18 +155,31 @@ Semua file data disimpan di `server/data/chapters/` dan hanya diakses melalui sa
 
 ```text
 server/data/chapters/
-├── index.ts                        # Repository: ALL_CHAPTERS, CHAPTER_BY_SLUG, helper query
-├── bab-01-alphabet-greetings.ts    # export const bab01AlphabetGreetings: ServerChapter
-├── bab-02-numbers.ts               # export const bab02Numbers: ServerChapter
-├── bab-03-pronouns.ts              # export const bab03Pronouns: ServerChapter
-├── bab-04-to-be.ts                 # export const bab04ToBe: ServerChapter
-├── bab-05-articles.ts              # export const bab05Articles: ServerChapter
-├── bab-06-singular-plural.ts       # export const bab06SingularPlural: ServerChapter
-├── bab-07-demonstratives.ts        # export const bab07Demonstratives: ServerChapter
-├── bab-08-simple-present.ts        # export const bab08SimplePresent: ServerChapter
-├── bab-09-present-continuous.ts    # export const bab09PresentContinuous: ServerChapter
-├── bab-10-simple-past.ts           # export const bab10SimplePast: ServerChapter
-└── bab-11-simple-future.ts         # export const bab11SimpleFuture: ServerChapter
+├── index.ts                     # Repository: ALL_CHAPTERS (order 1..24), CHAPTER_BY_SLUG, helper query
+├── alphabet-greetings.ts        # order 1
+├── numbers.ts                   # order 2
+├── time-dates.ts                # order 3
+├── pronouns.ts                  # order 4
+├── to-be.ts                     # order 5
+├── articles.ts                  # order 6
+├── singular-plural.ts           # order 7
+├── possessive-imperatives.ts    # order 8
+├── demonstratives.ts            # order 9
+├── there-is-are.ts              # order 10
+├── prepositions.ts              # order 11
+├── simple-present.ts            # order 12
+├── present-continuous.ts        # order 13
+├── simple-past.ts               # order 14
+├── past-continuous.ts           # order 15 (Track A2)
+├── wh-questions.ts              # order 16
+├── simple-future.ts             # order 17
+├── present-perfect.ts           # order 18
+├── basic-modals.ts              # order 19
+├── adjectives-comparatives.ts   # order 20
+├── conjunctions.ts              # order 21
+├── gerund-infinitive.ts         # order 22 (Track A2)
+├── conditionals-basic.ts        # order 23 (Track A2)
+└── daily-expressions.ts         # order 24
 ```
 
 ### 4.2 Indeks Memori & Fungsi Repository (`server/data/chapters/index.ts`)
@@ -175,13 +188,13 @@ Agar performa pencarian selalu $O(1)$ dan kode route tetap bersih:
 
 | Simbol / Fungsi | Tipe / Return | Kompleksitas | Kegunaan |
 |---|---|---|---|
-| `ALL_CHAPTERS` | `readonly ServerChapter[]` | $O(1)$ akses | Daftar 11 bab terurut permanen (`order: 1..11`) |
+| `ALL_CHAPTERS` | `readonly ServerChapter[]` | $O(1)$ akses | Daftar 24 bab terurut permanen (`order: 1..24`) |
 | `CHAPTER_BY_SLUG` | `ReadonlyMap<string, ServerChapter>` | $O(1)$ lookup | Peta indeks `slug -> ServerChapter` dibangun sekali saat modul dimuat |
-| `getAllChapterSummaries()` | `ChapterSummary[]` | $O(N)$ ($N=11$) | Proyeksi ringan untuk `GET /api/chapters` (menyertakan `lessonIds`) |
+| `getAllChapterSummaries()` | `ChapterSummary[]` | $O(N)$ ($N=24$) | Proyeksi ringan untuk `GET /api/chapters` (menyertakan `lessonIds`) |
 | `getServerChapterBySlug(slug)` | `ServerChapter \| undefined` | $O(1)$ | Mengambil data lengkap bab di server (untuk serialisasi publik & grading) |
 | `getChapterNavigation(slug)` | `{ previous: ChapterNavRef \| null; next: ChapterNavRef \| null }` | $O(1)$ via index | Menghasilkan tautan bab sebelum & sesudah untuk `GET /api/chapters/:slug` |
 
-> **Catatan `ChapterNavRef`:** `{ slug: string; order: number; title: string }`. Untuk Bab 1, `previous: null`. Untuk Bab 11, `next: null`.
+> **Catatan `ChapterNavRef`:** `{ slug: string; order: number; title: string }`. Untuk Bab 1 (`alphabet-greetings`), `previous: null`. Untuk Bab 24 (`daily-expressions`), `next: null`.
 
 ### 4.3 Kamus Data Entitas Server
 
@@ -311,11 +324,11 @@ Script `npm run validate:content` bertindak sebagai *database constraint checker
 
 | No | Invariant Integritas | Dampak Jika Gagal |
 |---:|---|---|
-| 1 | Semua 11 bab lulus `ServerChapterSchema.parse(chapter)` | Build/validasi gagal (exit code 1) |
-| 2 | Jumlah bab tepat 11 dengan `order` berurutan `1..11` tanpa celah/duplikat | Exit code 1 |
+| 1 | Semua 24 bab lulus `ServerChapterSchema.parse(chapter)` | Build/validasi gagal (exit code 1) |
+| 2 | Jumlah bab tepat 24 dengan `order` berurutan `1..24` tanpa celah/duplikat | Exit code 1 |
 | 3 | Setiap `chapter.id === chapter.slug` dan seluruh `slug` unik | Exit code 1 |
 | 4 | Setiap `lesson.id` unik global dan mengikuti pola `<slug>-m<nomor>` | Exit code 1 |
-| 5 | Setiap bab memiliki tepat 10 soal: Q1–Q6 `multiple_choice`, Q7–Q10 `essay` | Exit code 1 |
+| 5 | Setiap bab memiliki tepat 10 soal `multiple_choice` (Q1–Q10) | Exit code 1 |
 | 6 | Setiap `question.id` unik global dan mengikuti pola `<slug>-q<1..10>` | Exit code 1 |
 | 7 | Setiap soal PG punya tepat 4 opsi dengan ID unik `A, B, C, D` dan `correctOptionId` ada di opsi | Exit code 1 |
 | 8 | Setiap `TableBlock` punya jumlah kolom tiap baris sama dengan `headers.length`, dan setiap indeks di `audioColumns` berada dalam rentang `0 .. headers.length - 1` | Exit code 1 |

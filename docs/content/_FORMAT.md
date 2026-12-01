@@ -1,11 +1,10 @@
-# Format File Materi (`docs/content/bab-XX-*.md`)
+# Format File Materi (`docs/content/` & `server/data/chapters/<slug>.ts`)
 
-Dokumen ini menjelaskan format **wajib** untuk setiap file materi bab.
-Setiap file materi nanti dipindahkan (ditranskripsi) **apa adanya** ke file TypeScript
-`server/data/chapters/bab-XX-<slug>.ts` sesuai skema di `docs/PRD.md` (bagian "Model Data").
+> **Catatan Single Source of Truth (Update Kurikulum 24 Bab):**  
+> Mulai versi kurikulum 24 bab (CEFR A0 → A2), seluruh berkas TypeScript di `server/data/chapters/<slug>.ts` (tanpa prefiks nomor file agar bebas konflik saat reorder) bersama urutan resmi pada `server/data/chapters/index.ts` adalah **single source of truth** aplikasi. Berkas markdown di `docs/content/bab-01-*.md` s.d. `bab-11-*.md` disimpan sebagai arsip draf awal materi v1. Seluruh 24 bab kini memakai format **10 soal Pilihan Ganda (`multiple_choice`)** per bab.
 
-> Jangan mengubah isi kalimat saat memindahkan ke kode. Kalau menemukan kesalahan,
-> laporkan dulu, jangan diperbaiki diam-diam.
+Dokumen ini menjelaskan format penulisan blok materi dan aturan pedagogis untuk setiap bab.
+Setiap bab disimpan di `server/data/chapters/<slug>.ts` sesuai skema di `docs/PRD.md` (bagian "Model Data").
 
 ---
 

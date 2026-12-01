@@ -56,6 +56,10 @@ export const bab07Demonstratives: ServerChapter = {
       title: 'Bertanya dan Memperkenalkan',
       blocks: [
         {
+          type: 'paragraph',
+          text: '**This, that, these, those** bisa berdiri sendiri (**This is a pen**) atau langsung diikuti kata benda (**This pen is blue**). Di bawah ini contoh penggunaannya untuk bertanya, menyangkal, dan memperkenalkan orang.',
+        },
+        {
           type: 'example',
           en: "What is this? It's a pen.",
           id: 'Apa ini? Ini sebuah pulpen.',
@@ -69,6 +73,12 @@ export const bab07Demonstratives: ServerChapter = {
         },
         {
           type: 'example',
+          en: "This isn't my umbrella, and those aren't my shoes.",
+          id: 'Ini bukan payung saya, dan itu bukan sepatu saya.',
+          note: 'Untuk bentuk negatif cukup tambahkan not (isn\'t / aren\'t).',
+        },
+        {
+          type: 'example',
           en: 'This is my friend, Dina.',
           id: 'Ini temanku, Dina.',
           note: '"This is ..." dipakai untuk memperkenalkan orang yang ada di dekat kita.',
@@ -78,6 +88,11 @@ export const bab07Demonstratives: ServerChapter = {
           en: 'Hello, this is Budi.',
           id: 'Halo, ini Budi (yang berbicara).',
           note: 'Di telepon, kita memperkenalkan diri dengan "This is ...".',
+        },
+        {
+          type: 'tip',
+          variant: 'info',
+          text: 'Bandingkan: **This is a good book.** (this berdiri sendiri sebagai subjek) vs **This book is good.** (this menjelaskan kata benda "book"). Keduanya benar!',
         },
       ],
     },

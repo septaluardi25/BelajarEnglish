@@ -52,7 +52,7 @@ Setiap response error (`4xx` / `5xx`) wajib mengembalikan struktur JSON yang kon
 |---:|---|---|---|
 | `400` | `VALIDATION_ERROR` | Body `POST /check` tidak lolos `CheckQuizRequestSchema` | Tampilkan `toast.error(err.message)` |
 | `400` | `INVALID_JSON` | Body request bukan JSON valid (syntax error saat parsing) | Tampilkan `toast.error('Format data tidak valid.')` |
-| `404` | `CHAPTER_NOT_FOUND` | Parameter `:slug` tidak cocok dengan salah satu dari 11 bab | Tampilkan halaman/komponen `NotFound` dengan tombol ke `/bab` |
+| `404` | `CHAPTER_NOT_FOUND` | Parameter `:slug` tidak cocok dengan salah satu dari 24 bab | Tampilkan halaman/komponen `NotFound` dengan tombol ke `/bab` |
 | `404` | `NOT_FOUND` | Path `/api/...` tidak terdaftar | Log di dev / tampilkan `ErrorState` |
 | `413` | `PAYLOAD_TOO_LARGE` | Request body melebihi batas `50kb` | Tampilkan `toast.error('Data yang dikirim terlalu besar.')` |
 | `500` | `INTERNAL_SERVER_ERROR` | Kesalahan internal tak terduga di server | Tampilkan `ErrorState` dengan tombol "Coba Lagi" atau `toast.error` |
@@ -63,11 +63,11 @@ Setiap response error (`4xx` / `5xx`) wajib mengembalikan struktur JSON yang kon
 
 | Method | Endpoint | Tujuan | Cache |
 |---|---|---|---|
-| `GET` | `/api/health` | Cek status kesehatan backend & jumlah bab termuat | `no-store` |
-| `GET` | `/api/verbs` | Ambil daftar 61 kata kerja Kamus Verb 1, 2, 3 (`VerbEntry[]`) | `max-age=300` |
-| `GET` | `/api/chapters` | Ambil daftar ringkasan seluruh 11 bab terurut (`order` 1..11) | `public, max-age=300` |
-| `GET` | `/api/chapters/:slug` | Ambil detail materi bab + 10 soal **tanpa kunci jawaban** + navigasi prev/next | `public, max-age=300` |
-| `POST` | `/api/chapters/:slug/check` | Nilai 10 jawaban (PG & Essay) di server dan kembalikan skor + pembahasan | `no-store` |
+| `GET` | `/api/health` | Cek status kesehatan backend & jumlah bab termuat (`24`) | `no-store` |
+| `GET` | `/api/verbs` | Ambil daftar 85 kata kerja Kamus Verb 1, 2, 3 (`VerbEntry[]`) | `max-age=300` |
+| `GET` | `/api/chapters` | Ambil daftar ringkasan seluruh 24 bab terurut (`order` 1..24) | `public, max-age=300` |
+| `GET` | `/api/chapters/:slug` | Ambil detail materi bab + 10 soal PG **tanpa kunci jawaban** + navigasi prev/next | `public, max-age=300` |
+| `POST` | `/api/chapters/:slug/check` | Nilai 10 jawaban pilihan ganda di server dan kembalikan skor + pembahasan | `no-store` |
 
 ---
 
@@ -75,14 +75,14 @@ Setiap response error (`4xx` / `5xx`) wajib mengembalikan struktur JSON yang kon
 
 ### 4.1 `GET /api/health`
 
-Memeriksa apakah Express server hidup dan seluruh 11 bab berhasil dimuat.
+Memeriksa apakah Express server hidup dan seluruh 24 bab berhasil dimuat.
 
 - **Parameters:** Tidak ada.
 - **Response `200 OK`:**
   ```json
   {
     "status": "ok",
-    "chapterCount": 11
+    "chapterCount": 24
   }
   ```
 - **Contoh Uji (PowerShell & curl):**
@@ -97,7 +97,7 @@ Memeriksa apakah Express server hidup dan seluruh 11 bab berhasil dimuat.
 
 ### 4.2 `GET /api/chapters`
 
-Mengambil daftar ringkasan seluruh 11 bab yang selalu terurut berdasarkan `order` (`1` sampai `11`). Dipakai pada **Beranda (`/`)** dan **Daftar Bab (`/bab`)**.
+Mengambil daftar ringkasan seluruh 24 bab yang selalu terurut berdasarkan `order` (`1` sampai `24`). Dipakai pada **Beranda (`/`)** dan **Daftar Bab (`/bab`)**.
 
 - **Parameters:** Tidak ada.
 - **Response `200 OK`:**
@@ -145,8 +145,8 @@ Mengambil daftar ringkasan seluruh 11 bab yang selalu terurut berdasarkan `order
 Mengambil konten lengkap satu bab (seluruh sub-materi, blok konten, 10 soal publik **tanpa kunci jawaban**, dan daftar sumber) beserta informasi navigasi bab sebelum dan sesudahnya. Dipakai pada **Halaman Materi (`/bab/:slug`)** dan **Halaman Latihan (`/bab/:slug/latihan`)**.
 
 - **Path Parameter:**
-  - `slug` (`string`, wajib) — salah satu dari 21 slug valid (terurut sesuai alur belajar CEFR A0–A2):
-    `alphabet-greetings`, `numbers`, `time-dates`, `pronouns`, `to-be`, `articles`, `singular-plural`, `possessive-imperatives`, `demonstratives`, `there-is-are`, `prepositions`, `simple-present`, `present-continuous`, `simple-past`, `wh-questions`, `simple-future`, `present-perfect`, `basic-modals`, `adjectives-comparatives`, `conjunctions`, `daily-expressions`.
+  - `slug` (`string`, wajib) — salah satu dari 24 slug valid (terurut sesuai alur belajar CEFR A0 → A1 → A2):
+    `alphabet-greetings`, `numbers`, `time-dates`, `pronouns`, `to-be`, `articles`, `singular-plural`, `possessive-imperatives`, `demonstratives`, `there-is-are`, `prepositions`, `simple-present`, `present-continuous`, `simple-past`, `past-continuous`, `wh-questions`, `simple-future`, `present-perfect`, `basic-modals`, `adjectives-comparatives`, `conjunctions`, `gerund-infinitive`, `conditionals-basic`, `daily-expressions`.
 
 - **Response `200 OK`:**
   ```json
@@ -424,15 +424,15 @@ Menilai jawaban latihan (6 pilihan ganda + 4 essay) di server menggunakan fungsi
 
 ---
 
-## 6. Checklist Smoke Test API (QA Fase 3)
+## 6. Checklist Smoke Test API (QA Kurikulum 24 Bab)
 
 Backend dinyatakan selesai apabila seluruh 8 pengujian berikut lulus:
 
-- [ ] `GET /api/health` mengembalikan `200` dengan `chapterCount: 11`.
-- [ ] `GET /api/chapters` mengembalikan `200`, tepat 11 bab berurutan (`order: 1..11`), dan setiap item memiliki `lessonIds`.
-- [ ] `GET /api/chapters/pronouns` mengembalikan `200` lengkap dengan `navigation.previous.slug === "numbers"` dan `navigation.next.slug === "to-be"`.
-- [ ] `GET /api/chapters/alphabet-greetings` memiliki `navigation.previous === null`, dan `GET /api/chapters/simple-future` memiliki `navigation.next === null`.
-- [ ] Response `GET /api/chapters/:slug` untuk seluruh 11 bab **tidak mengandung** string `correctOptionId`, `acceptedAnswers`, `sampleAnswer`, maupun `explanation`.
-- [ ] `GET /api/chapters/bab-ngawur` mengembalikan `404` dengan `error.code === "CHAPTER_NOT_FOUND"`, dan `GET /api/tidak-ada` mengembalikan `404` dengan `error.code === "NOT_FOUND"`.
-- [ ] `POST /api/chapters/pronouns/check` dengan 10 jawaban benar (termasuk variasi kapitalisasi, tanda baca, dan apostrof miring `’`) mengembalikan `200`, `score: 10`, `percentage: 100`, `passed: true`.
-- [ ] `POST /api/chapters/pronouns/check` dengan body `{}` mengembalikan `400` (`VALIDATION_ERROR`), dan body JSON rusak `{` mengembalikan `400` (`INVALID_JSON`) bukan HTML stack trace.
+- [x] `GET /api/health` mengembalikan `200` dengan `chapterCount: 24`.
+- [x] `GET /api/chapters` mengembalikan `200`, tepat 24 bab berurutan (`order: 1..24`), dan setiap item memiliki `lessonIds`.
+- [x] `GET /api/chapters/pronouns` mengembalikan `200` lengkap dengan `navigation.previous.slug === "time-dates"` dan `navigation.next.slug === "to-be"`.
+- [x] `GET /api/chapters/alphabet-greetings` memiliki `navigation.previous === null`, dan `GET /api/chapters/daily-expressions` memiliki `navigation.next === null`.
+- [x] Response `GET /api/chapters/:slug` untuk seluruh 24 bab **tidak mengandung** string `correctOptionId`, `acceptedAnswers`, `sampleAnswer`, maupun `explanation`.
+- [x] `GET /api/chapters/bab-ngawur` mengembalikan `404` dengan `error.code === "CHAPTER_NOT_FOUND"`, dan `GET /api/tidak-ada` mengembalikan `404` dengan `error.code === "NOT_FOUND"`.
+- [x] `POST /api/chapters/pronouns/check` dengan 10 jawaban Pilihan Ganda benar mengembalikan `200`, `score: 10`, `percentage: 100`, `passed: true`.
+- [x] `POST /api/chapters/pronouns/check` dengan body `{}` mengembalikan `400` (`VALIDATION_ERROR`), dan body JSON rusak `{` mengembalikan `400` (`INVALID_JSON`) bukan HTML stack trace.

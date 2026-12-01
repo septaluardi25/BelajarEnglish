@@ -3,7 +3,7 @@ import type { ServerChapter } from '../../../shared/schemas.js';
 export const bab11SimpleFuture: ServerChapter = {
   id: 'simple-future',
   slug: 'simple-future',
-  order: 16,
+  order: 17,
   title: 'Simple Future Tense',
   titleEn: 'Simple Future Tense',
   estimatedMinutes: 25,
@@ -65,6 +65,7 @@ export const bab11SimpleFuture: ServerChapter = {
           type: 'example',
           en: "Yes, I will. / No, I won't.",
           id: 'Ya, saya mau. / Tidak, saya tidak akan.',
+          audioText: "Yes, I will. No, I won't.",
         },
         {
           type: 'tip',

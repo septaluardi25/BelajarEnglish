@@ -49,11 +49,14 @@ function useIsDesktop(): boolean {
   return isDesktop;
 }
 
+const PAGE_SIZE = 20;
+
 export function VerbDictionaryPage() {
   const isDesktop = useIsDesktop();
   const [search, setSearch] = useState('');
   const [typeFilter, setTypeFilter] = useState<TypeFilter>('all');
   const [patternFilter, setPatternFilter] = useState<PatternFilter>('all');
+  const [visibleLimit, setVisibleLimit] = useState(PAGE_SIZE);
 
   const { data: verbs, isLoading, isError, error, refetch } = useVerbs();
 
@@ -92,6 +95,13 @@ export function VerbDictionaryPage() {
     });
   }, [verbs, search, typeFilter, patternFilter]);
 
+  const isSearching = search.trim().length > 0;
+  const visibleVerbs = useMemo(
+    () => (isSearching ? filteredVerbs : filteredVerbs.slice(0, visibleLimit)),
+    [filteredVerbs, isSearching, visibleLimit]
+  );
+  const remainingCount = filteredVerbs.length - visibleVerbs.length;
+
   if (isLoading) {
     return <LoadingState message="Memuat kamus kata kerja..." cards={6} />;
   }
@@ -109,15 +119,22 @@ export function VerbDictionaryPage() {
 
   const handleTypeChange = (nextType: TypeFilter) => {
     setTypeFilter(nextType);
+    setVisibleLimit(PAGE_SIZE);
     if (nextType !== 'irregular') {
       setPatternFilter('all');
     }
+  };
+
+  const handlePatternChange = (nextPattern: PatternFilter) => {
+    setPatternFilter(nextPattern);
+    setVisibleLimit(PAGE_SIZE);
   };
 
   const resetFilters = () => {
     setSearch('');
     setTypeFilter('all');
     setPatternFilter('all');
+    setVisibleLimit(PAGE_SIZE);
   };
 
   return (
@@ -248,7 +265,8 @@ export function VerbDictionaryPage() {
             </div>
 
             <p className="text-xs font-semibold text-ink-500 tabular-nums">
-              Menampilkan {filteredVerbs.length} dari {counts.total} kata kerja
+              Menampilkan {visibleVerbs.length} dari {filteredVerbs.length}{' '}
+              kata kerja
             </p>
           </div>
 
@@ -274,7 +292,7 @@ export function VerbDictionaryPage() {
                     key={pat.id}
                     type="button"
                     aria-pressed={active}
-                    onClick={() => setPatternFilter(pat.id)}
+                    onClick={() => handlePatternChange(pat.id)}
                     className={`inline-flex min-h-[36px] items-center rounded-full px-3 py-1 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600 ${
                       active
                         ? 'border border-pink-600 bg-pink-100 text-pink-800'
@@ -313,7 +331,7 @@ export function VerbDictionaryPage() {
         ) : !isDesktop ? (
           /* Mobile Card Layout (< 768px) — Mounts only on mobile */
           <div className="flex flex-col gap-3">
-            {filteredVerbs.map((verb) => (
+            {visibleVerbs.map((verb) => (
               <article
                 key={verb.id}
                 className="flex flex-col gap-3 rounded-2xl border border-border bg-surface p-4 shadow-[0_2px_6px_rgba(219,39,119,0.05)]"
@@ -441,7 +459,7 @@ export function VerbDictionaryPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
-                {filteredVerbs.map((verb) => (
+                {visibleVerbs.map((verb) => (
                   <tr
                     key={verb.id}
                     className="transition-colors duration-150 hover:bg-canvas"
@@ -523,6 +541,29 @@ export function VerbDictionaryPage() {
             </table>
           </div>
         )}
+
+        {remainingCount > 0 ? (
+          <div className="flex flex-col items-center justify-center gap-3 pt-2 sm:flex-row">
+            <button
+              type="button"
+              onClick={() => setVisibleLimit((prev) => prev + PAGE_SIZE)}
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-pink-600 px-5 py-2.5 text-sm font-semibold text-white shadow-[0_4px_12px_rgba(219,39,119,0.2)] transition-colors hover:bg-pink-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600 sm:w-auto"
+            >
+              <Icon name="expand_more" className="text-[18px]" />
+              <span>
+                Tampilkan {Math.min(PAGE_SIZE, remainingCount)} Berikutnya
+                (tersisa {remainingCount})
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setVisibleLimit(filteredVerbs.length)}
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-border bg-surface px-5 py-2.5 text-sm font-semibold text-ink-900 transition-colors hover:border-pink-400 hover:bg-pink-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600 sm:w-auto"
+            >
+              <span>Tampilkan Semua ({filteredVerbs.length})</span>
+            </button>
+          </div>
+        ) : null}
       </section>
     </div>
   );

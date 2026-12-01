@@ -150,6 +150,7 @@ export const bab08SimplePresent: ServerChapter = {
           type: 'example',
           en: "Yes, I do. / No, she doesn't.",
           id: 'Ya, (saya berbicara bahasa Inggris). / Tidak, (dia tidak tinggal di sini).',
+          audioText: "Yes, I do. No, she doesn't.",
         },
         {
           type: 'heading',

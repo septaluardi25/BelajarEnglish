@@ -3,7 +3,7 @@ import type { ServerChapter } from '../../../shared/schemas.js';
 export const bab18PresentPerfect: ServerChapter = {
   id: 'present-perfect',
   slug: 'present-perfect',
-  order: 17,
+  order: 18,
   title: 'Present Perfect Tense',
   titleEn: 'Present Perfect Tense (have / has + V3)',
   description:
@@ -47,6 +47,37 @@ export const bab18PresentPerfect: ServerChapter = {
               id: 'Apakah kamu pernah mencoba sushi?',
             },
           ],
+        },
+        {
+          type: 'table',
+          caption: 'Simple Past vs Present Perfect',
+          headers: ['Tense', 'Fokus Waktu', 'Contoh'],
+          rows: [
+            ['Simple Past (V2)', 'Waktu lampau spesifik & sudah selesai', 'I visited Bali last year.'],
+            ['Present Perfect (have/has + V3)', 'Pengalaman / hasil terasa sekarang (tanpa waktu spesifik)', 'I have visited Bali twice.'],
+          ],
+          audioColumns: [2],
+        },
+        {
+          type: 'table',
+          caption: '8 kata kerja tak beraturan (V1 – V2 – V3) yang sering dipakai',
+          headers: ['V1', 'V2', 'V3 (Past Participle)', 'Arti'],
+          rows: [
+            ['be', 'was / were', 'been', 'menjadi / berada'],
+            ['go', 'went', 'gone', 'pergi'],
+            ['eat', 'ate', 'eaten', 'makan'],
+            ['see', 'saw', 'seen', 'melihat'],
+            ['do', 'did', 'done', 'melakukan'],
+            ['write', 'wrote', 'written', 'menulis'],
+            ['take', 'took', 'taken', 'mengambil'],
+            ['buy', 'bought', 'bought', 'membeli'],
+          ],
+          audioColumns: [0, 1, 2],
+        },
+        {
+          type: 'tip',
+          variant: 'info',
+          text: 'Untuk pengalaman hidup, gunakan **ever** (pernah) di kalimat tanya (**Have you ever been to Japan?**) dan **never** (tidak pernah) di kalimat positif (**I have never been to Japan.** — tanpa "not").',
         },
         {
           type: 'tip',

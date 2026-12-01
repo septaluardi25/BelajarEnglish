@@ -3,27 +3,30 @@ import type {
   ChapterSummary,
   ServerChapter,
 } from '../../../shared/schemas.js';
-import { bab01AlphabetGreetings } from './bab-01-alphabet-greetings.js';
-import { bab02Numbers } from './bab-02-numbers.js';
-import { bab03Pronouns } from './bab-03-pronouns.js';
-import { bab04ToBe } from './bab-04-to-be.js';
-import { bab05Articles } from './bab-05-articles.js';
-import { bab06SingularPlural } from './bab-06-singular-plural.js';
-import { bab07Demonstratives } from './bab-07-demonstratives.js';
-import { bab08SimplePresent } from './bab-08-simple-present.js';
-import { bab09PresentContinuous } from './bab-09-present-continuous.js';
-import { bab10SimplePast } from './bab-10-simple-past.js';
-import { bab11SimpleFuture } from './bab-11-simple-future.js';
-import { bab12Prepositions } from './bab-12-prepositions.js';
-import { bab13WhQuestions } from './bab-13-wh-questions.js';
-import { bab14ThereIsAre } from './bab-14-there-is-are.js';
-import { bab15BasicModals } from './bab-15-basic-modals.js';
-import { bab16TimeDates } from './bab-16-time-dates.js';
-import { bab17AdjectivesComparatives } from './bab-17-adjectives-comparatives.js';
-import { bab18PresentPerfect } from './bab-18-present-perfect.js';
-import { bab19PossessiveImperatives } from './bab-19-possessive-imperatives.js';
-import { bab20Conjunctions } from './bab-20-conjunctions.js';
-import { bab21DailyExpressions } from './bab-21-daily-expressions.js';
+import { bab01AlphabetGreetings } from './alphabet-greetings.js';
+import { bab02Numbers } from './numbers.js';
+import { bab16TimeDates } from './time-dates.js';
+import { bab03Pronouns } from './pronouns.js';
+import { bab04ToBe } from './to-be.js';
+import { bab05Articles } from './articles.js';
+import { bab06SingularPlural } from './singular-plural.js';
+import { bab19PossessiveImperatives } from './possessive-imperatives.js';
+import { bab07Demonstratives } from './demonstratives.js';
+import { bab14ThereIsAre } from './there-is-are.js';
+import { bab12Prepositions } from './prepositions.js';
+import { bab08SimplePresent } from './simple-present.js';
+import { bab09PresentContinuous } from './present-continuous.js';
+import { bab10SimplePast } from './simple-past.js';
+import { babPastContinuous } from './past-continuous.js';
+import { bab13WhQuestions } from './wh-questions.js';
+import { bab11SimpleFuture } from './simple-future.js';
+import { bab18PresentPerfect } from './present-perfect.js';
+import { bab15BasicModals } from './basic-modals.js';
+import { bab17AdjectivesComparatives } from './adjectives-comparatives.js';
+import { bab20Conjunctions } from './conjunctions.js';
+import { babGerundInfinitive } from './gerund-infinitive.js';
+import { babConditionalsBasic } from './conditionals-basic.js';
+import { bab21DailyExpressions } from './daily-expressions.js';
 
 export const ALL_CHAPTERS: readonly ServerChapter[] = [
   // Fase 1: Fondasi Dasar (01 - 04)
@@ -39,17 +42,20 @@ export const ALL_CHAPTERS: readonly ServerChapter[] = [
   bab07Demonstratives,
   bab14ThereIsAre,
   bab12Prepositions,
-  // Fase 3: 5 Tenses Inti & Bertanya (12 - 17)
+  // Fase 3: 6 Tenses Inti & Bertanya (12 - 18)
   bab08SimplePresent,
   bab09PresentContinuous,
   bab10SimplePast,
+  babPastContinuous,
   bab13WhQuestions,
   bab11SimpleFuture,
   bab18PresentPerfect,
-  // Fase 4: Ekspresi, Kalimat Majemuk & Percakapan Nyata (18 - 21)
+  // Fase 4: Ekspresi, Kalimat Kompleks & Percakapan Nyata (19 - 24)
   bab15BasicModals,
   bab17AdjectivesComparatives,
   bab20Conjunctions,
+  babGerundInfinitive,
+  babConditionalsBasic,
   bab21DailyExpressions,
 ];
 

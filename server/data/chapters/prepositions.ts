@@ -71,6 +71,9 @@ export const bab12Prepositions: ServerChapter = {
             ['next to', 'di sebelah', 'next to the bank'],
             ['between', 'di antara (dua benda)', 'between the book and the pen'],
             ['behind', 'di belakang', 'behind the door'],
+            ['in front of', 'di depan', 'in front of the school'],
+            ['above', 'di atas (tidak menempel)', 'above the sofa'],
+            ['opposite / across from', 'di seberang', 'opposite the market'],
           ],
           audioColumns: [0, 2],
         },
@@ -92,7 +95,7 @@ export const bab12Prepositions: ServerChapter = {
         {
           type: 'tip',
           variant: 'info',
-          text: 'Untuk nama kota atau negara selalu gunakan **in** (**in Indonesia**, **in Surabaya**), bukan "at Jakarta" atau "on Indonesia".',
+          text: 'Untuk nama kota atau negara selalu gunakan **in** (**in Indonesia**, **in Surabaya**). Untuk gedung/bangunan: **at** menekankan lokasinya (*I am at the hospital* = di area rumah sakit), sedangkan **in** menekankan berada di dalam ruangan (*inside*).',
         },
       ],
     },

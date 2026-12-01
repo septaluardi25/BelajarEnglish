@@ -3,7 +3,7 @@ import type { ServerChapter } from '../../../shared/schemas.js';
 export const bab17AdjectivesComparatives: ServerChapter = {
   id: 'adjectives-comparatives',
   slug: 'adjectives-comparatives',
-  order: 19,
+  order: 20,
   title: 'Kata Sifat & Perbandingan',
   titleEn: 'Adjectives, Comparatives & Adverbs of Frequency',
   description:
@@ -44,7 +44,9 @@ export const bab17AdjectivesComparatives: ServerChapter = {
           rows: [
             ['always', '100%', 'selalu', 'I always brush my teeth.'],
             ['usually', '80%', 'biasanya', 'She usually wakes up at 6.'],
+            ['often', '70%', 'sering', 'They often play football on Sundays.'],
             ['sometimes', '50%', 'kadang-kadang', 'We sometimes eat out.'],
+            ['rarely', '15%', 'jarang', 'He rarely watches TV.'],
             ['never', '0%', 'tidak pernah', 'He never drinks coffee.'],
           ],
           audioColumns: [0, 3],
@@ -78,6 +80,11 @@ export const bab17AdjectivesComparatives: ServerChapter = {
           audioColumns: [1, 2, 3],
         },
         {
+          type: 'tip',
+          variant: 'info',
+          text: 'Aturan ejaan CVC: kata sifat 1 suku kata berpola **konsonan-vokal-konsonan** menggandakan huruf akhirnya sebelum **-er / -est**. Contoh: **big → bigger → the biggest**, **hot → hotter → the hottest**.',
+        },
+        {
           type: 'example',
           en: 'Andi is taller than Budi.',
           id: 'Andi lebih tinggi daripada Budi.',
@@ -91,6 +98,12 @@ export const bab17AdjectivesComparatives: ServerChapter = {
           type: 'example',
           en: 'She is the best student in our class.',
           id: 'Dia adalah siswa terbaik di kelas kami.',
+        },
+        {
+          type: 'example',
+          en: 'This bag is as heavy as your bag.',
+          id: 'Tas ini sama beratnya dengan tasmu.',
+          note: 'Untuk perbandingan setara ("sama ... dengan"), gunakan pola: as + kata sifat + as.',
         },
         {
           type: 'tip',

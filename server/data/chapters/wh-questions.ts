@@ -3,7 +3,7 @@ import type { ServerChapter } from '../../../shared/schemas.js';
 export const bab13WhQuestions: ServerChapter = {
   id: 'wh-questions',
   slug: 'wh-questions',
-  order: 15,
+  order: 16,
   title: 'Kata Tanya (WH-Questions)',
   titleEn: 'WH-Questions: What, Where, When, Who, Why, How',
   description:
@@ -27,11 +27,30 @@ export const bab13WhQuestions: ServerChapter = {
             ['Where', 'Di mana / Ke mana', 'Tempat / lokasi', 'Where do you live?'],
             ['When', 'Kapan', 'Waktu', 'When is your birthday?'],
             ['Who', 'Siapa', 'Orang', 'Who is that teacher?'],
+            ['Whose', 'Milik siapa', 'Kepemilikan', 'Whose bag is this?'],
+            ['Which', 'Yang mana', 'Pilihan terbatas', 'Which color do you like?'],
             ['Why', 'Mengapa / Kenapa', 'Alasan (dijawab dengan because)', 'Why are you late?'],
             ['How', 'Bagaimana', 'Cara, kondisi, usia, jumlah', 'How are you?'],
             ['How many / How much', 'Berapa banyak', 'Jumlah benda / harga', 'How much is this?'],
           ],
           audioColumns: [0, 3],
+        },
+        {
+          type: 'tip',
+          variant: 'info',
+          text: '**How many** dipakai untuk benda yang **bisa dihitung** (jamak), sedangkan **How much** dipakai untuk benda **tidak bisa dihitung** atau menanyakan **harga**.',
+        },
+        {
+          type: 'example',
+          en: 'How many books do you have?',
+          id: 'Berapa banyak buku yang kamu punya?',
+          note: '"books" bisa dihitung (jamak) → pakai How many.',
+        },
+        {
+          type: 'example',
+          en: 'How much water do you drink every day?',
+          id: 'Berapa banyak air yang kamu minum setiap hari?',
+          note: '"water" tidak bisa dihitung → pakai How much.',
         },
         {
           type: 'example',
@@ -91,6 +110,11 @@ export const bab13WhQuestions: ServerChapter = {
           type: 'tip',
           variant: 'warning',
           text: 'Setelah **does** atau **did**, kata kerja selalu kembali ke **V1**! Salah: *"Where does he lives?"* atau *"What did you ate?"*. Benar: **Where does he live?** dan **What did you eat?**.',
+        },
+        {
+          type: 'tip',
+          variant: 'warning',
+          text: '**Pengecualian Subject Question:** Jika **Who** menanyakan **pelaku (subjek)**, jangan memakai *do/does/did* — langsung ikuti kata kerja! Contoh: **Who called you?** (Siapa yang meneleponmu?), bukan *"Who did call you?"*.',
         },
       ],
     },

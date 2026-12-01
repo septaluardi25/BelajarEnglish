@@ -3,7 +3,7 @@ import type { ServerChapter } from '../../../shared/schemas.js';
 export const bab15BasicModals: ServerChapter = {
   id: 'basic-modals',
   slug: 'basic-modals',
-  order: 18,
+  order: 19,
   title: 'Kata Kerja Bantu Dasar',
   titleEn: 'Basic Modals: can, must, should',
   description:
@@ -36,6 +36,26 @@ export const bab15BasicModals: ServerChapter = {
               id: 'Bisakah kamu membantu saya membuka kotak ini?',
             },
           ],
+        },
+        {
+          type: 'formula',
+          label: 'Kalimat tanya & jawaban singkat',
+          pattern: 'Can / Should + Subjek + V1 ...?  →  Yes, Subjek + can/should. / No, Subjek + can’t/shouldn’t.',
+          examples: [
+            {
+              en: 'Can she speak English? Yes, she can.',
+              id: 'Bisakah dia berbahasa Inggris? Ya, dia bisa.',
+            },
+            {
+              en: 'Should we wait here? No, we should go now.',
+              id: 'Sebaiknya kita menunggu di sini? Tidak, kita sebaiknya pergi sekarang.',
+            },
+          ],
+        },
+        {
+          type: 'tip',
+          variant: 'info',
+          text: 'Ingin meminta tolong dengan **lebih sopan** kepada orang yang baru dikenal? Ganti **Can you ...?** menjadi **Could you ...?** (misalnya: **Could you open the window, please?**).',
         },
         {
           type: 'tip',
@@ -78,6 +98,11 @@ export const bab15BasicModals: ServerChapter = {
           type: 'example',
           en: "You shouldn't stay up too late before an exam.",
           id: 'Kamu sebaiknya tidak begadang terlalu malam sebelum ujian.',
+        },
+        {
+          type: 'tip',
+          variant: 'warning',
+          text: 'Bedakan **mustn\'t** (dilarang keras: *You mustn\'t smoke here.*) dengan **don\'t have to** (tidak wajib / boleh memilih: *You don\'t have to come early.*).',
         },
         {
           type: 'tip',

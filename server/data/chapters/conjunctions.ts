@@ -3,7 +3,7 @@ import type { ServerChapter } from '../../../shared/schemas.js';
 export const bab20Conjunctions: ServerChapter = {
   id: 'conjunctions',
   slug: 'conjunctions',
-  order: 20,
+  order: 21,
   title: 'Kata Penghubung Dasar',
   titleEn: 'Conjunctions: and, but, or, because, so',
   description:
@@ -63,6 +63,17 @@ export const bab20Conjunctions: ServerChapter = {
               id: 'Hujan turun, jadi saya tinggal di rumah.',
             },
           ],
+        },
+        {
+          type: 'example',
+          en: 'Because it rained, I stayed at home.',
+          id: 'Karena hujan turun, saya tinggal di rumah.',
+          note: 'Jika "Because" diletakkan di awal kalimat, beri tanda koma sebelum klausa akibatnya.',
+        },
+        {
+          type: 'tip',
+          variant: 'info',
+          text: 'Tips tanda baca: saat menghubungkan **dua kalimat lengkap** (masing-masing punya subjek + kata kerja), letakkan tanda **koma** sebelum **but** dan **so** (contoh: *It was late, so we went home.*).',
         },
         {
           type: 'tip',

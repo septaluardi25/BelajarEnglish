@@ -85,6 +85,7 @@ export const bab09PresentContinuous: ServerChapter = {
           type: 'example',
           en: "Yes, I am. / No, he isn't.",
           id: 'Ya, (saya sedang belajar). / Tidak, (dia tidak sedang memasak).',
+          audioText: "Yes, I am. No, he isn't.",
         },
         {
           type: 'tip',

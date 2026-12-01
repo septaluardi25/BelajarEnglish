@@ -56,6 +56,11 @@ export const bab16TimeDates: ServerChapter = {
         {
           type: 'tip',
           variant: 'info',
+          text: 'Format tanggal **US** menaruh bulan dulu (**August 17th**), sedangkan **UK** menaruh tanggal dulu (**17th August**). Untuk membaca **tahun**, biasanya dibagi dua angka: **1998** = *nineteen ninety-eight*, **2026** = *twenty twenty-six*.',
+        },
+        {
+          type: 'tip',
+          variant: 'info',
           text: 'Perhatikan ejaan dan pengucapan **Wednesday** — huruf "d" pertama tidak diucapkan (dibaca "wenz-dei").',
         },
       ],
@@ -66,7 +71,7 @@ export const bab16TimeDates: ServerChapter = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Ada dua cara membaca jam: cara digital yang paling mudah (misalnya **7:15 = seven fifteen**) dan cara tradisional dengan **o’clock**, **past** (lewat), dan **to** (kurang).',
+          text: 'Ada dua cara membaca jam: cara digital yang paling mudah (misalnya **7:15 = seven fifteen**) dan cara tradisional dengan **o’clock**, **past** (untuk menit **01–30** = lewat), dan **to** (untuk menit **31–59** = kurang menuju jam berikutnya).',
         },
         {
           type: 'table',
@@ -85,6 +90,12 @@ export const bab16TimeDates: ServerChapter = {
           type: 'example',
           en: "What time is it? — It's half past seven.",
           id: 'Jam berapa sekarang? — Jam setengah delapan (07.30).',
+        },
+        {
+          type: 'example',
+          en: 'School starts at 7:00 a.m., and dinner is at 8:00 p.m.',
+          id: 'Sekolah mulai pukul 07.00 pagi, dan makan malam pukul 08.00 malam.',
+          audioText: 'School starts at seven a.m., and dinner is at eight p.m.',
         },
         {
           type: 'tip',

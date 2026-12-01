@@ -1,37 +1,35 @@
-# ISSUE.md — Audit Putaran 3: Code Review, Debugging, Keamanan, Pengurutan 17 Bab & Saran Materi (Polkadot)
+# ISSUE.md — Audit Putaran 4 & Ekspansi Kurikulum 24 Bab (Polkadot)
 
-**Tanggal Audit:** 2026-12-01 (Putaran 3 — Pasca Commit `3b1e103`, Kurikulum 17 Bab + Kamus Verb 1–2–3)  
-**Auditor:** Senior Engineering Review  
-**Acuan Dokumen:** `docs/PRD.md`, `docs/DESIGN.md`, `docs/DATABASE_DESIGN.md`, `docs/API_DOCUMENTATION.md`, `docs/DEVELOPMENT_PLAN.md`, `docs/content/`  
+**Tanggal Audit & Implementasi:** 2026-12-01 (Putaran 4 — 24 Bab · 48 Sub-Materi · 240 Soal PG · 85 Verb)  
+**Auditor:** Senior Engineering & Curriculum Review  
+**Acuan Dokumen:** `docs/PRD.md`, `docs/DESIGN.md`, `docs/DATABASE_DESIGN.md`, `docs/API_DOCUMENTATION.md`, `docs/DEVELOPMENT_PLAN.md`  
 **Target Eksekutor:** Programmer Junior / AI Model Hemat  
-**Status Eksekusi:** **Seluruh `ISS-18`–`ISS-24` + konversi 100% soal Essay menjadi Pilihan Ganda (170 soal PG pada 17 bab berurutan CEFR A0–A1) SELESAI DIIMPLEMENTASIKAN & TERVERIFIKASI** *(sisa smoke test URL produksi Vercel pada `ISS-10` & opsi penambahan bab `SUG-08`–`SUG-12`)*
+**Status Eksekusi:** **SELESAI DIIMPLEMENTASIKAN** (`ISS-25`–`ISS-32` & `SUG-13`–`SUG-15` selesai; hanya `ISS-10` smoke test live Vercel yang tersisa)
 
 ---
 
 ## 1. Ringkasan Eksekutif
 
-Setelah implementasi `ISS-01`–`ISS-17`, penambahan **Kamus Verb 1, 2, 3 (`/kamus-verb`)**, dan penambahan **6 bab baru (`Bab 12`–`Bab 17`)**, aplikasi **Polkadot** kini memiliki **17 bab (34 sub-materi, 170 soal)** dan **61 kata kerja**. Hasil uji otomatis & live Headless Edge (dengan header CSP `vercel.json`) menunjukkan:
-- **Lulus bersih:** `npm run validate:content` (11 invariant + 61 verbs + 11 unit test grading), `npm run lint` (`0` error), `npm run build` (`0` error, `0` chunk warning > 500 kB), `24/24` cek viewport baru (`375px`/`768px`/`1440px`) **0 horizontal overflow**, **0 console error**, **0 CSP error**, dan **0 kebocoran kunci jawaban** pada seluruh 17 bab.
-- **Temuan baru pada Audit Putaran 3:**
-  1. **7 Issue Teknis Baru (`ISS-18` s.d. `ISS-24`)** — termasuk bottleneck performa DOM di `/kamus-verb` (**549 `AudioButton` & 3.455 DOM node ter-mount sekaligus**), bug pelafalan TTS contoh kalimat verb `read`, 5 celah kontraksi essay, penguatan keamanan minor, paritas `docs/content/`, serta isu **urutan pedagogis 17 bab**.
-  2. **Usulan Pengurutan Ulang 17 Bab** yang jauh lebih runtut secara pedagogis (CEFR A0 → A1) **tanpa merusak progres `localStorage` pengguna lama**.
-  3. **5 Saran Penambahan Materi Lanjutan (`SUG-08` s.d. `SUG-12`)** (terutama **Present Perfect Tense** agar kolom **Verb 3** di Kamus Verb terhubung penuh dengan kurikulum!).
+Aplikasi **Polkadot** (pasca commit `37f2129`) berada dalam kondisi teknis & keamanan yang **sangat kuat**:
+- **Gerbang kualitas:** `npm run validate:content` (`21 bab, 42 materi, 210 soal PG, 85 kata kerja`), `npm run lint`, dan `npm run build` semuanya **exit code `0`** (**0 warning**).
+- **Keamanan:** Semua security headers aktif (`X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Resource-Policy: same-origin`), CSP `vercel.json` lengkap (`base-uri`, `form-action`, `object-src`, `frame-ancestors`), validasi ketat `.strict()` + pre-check key count sebelum Zod (`50kb` limit), **0** `.env`/secret, **0** `dangerouslySetInnerHTML`, **0** kebocoran kunci jawaban.
+
+Namun, hasil **audit baris-per-baris seluruh 21 bab (42 sub-materi & 210 soal)** ditambah **code review & maintainability check** menemukan:
+1. **1 Bug Rujukan Bab Usang (`ISS-25`)** di Bab 14 (*Simple Past*) yang masih merujuk `"Bab 4"` padahal *To Be* kini berada di **Bab 5**.
+2. **12 Bab yang Penjelasannya Masih Kurang / Terlalu Tipis (`ISS-26`, `ISS-27`, `ISS-28`)** — termasuk **4 aturan yang sudah diuji di soal kuis tetapi belum dijelaskan secara eksplisit di teks materi**.
+3. **4 Issue Teknis & Maintainability (`ISS-29` s.d. `ISS-32`)** — termasuk ketidaksesuaian nama file `bab-XX-*.ts` vs `order` aktual pada **17 file**, beban DOM `/kamus-verb` yang kembali naik (`425` tombol di mobile dengan 85 verb), pembersihan dead-code `EssayItem`, dan paritas `docs/content/`.
 
 ---
 
 ## 2. Guardrail Wajib untuk Programmer Junior / AI Model Hemat
 
-> **WAJIB DITAATI sebelum mengubah satu baris kode pun:**
+> **WAJIB DITAATI sebelum mulai mengerjakan issue mana pun:**
 
-1. **Strict Library Allowlist:** **DILARANG** memasang paket npm baru di luar `docs/DEVELOPMENT_PLAN.md` Bagian 5 (12 `dependencies` + 16 `devDependencies`) tanpa persetujuan tertulis user. **DILARANG menjalankan `npm audit fix --force`**.
-2. **Zero-DB & Zero-Credential:** Tidak ada database/ORM, tidak ada `.env` berisi secret, tidak ada `dangerouslySetInnerHTML`.
-3. **Batas Lapisan & ESM:**
-   - `src/` dilarang mengimpor dari `server/` atau `api/`.
-   - Semua import relatif di `api/`, `server/`, `shared/`, dan `scripts/` **wajib berekstensi `.js`**.
-4. **Kompatibilitas Progres Pengguna (`localStorage`):**
-   - **DILARANG** mengubah key `dasarenglish-progress-v1` ataupun mengubah `slug` / `lesson.id` yang sudah ada saat mengurutkan ulang bab (`ISS-24`), agar progres pengguna lama tetap utuh 100%.
-5. **Tema Desain:** Wajib mempertahankan tema **All-Pink Pastel & Rose + Crisp White** (`docs/DESIGN.md`).
-6. **Verifikasi Wajib Setelah Setiap Issue:**
+1. **Strict Library Allowlist:** **DILARANG** menambah/mengubah paket npm di luar `docs/DEVELOPMENT_PLAN.md` Bagian 5 (12 `dependencies` + 16 `devDependencies`). **DILARANG menjalankan `npm audit fix --force`**.
+2. **Zero-DB, Zero-Credential, Zero `dangerouslySetInnerHTML`.**
+3. **Batas Lapisan & ESM:** `src/` dilarang mengimpor dari `server/`/`api/`; seluruh import relatif di `api/`, `server/`, `shared/`, `scripts/` **wajib berekstensi `.js`**.
+4. **Kompatibilitas Progres (`localStorage`):** **DILARANG** mengubah `slug`, `lesson.id` (`<slug>-m1`, `<slug>-m2`), `question.id`, atau kunci storage `dasarenglish-progress-v1`.
+5. **Verifikasi Wajib Setelah Setiap Issue:**
    ```powershell
    npm run validate:content
    npm run lint
@@ -40,202 +38,153 @@ Setelah implementasi `ISS-01`–`ISS-17`, penambahan **Kamus Verb 1, 2, 3 (`/kam
 
 ---
 
-## 3. Matriks Prioritas Issue Teknis Baru (`ISS-18` – `ISS-24` + `ISS-10`)
+## 3. Matriks Prioritas Issue Putaran 4 (`ISS-25` – `ISS-32` + `ISS-10`)
 
 Kerjakan berurutan dari **P0 → P1 → P2**:
 
 | ID | Prioritas | Kategori | Ringkasan Issue | File Utama | Status |
 |---|---|---|---|---|---|
-| `ISS-18` | **P0 — High** | Performance / React | `/kamus-verb` me-mount **549 `AudioButton` & 3.455 DOM node sekaligus**; 1 klik Play me-render ulang semua 549 tombol | `src/pages/VerbDictionaryPage.tsx`, `src/hooks/useSpeech.ts`, `src/components/common/AudioButton.tsx` | [x] |
-| `ISS-19` | **P0 — High** | Bug / Audio TTS | Kalimat contoh verb `read` di Kamus Verb & `"7:30 a.m."` di Bab 15 belum punya `audioText` khusus + hack hard-coded `verb.id === 'be'` | `shared/schemas.ts`, `server/data/verbs.ts`, `src/pages/VerbDictionaryPage.tsx`, `server/data/chapters/bab-15-basic-modals.ts` | [x] |
-| `ISS-20` | **P1 — Medium** | Bug / Grading UX | 5 soal Essay kalimat lengkap belum menerima kontraksi alami *(superseded: seluruh 68 soal Essay dikonversi ke Pilihan Ganda)* | `server/data/chapters/bab-01..17-*.ts` | [x] *(diganti PG)* |
-| `ISS-21` | **P1 — Medium** | Security / Hardening | Input pencarian `/kamus-verb` tanpa `maxLength`, API belum punya header `Cross-Origin-Resource-Policy: same-origin`, catatan upgrade V2 `zod` (`GHSA-mrhx-c7xc-m3w5`) | `src/pages/VerbDictionaryPage.tsx`, `server/app.ts` | [x] |
-| `ISS-22` | **P1 — Medium** | Docs Parity / Maintainability | Sinkronisasi docs 17 bab & teks `FEATURES[0]` di `HomePage.tsx` dibuat dinamis mengikuti `chapters.length` | `docs/*.md`, `src/pages/HomePage.tsx` | [x] |
-| `ISS-23` | **P2 — Low** | UX / Discoverability | Tambah tombol pintas langsung ke `/kamus-verb` dari Beranda (`/`) dan materi Bab Simple Past | `src/pages/HomePage.tsx`, `src/pages/LessonPage.tsx` | [x] |
-| `ISS-24` | **P1 — Medium** | Curriculum Order | Pengurutan ulang 17 Bab ke alur belajar CEFR A0 → A1 yang runtut *(lihat Bagian 5)* | `server/data/chapters/index.ts`, `server/data/chapters/bab-*.ts`, `scripts/validate-content.ts`, `docs/PRD.md` | [x] |
-| `ISS-10` *(carry-over)* | **P2 — Low** | Ops / Deploy | Smoke test produksi langsung di URL live Vercel & centang 100% `Step 18` + `PRD.md` Bagian 13 | `docs/DEVELOPMENT_PLAN.md`, `docs/PRD.md` | [ ] |
-
-*(Catatan: `ISS-01`–`ISS-17` dan `SUG-01`–`SUG-07` dari putaran sebelumnya sudah selesai & terverifikasi di commit `3628c8f`, `2c45f6c`, dan `3b1e103`.)*
-
----
-
-## 4. Detail Issue Teknis (`ISS-18` – `ISS-24`)
+| `ISS-25` | **P0 — High** | Bug / Konten | Rujukan nomor bab usang di `Bab 14 (Simple Past)`: tertulis `"(lihat Bab 4)"`, diperbaiki ke **Bab 5** (*To Be*) | `server/data/chapters/simple-past.ts` | [x] |
+| `ISS-26` | **P0 — High** | Pedagogi / Gap Soal | **4 aturan yang diuji di soal kuis** kini dijelaskan eksplisit di materi (Bab 08, Bab 16, Bab 18, Bab 20) | `possessive-imperatives.ts`, `wh-questions.ts`, `present-perfect.ts`, `adjectives-comparatives.ts` | [x] |
+| `ISS-27` | **P1 — Medium** | Kelengkapan Materi | Penjelasan diperkaya pada **6 bab Fase 1–2 & WH-Questions** (`time-dates`, `to-be`, `singular-plural`, `demonstratives`, `prepositions`, `wh-questions`) | `server/data/chapters/*.ts` | [x] |
+| `ISS-28` | **P1 — Medium** | Kelengkapan Materi | Penjelasan diperkaya pada **4 bab Fase 4** (`basic-modals`, `adjectives-comparatives`, `conjunctions`, `daily-expressions` — termasuk 2 mini-dialog A ↔ B) | `server/data/chapters/*.ts` | [x] |
+| `ISS-29` | **P1 — Medium** | Maintainability / DX | Seluruh file `server/data/chapters/` di-rename menjadi `<slug>.ts` tanpa prefiks nomor usang + catatan SSOT di `docs/content/_FORMAT.md` | `server/data/chapters/*.ts`, `docs/content/_FORMAT.md` | [x] |
+| `ISS-30` | **P1 — Medium** | Performance / DOM | Progressive loading di `/kamus-verb` (`20` verb awal + `"Tampilkan 20 Berikutnya"` & `"Tampilkan Semua"`) | `src/pages/VerbDictionaryPage.tsx` | [x] |
+| `ISS-31` | **P2 — Low** | Audio TTS / Polish | Tambah `audioText` eksplisit berjeda titik pada 4 contoh jawaban singkat bertanda `/` | `simple-present.ts`, `present-continuous.ts`, `simple-past.ts`, `simple-future.ts` | [x] |
+| `ISS-32` | **P2 — Low** | Code Hygiene / Sec | Hapus import `EssayItem` & cabang dead-code essay di `QuizPage.tsx` | `src/pages/QuizPage.tsx` | [x] |
+| `SUG-13`–`15` | **Track A2** | Kurikulum Baru | Tambah 3 bab baru (`past-continuous`, `gerund-infinitive`, `conditionals-basic`) & susun urutan optimal **24 Bab (CEFR A0 → A2)** | `server/data/chapters/*.ts`, `index.ts` | [x] |
+| `ISS-10` *(carry-over)* | **P2 — Low** | Ops / Deploy | Smoke test final pada URL live produksi Vercel & centang 100% `Step 18` + `PRD.md` Bagian 13 | `docs/DEVELOPMENT_PLAN.md`, `docs/PRD.md` | [ ] |
 
 ---
 
-### `ISS-18` — 549 `AudioButton` & 3.455 DOM Node Ter-mount Sekaligus di `/kamus-verb` + Re-Render Massal Saat Klik Suara
+## 4. Audit Lengkap: Penjelasan yang Kurang di Seluruh 21 Bab (`ISS-25` – `ISS-28`)
 
-- **Prioritas:** `P0 — High` | **Kategori:** Performance / React Rendering
-- **Lokasi:** `src/pages/VerbDictionaryPage.tsx` (baris 253–446), `src/hooks/useSpeech.ts` (baris 130–234), `src/components/common/AudioButton.tsx` (baris 19–20)
-- **Akar Masalah & Bukti Live Debugging:**
-  Hasil pengukuran DOM di Headless Edge pada `http://.../kamus-verb` (viewport `375px`):
-  `{"audioBtns": 549, "allBtns": 554, "domNodes": 3455}`
-  1. `VerbDictionaryPage.tsx` merender **kedua** tampilan sekaligus — kartu mobile (`md:hidden`, 61 × 5 = 305 `AudioButton`) **dan** tabel desktop (`hidden md:block`, 61 × 4 = 244 `AudioButton`) — hanya menyembunyikannya dengan CSS.
-  2. Setiap `AudioButton` memanggil `useSpeech()`, yang berlangganan global `activeSpeakingId` melalui `useSyncExternalStore`. Akibatnya, mengklik **1** tombol suara memicu re-render ke seluruh **549 `AudioButton`** sekaligus!
+### Status Kelengkapan per Bab (Seluruh 21 Bab)
+
+| No | Bab (`slug`) | Status Materi | Catatan Audit Penjelasan |
+|---:|---|---|---|
+| 01 | `alphabet-greetings` | **Lengkap** | Sudah kaya (8 + 14 blok), ada jebakan bunyi penutur Indonesia |
+| 02 | `numbers` | **Lengkap** | Sudah lengkap (13 + 5 blok), ada perbedaan *thirteen/thirty* & koma/titik |
+| 03 | `time-dates` | **Perlu Dilengkapi** | Kurang format tanggal US vs UK, cara baca tahun (`1998`/`2026`), aturan menit `past` (1–30) vs `to` (31–59), contoh `a.m./p.m.` |
+| 04 | `pronouns` | **Lengkap** | Sudah solid (8 + 7 blok), sudah ada tip `its/it's` & `your/you're` |
+| 05 | `to-be` | **Perlu Dilengkapi** | `m2` (`was/were`) hanya 4 blok — kurang contoh jawaban singkat lampau (`Yes, I was.` / `No, they weren't.`) |
+| 06 | `articles` | **Lengkap** | Sudah sangat lengkap (7 + 9 blok) |
+| 07 | `singular-plural` | **Perlu Dilengkapi** | `m1` hanya 4 blok & **0 contoh kalimat penuh** (`a book` → `two books`) |
+| 08 | `possessive-imperatives` | **Kurang (Gap Soal!)** | `q4` menguji `Don't be late!`, tapi `m2` belum menjelaskan pola **`Don't be + kata sifat`** |
+| 09 | `demonstratives` | **Perlu Dilengkapi** | `m2` hanya 4 contoh tanpa paragraf pengantar, tanpa beda `this` pronoun vs determiner, tanpa bentuk negatif |
+| 10 | `there-is-are` | **Lengkap** | Sudah jelas dan proporsional (5 + 5 blok) |
+| 11 | `prepositions` | **Perlu Dilengkapi** | `m2` belum mencantumkan `in front of`, `above`, `opposite`, & beda `at` vs `in` untuk gedung |
+| 12 | `simple-present` | **Lengkap** | Sangat lengkap (10 + 7 blok) |
+| 13 | `present-continuous` | **Lengkap** | Sangat lengkap (7 + 9 blok), termasuk stative verbs |
+| 14 | `simple-past` | **Bug Rujukan!** | Teks `m2` masih menulis `"(lihat Bab 4)"`, padahal *To Be* sekarang **Bab 5** |
+| 15 | `wh-questions` | **Kurang (Gap Soal!)** | Tipis (4 + 4 blok); kurang penjelasan `How much` vs `How many` (diuji di `q6`), `Whose`/`Which`, & **Subject Question `Who`** tanpa `do/does/did` |
+| 16 | `simple-future` | **Lengkap** | Sudah lengkap (8 + 6 blok) |
+| 17 | `present-perfect` | **Kurang (Gap Soal!)** | `m1` hanya 4 blok; kurang **tabel kontras `Simple Past` vs `Present Perfect`** (diuji di `q7`), tabel 8–10 contoh `V1–V2–V3`, & `ever/never` |
+| 18 | `basic-modals` | **Perlu Dilengkapi** | `m1` hanya 3 blok; kurang rumus kalimat tanya + jawaban singkat (`Yes, I can.`), `could` sopan, & beda `mustn't` vs `don't have to` |
+| 19 | `adjectives-comparatives` | **Kurang (Gap Soal!)** | `q7` menguji `big → bigger`, tapi `m2` belum menjelaskan **aturan ejaan CVC**; `m1` kurang `often`, `rarely`, & `as ... as` |
+| 20 | `conjunctions` | **Perlu Dilengkapi** | Tipis (4 + 3 blok); kurang penjelasan `Because` di awal kalimat (dengan koma) & tanda koma sebelum `but`/`so` |
+| 21 | `daily-expressions` | **Perlu Dilengkapi** | Belum ada **mini-dialog 2 arah (A ↔ B)** & ungkapan respon sopan (`Here you are`, `No problem`, `It's on your left`) |
+
+---
+
+### Detail Spesifikasi Perbaikan Issue Konten (`ISS-25` – `ISS-28`)
+
+#### `ISS-25` — Perbaiki Rujukan Silang Usang `"Bab 4"` → `"Bab 5"` pada `Simple Past`
+- **Prioritas:** `P0 — High` | **Lokasi:** `server/data/chapters/bab-10-simple-past.ts` (baris 160)
+- **Langkah Perbaikan:** Ubah `(lihat Bab 4)` menjadi `(lihat Bab 5)`.
+- **Kriteria Lulus:** Tidak ada lagi referensi nomor bab yang tidak sesuai dengan `order` aktual di seluruh 21 bab.
+
+#### `ISS-26` — Tutup 4 Celah Penjelasan yang Diuji di Soal Kuis
+- **Prioritas:** `P0 — High`
+- **Lokasi & Langkah Perbaikan (High-Level):**
+  1. **Bab 08 (`bab-19-possessive-imperatives.ts`, `m2`):** Tambahkan blok `FormulaBlock` atau `TipBlock` khusus pola **`Be + kata sifat` / `Don't be + kata sifat`** dengan contoh `"Be quiet, please."` dan `"Don't be late!"`.
+  2. **Bab 15 (`bab-13-wh-questions.ts`, `m1`):** Tambahkan 1 `TipBlock` + 2 `ExampleBlock` yang menjelaskan secara eksplisit perbedaan **`How much` (harga & benda tak terhitung)** vs **`How many` (benda jamak terhitung)**.
+  3. **Bab 17 (`bab-18-present-perfect.ts`, `m1`):** Tambahkan 1 `TableBlock` perbandingan langsung **Simple Past vs Present Perfect** (`I went to Bali last year` vs `I have been to Bali twice`), plus 1 `TableBlock` ringkas 8 verb V1–V2–V3 populer (`see–saw–seen`, `do–did–done`, `eat–ate–eaten`, `go–went–gone`, `buy–bought–bought`, `make–made–made`, `write–wrote–written`, `take–took–taken`) dan catatan singkat `ever` / `never`.
+  4. **Bab 19 (`bab-17-adjectives-comparatives.ts`, `m2`):** Tambahkan 1 `TipBlock` (`info`) yang menjelaskan **aturan ejaan CVC (1 suku kata konsonan–vokal–konsonan digandakan)**: `big → bigger / biggest`, `hot → hotter / hottest`, `sad → sadder / saddest`.
+- **Kriteria Lulus:** Seluruh aturan yang muncul pada 210 soal kuis sudah diajarkan secara eksplisit di materi bab masing-masing.
+
+#### `ISS-27` — Lengkapi Penjelasan 6 Bab Fase 1–2 yang Masih Tipis
+- **Prioritas:** `P1 — Medium`
 - **Langkah Perbaikan (High-Level):**
-  1. Di `src/hooks/useSpeech.ts`, tambahkan hook selektif `useSpeechButton(speechId: string)` (atau parameter opsional pada `useSpeech(speechId?)`) yang memakai `useSyncExternalStore(subscribeSpeakingId, () => activeSpeakingId === speechId, () => false)` sehingga hanya tombol yang berubah status `isPlaying` (maksimal **2 tombol**) yang re-render saat Play/Stop diklik.
-  2. Di `src/pages/VerbDictionaryPage.tsx`, buat helper `useIsDesktop()` berbasis `window.matchMedia('(min-width: 768px)')` sehingga hanya 1 layout (kartu mobile **atau** tabel desktop) yang di-mount ke DOM — langsung memangkas **~50% DOM node**!
-  3. *(Opsional tambahan)* Tambahkan tampilan bertahap (mis. tampilkan 20 kata kerja awal + tombol `"Tampilkan Semua (61)"` saat kolom pencarian kosong) agar render awal di HP kelas menengah terasa instan.
-- **Kriteria Lulus (Acceptance Criteria):**
-  - [ ] Jumlah `AudioButton` ter-mount di `/kamus-verb` turun dari `549` menjadi `<= 305` (atau `<= 100` dengan pagination awal).
-  - [ ] Mengklik Play/Stop pada satu verb tidak menyebabkan lag; hanya tombol terkait yang berubah state.
-  - [ ] Nol horizontal overflow pada `375px`, `768px`, dan `1440px`.
+  1. **Bab 03 (`bab-16-time-dates.ts`):** Tambah penjelasan format tanggal US vs UK + cara baca tahun (`1998`, `2026`) di `m1`; tambah aturan menit `01–30 = past` vs `31–59 = to` + contoh kalimat `a.m.` vs `p.m.` di `m2`.
+  2. **Bab 05 (`bab-04-to-be.ts`, `m2`):** Tambah 2 `ExampleBlock` jawaban singkat lampau (`Yes, I was. / No, I wasn't.` dan `Yes, they were. / No, they weren't.`).
+  3. **Bab 07 (`bab-06-singular-plural.ts`, `m1`):** Tambah 2–3 `ExampleBlock` kalimat penuh yang menunjukkan perubahan `is → are` dan hilangnya `a/an` pada bentuk jamak (`I have a book.` → `I have three books.`).
+  4. **Bab 09 (`bab-07-demonstratives.ts`, `m2`):** Tambah 1 `paragraph` pengantar di awal `m2`, 1 `TipBlock` beda `"This is a book"` vs `"This book is good"`, dan 1 contoh kalimat negatif (`This isn't my pen.`).
+  5. **Bab 11 (`bab-12-prepositions.ts`, `m2`):** Tambah 3 baris tabel (`in front of`, `above`, `opposite / across from`) + 1 `TipBlock` beda singkat `at` vs `in` untuk gedung.
+  6. **Bab 15 (`bab-13-wh-questions.ts`, `m1` & `m2`):** Tambah `Whose` & `Which` ke tabel `m1`, dan 1 `TipBlock` (`warning`) di `m2` tentang **Subject Question dengan `Who`** tanpa `do/does/did` (`Who called you?`).
+- **Kriteria Lulus:** Setiap sub-materi di atas memiliki minimal 5–6 blok yang seimbang (penjelasan + tabel/rumus + contoh kalimat + tips).
 
----
-
-### `ISS-19` — Bug Pelafalan TTS Contoh Kalimat `read` di Kamus Verb, `"7:30 a.m."` di Bab 15, & Hack `verb.id === 'be'`
-
-- **Prioritas:** `P0 — High` | **Kategori:** Bug / Audio Pronunciation Quality
-- **Lokasi:** `shared/schemas.ts` (baris 239–252), `server/data/verbs.ts` (entry `be`, `read`), `src/pages/VerbDictionaryPage.tsx` (baris 21, 290, 381), `server/data/chapters/bab-15-basic-modals.ts` (baris 69–72)
-- **Akar Masalah & Bukti Audit:**
-  1. Pada `server/data/verbs.ts`, entry `read` sudah memiliki `v2AudioText: 'red'` dan `v3AudioText: 'red'`, tetapi kalimat contohnya (`"I read an interesting article last night."`) **belum memiliki `exampleAudioText`**, sehingga Web Speech API berisiko membacanya `"riid"` (present) alih-alih `"red"` (past).
-  2. `VerbDictionaryPage.tsx` memakai kondisi hard-coded `verb.id === 'be' ? 'be' : verb.v1` di 3 tempat karena `VerbEntrySchema` belum punya field `v1AudioText?: string`.
-  3. Di `bab-15-basic-modals.ts`, contoh `"Students must arrive before 7:30 a.m."` belum punya `audioText` eksplisit (`'Students must arrive before seven thirty a.m.'`).
+#### `ISS-28` — Lengkapi Penjelasan 4 Bab Fase 4 (`Bab 18`–`Bab 21`)
+- **Prioritas:** `P1 — Medium`
 - **Langkah Perbaikan (High-Level):**
-  1. Tambahkan field opsional `v1AudioText: z.string().min(1).optional()` dan `exampleAudioText: z.string().min(1).optional()` pada `VerbEntrySchema` di `shared/schemas.ts`.
-  2. Di `server/data/verbs.ts`, isi `v1AudioText: 'be'` pada entry `be` dan `exampleAudioText: 'I red an interesting article last night.'` pada entry `read`.
-  3. Di `src/pages/VerbDictionaryPage.tsx`, ganti seluruh `verb.id === 'be' ? 'be' : verb.v1` menjadi `verb.v1AudioText ?? verb.v1` dan gunakan `verb.exampleAudioText ?? verb.exampleEn` untuk tombol audio contoh kalimat.
-  4. Di `server/data/chapters/bab-15-basic-modals.ts`, tambahkan `audioText: 'Students must arrive before seven thirty a.m.'`.
-- **Kriteria Lulus (Acceptance Criteria):**
-  - [ ] Tidak ada lagi hard-coded `verb.id === 'be'` di `VerbDictionaryPage.tsx`.
-  - [ ] Contoh kalimat `read` di `/kamus-verb` membacakan `"I red an interesting article last night."`.
-  - [ ] `npm run validate:content` dan `npx tsc --noEmit` lulus 0 error.
+  1. **Bab 18 (`bab-15-basic-modals.ts`, `m1` & `m2`):** Tambah `FormulaBlock` kalimat tanya & jawaban singkat modal (`Can you...? → Yes, I can. / No, I can't.`), catatan singkat `could` untuk permintaan lebih sopan, serta 1 `TipBlock` beda `mustn't` (dilarang) vs `don't have to` (tidak wajib).
+  2. **Bab 19 (`bab-17-adjectives-comparatives.ts`, `m1` & `m2`):** Tambah `often` (sering ~70%) dan `rarely` (jarang ~10%) pada tabel frekuensi `m1`, serta 1 contoh kesetaraan `as ... as` (`Rina is as tall as Sinta.`) di `m2`.
+  3. **Bab 20 (`bab-20-conjunctions.ts`, `m1` & `m2`):** Tambah 1 `ExampleBlock` posisi `Because` di awal kalimat dengan koma (`Because it rained, I stayed at home.`) dan 1 `TipBlock` tanda koma sebelum `but`/`so`.
+  4. **Bab 21 (`bab-21-daily-expressions.ts`, `m1` & `m2`):** Tambah 2 `ExampleBlock` mini-dialog 2 arah (Kasir ↔ Pelanggan dan Penanya ↔ Penduduk lokal) + kosakata respon sopan (`Here you are.`, `No problem.`, `It's on your left.`).
+- **Kriteria Lulus:** Seluruh Bab 18–21 terasa kaya, praktis, dan memiliki contoh percakapan nyata yang bisa diputar suaranya.
 
 ---
 
-### `ISS-20` — 5 Soal Essay Kalimat Lengkap Belum Menerima Bentuk Kontraksi Alami (`we're`, `he's`, `she's`, `there's`)
+## 5. Detail Issue Teknis, Performa & Keamanan Putaran 4 (`ISS-29` – `ISS-32`)
 
-- **Prioritas:** `P1 — Medium` | **Kategori:** Bug / Grading Fairness
-- **Lokasi:**
-  - `server/data/chapters/bab-03-pronouns.ts` (`pronouns-q7`)
-  - `server/data/chapters/bab-09-present-continuous.ts` (`present-continuous-q8`)
-  - `server/data/chapters/bab-11-simple-future.ts` (`simple-future-q8`)
-  - `server/data/chapters/bab-12-prepositions.ts` (`prepositions-q8`)
-  - `server/data/chapters/bab-14-there-is-are.ts` (`there-is-are-q9`)
-- **Akar Masalah:**
-  Setelah `ISS-11` menambahkan bentuk kalimat lengkap ke `acceptedAnswers`, 5 soal di atas menerima bentuk penuh (mis. `"we are friends"`, `"he is reading a book now"`, `"there is some water on the floor"`), namun masih menolak bentuk kontraksi alami yang setara secara tata bahasa (`"we're friends"`, `"he's reading a book now"`, `"she's going to buy a new phone next month"`, `"she's waiting at the bus stop"`, `"there's some water on the floor"`).
+### `ISS-29` — 17 Nama File `bab-XX-*.ts` Tidak Cocok Lagi dengan `order` Aktual & Paritas `docs/content/`
+- **Prioritas:** `P1 — Medium` | **Kategori:** Maintainability / Developer Experience
+- **Lokasi:** `server/data/chapters/bab-*.ts`, `server/data/chapters/index.ts`, `docs/content/`
+- **Akar Masalah:** Setelah pengurutan ulang 21 bab, **17 dari 21 nama file** memiliki angka prefix yang berbeda dengan `order` aktual (mis. `bab-16-time-dates.ts` adalah `order: 3`, `bab-19-possessive-imperatives.ts` adalah `order: 8`). Selain itu `docs/content/` masih tertinggal di 11 file `.md` (belum memuat 10 bab tambahan).
 - **Langkah Perbaikan (High-Level):**
-  1. Tambahkan bentuk kontraksi alami tersebut ke array `acceptedAnswers` pada kelima soal essay di atas.
-- **Kriteria Lulus (Acceptance Criteria):**
-  - [ ] Menjawab `pronouns-q7` dengan `"we"`, `"We are friends."`, atau `"We’re friends."` semuanya dinilai **Benar**.
-  - [ ] `npm run validate:content` lulus 100%.
+  1. Hapus angka prefix yang mudah usang pada nama file modul chapter — ubah menjadi nama berbasis `slug` saja (`server/data/chapters/alphabet-greetings.ts`, `time-dates.ts`, `present-perfect.ts`, dst.) dan perbarui import di `server/data/chapters/index.ts`. Urutan 1..21 cukup ditentukan oleh array `ALL_CHAPTERS` dan field `order`!
+  2. Perbarui `docs/content/` (atau tambahkan catatan resmi di `docs/content/_FORMAT.md` bahwa `server/data/chapters/*.ts` adalah single source of truth untuk Bab 12–21).
+- **Kriteria Lulus:** Tidak ada lagi kebingungan nomor file vs `order`; `npm run validate:content` dan `npm run build` lulus 0 error.
 
----
-
-### `ISS-21` — Penguatan Keamanan Minor (`maxLength` Search Input, Header `CORP`, & Catatan `zod` V2)
-
-- **Prioritas:** `P1 — Medium` | **Kategori:** Security Hardening
-- **Lokasi:** `src/pages/VerbDictionaryPage.tsx` (baris 175–182), `server/app.ts` (baris 16–26)
-- **Akar Masalah:**
-  1. Input pencarian di `VerbDictionaryPage.tsx` belum memiliki `maxLength={100}` (memungkinkan paste teks super panjang yang memperlambat filter `.includes()` di client).
-  2. Middleware security header di `server/app.ts` belum menetapkan `Cross-Origin-Resource-Policy: same-origin` untuk endpoint JSON same-origin.
-  3. `npm audit` masih melaporkan 1 advisory `high` pada `zod <4.6.6` (`GHSA-mrhx-c7xc-m3w5`: oversized constrained collections). **Status mitigasi saat ini: AMAN** karena `server/routes/chapters.ts` sudah membatasi ukuran body (`50kb`), top-level keys (`<= 5`), dan jumlah key `answers` (`<= 20`) *sebelum* Zod dipanggil. Upgrade ke `zod@^4.6.7` + `@hookform/resolvers@^5.x` hanya boleh dilakukan jika user menyetujui perubahan allowlist untuk V2.
+### `ISS-30` — Pagination / Progressive Rendering di `/kamus-verb` (425 `AudioButton` di Mobile)
+- **Prioritas:** `P1 — Medium` | **Kategori:** Performance / Mobile UX
+- **Lokasi:** `src/pages/VerbDictionaryPage.tsx`
+- **Akar Masalah:** Setelah Kamus Verb diperluas menjadi **85 kata kerja**, tampilan mobile kembali me-mount **425 `AudioButton`** (85 × 5) sekaligus pada render awal.
 - **Langkah Perbaikan (High-Level):**
-  1. Tambahkan `maxLength={100}` pada `<input type="search" ... />` di `src/pages/VerbDictionaryPage.tsx`.
-  2. Tambahkan `res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');` pada middleware security header di `server/app.ts`.
-  3. **JANGAN** menjalankan `npm audit fix --force` tanpa izin tertulis user.
-- **Kriteria Lulus (Acceptance Criteria):**
-  - [ ] `GET /api/health`, `GET /api/chapters`, dan `GET /api/verbs` mengembalikan `Cross-Origin-Resource-Policy: same-origin`.
-  - [ ] Input pencarian `/kamus-verb` membatasi ketikan/paste hingga 100 karakter.
+  1. Tambahkan state `visibleLimit` (awal `20`). Saat `search` kosong, potong `filteredVerbs.slice(0, visibleLimit)` dan tampilkan tombol `"Tampilkan 20 Berikutnya (tersisa X)"` + `"Tampilkan Semua"`.
+  2. Saat pengguna mengetik pencarian (`search.trim().length > 0`), tampilkan seluruh hasil pencarian langsung. Reset `visibleLimit` ke `20` saat filter kategori/pola diganti.
+- **Kriteria Lulus:** Render awal `/kamus-verb` di mobile hanya me-mount `<= 100` `AudioButton` (~75% lebih ringan) dan semua 85 verb tetap bisa diakses/dicari dengan cepat.
 
----
+### `ISS-31` — Penyempurnaan `audioText` untuk Contoh Bertanda `/` dan Tanggal Ordinal
+- **Prioritas:** `P2 — Low` | **Kategori:** Audio TTS Polish
+- **Lokasi:** `bab-08-simple-present.ts`, `bab-09-present-continuous.ts`, `bab-10-simple-past.ts`, `bab-11-simple-future.ts`, `bab-12-prepositions.ts`
+- **Akar Masalah:** 4 `ExampleBlock` jawaban singkat memakai `"Yes, I do. / No, she doesn't."` (tanda `/` diubah jadi `, ` oleh `sanitizeSpeechText`, sehingga jeda terlalu pendek) dan `prepositions-m1` tabel memiliki `"on May 1st"` yang kadang dibaca berbeda oleh sebagian voice TTS.
+- **Langkah Perbaikan (High-Level):** Tambahkan `audioText` eksplisit dengan jeda titik (`"Yes, I do. No, she doesn't."`) pada 4 contoh tersebut, atau pisahkan menjadi 2 `ExampleBlock` terpisah seperti di `to-be-m1`.
+- **Kriteria Lulus:** Pengucapan jawaban singkat positif dan negatif terdengar berjeda alami saat diputar.
 
-### `ISS-22` — Paritas Naskah Sumber `docs/content/bab-12..17.md` & Copy Hard-Coded `"17 Bab"` di `HomePage.tsx`
-
-- **Prioritas:** `P1 — Medium` | **Kategori:** Documentation Parity / Maintainability
-- **Lokasi:** `docs/content/` (6 file baru `bab-12..17.md`), `src/pages/HomePage.tsx` (baris 14–20)
-- **Akar Masalah:**
-  1. `docs/content/` saat ini baru memiliki 11 file (`bab-01-*.md` s.d. `bab-11-*.md`), sedangkan backend sudah memuat 17 bab (`server/data/chapters/bab-01..17.ts`).
-  2. Di `HomePage.tsx` baris 17, `FEATURES[0].title` masih menuliskan `'Materi Terstruktur 17 Bab'` secara hard-coded (tidak membaca `chapters.length`), sehingga rawan tidak sinkron jika suatu saat bab bertambah lagi.
+### `ISS-32` — Pembersihan Dead Code `EssayItem` & Catatan Keamanan Produksi
+- **Prioritas:** `P2 — Low` | **Kategori:** Code Hygiene & Production Security Note
+- **Lokasi:** `src/pages/QuizPage.tsx`, `src/components/quiz/EssayItem.tsx`
+- **Akar Masalah:** Seluruh 210 soal kini 100% Pilihan Ganda, namun `QuizPage.tsx` masih mengimpor `EssayItem.tsx` & `register` yang tidak pernah ter-render di runtime.
 - **Langkah Perbaikan (High-Level):**
-  1. Buat 6 file sumber Markdown `docs/content/bab-12-prepositions.md` s.d. `docs/content/bab-17-adjectives-comparatives.md` sesuai `docs/content/_FORMAT.md` agar 100% sinkron dengan `server/data/chapters/`.
-  2. Ubah `FEATURES` di `HomePage.tsx` agar kartu pertama memakai judul dinamis `` `Materi Terstruktur ${chapters.length} Bab` ``.
-- **Kriteria Lulus (Acceptance Criteria):**
-  - [ ] Jumlah file `docs/content/bab-*.md` sama persis dengan jumlah modul di `server/data/chapters/` (`17` file).
-  - [ ] Tidak ada angka jumlah bab hard-coded di komponen React `src/pages/`.
+  1. *(Pilihan A — Bersih total)* Hapus import `EssayItem` & cabang `essayQuestions` di `QuizPage.tsx` (tetap pertahankan `shared/schemas.ts` & `server/utils/grading.ts` jika ingin backward-compatible, atau arsipkan `EssayItem.tsx`).
+  2. *(Keamanan Produksi Vercel — Opsional tanpa npm baru)* Saat aplikasi sudah live di Vercel dengan traffic publik, aktifkan aturan **Vercel Firewall Rate Limit** untuk `POST /api/chapters/*/check` (mis. maks 60 req/menit per IP) langsung dari Dashboard Vercel.
+- **Kriteria Lulus:** Bundle `QuizPage` lebih ramping tanpa dead code dan 0 warning ESLint/TypeScript.
 
 ---
 
-### `ISS-23` — Pintasan Langsung Menuju `/kamus-verb` dari Beranda & Materi Simple Past
+## 6. Evaluasi Urutan 21 Bab & Saran Materi Masa Depan (Track A2 — V2)
 
-- **Prioritas:** `P2 — Low` | **Kategori:** UX / Discoverability
-- **Lokasi:** `src/pages/HomePage.tsx`, `src/pages/LessonPage.tsx`
-- **Akar Masalah:**
-  Halaman baru `/kamus-verb` saat ini hanya dapat dijangkau dari Navbar desktop & MobileBottomNav. Padahal deskripsi Beranda dan `TipBlock` di Bab Simple Past sudah mempromosikan Kamus Verb.
-- **Langkah Perbaikan (High-Level):**
-  1. Tambahkan kartu/tautan ringkas *"Buka Kamus Verb 1, 2, 3 →"* menuju `/kamus-verb` di Beranda (`HomePage.tsx`) atau pada bagian aksi fitur.
-  2. Pada `LessonPage.tsx` khusus ketika `chapter.slug === 'simple-past'` (dan kelak `present-perfect`), tampilkan tombol sekunder putih-pink *"Buka Kamus Verb 1–2–3"* di sidebar/bawah materi.
-- **Kriteria Lulus (Acceptance Criteria):**
-  - [ ] Pengguna dapat membuka `/kamus-verb` dalam 1 klik langsung dari Beranda maupun saat belajar Bab Simple Past.
+### Evaluasi Urutan 21 Bab Saat Ini
+Urutan 4 fase yang sudah diterapkan pada commit `37f2129` (**Fase 1 Fondasi 01–04 → Fase 2 Benda & Kepemilikan 05–11 → Fase 3 Lima Tenses & Bertanya 12–17 → Fase 4 Ekspresi & Percakapan 18–21**) **sudah sangat runtut dan optimal**! Tidak disarankan mengubah urutan lagi sekarang — cukup selesaikan `ISS-25` (perbaiki teks `"Bab 4"` → `"Bab 5"`) dan `ISS-29` (hilangkan prefix angka pada nama file `.ts`).
 
----
-
-### `ISS-24` — Pengurutan Ulang 17 Bab ke Alur Belajar CEFR A0 → A1 yang Runtut *(Lihat Rincian Lengkap Bagian 5)*
-
-- **Prioritas:** `P1 — Medium` | **Kategori:** Curriculum Architecture / Pedagogy
-- **Lokasi:** `server/data/chapters/index.ts`, `server/data/chapters/bab-*.ts` (field `order`), `scripts/validate-content.ts`, `docs/PRD.md`, `docs/API_DOCUMENTATION.md`
-- **Langkah Perbaikan (High-Level):** Ikuti peta pengurutan ulang pada **Bagian 5** di bawah tanpa mengubah satu pun `slug` maupun `lesson.id` agar progres `localStorage` pengguna lama tetap aman 100%.
+### Saran Penambahan Materi Opsional (Jika Ingin Masuk Level A2 Penuh — V2)
+Kurikulum **21 Bab** saat ini sudah **100% tuntas untuk CEFR A0–A1 + gerbang A2**. Jika suatu saat ingin memperluas ke **Track A2 (24 Bab)**:
+- **`SUG-13` (Bab 22 — `past-continuous`):** **Past Continuous Tense (`was/were + V-ing` + `when` vs `while`)** — pasangan alami *Simple Past* untuk bercerita (*"I was cooking when you called"*).
+- **`SUG-14` (Bab 23 — `gerund-infinitive`):** **Gerund (`V-ing`) vs To-Infinitive (`to + V1`) Dasar** — menjawab kebingungan pemula mengapa *"enjoy swimming"* pakai `-ing` sementara *"want to swim"* pakai `to`.
+- **`SUG-15` (Bab 24 — `conditionals-basic`):** **Kalimat Pengandaian Dasar (`Zero & First Conditional`: `If + Present, will + V1`)** — sangat sering dipakai sehari-hari (*"If it rains, I will stay at home"*).
 
 ---
 
-## 5. Saran Pengurutan Ulang 17 Bab (Alur Optimal CEFR A0 → A1)
+## 7. Checklist Eksekusi Putaran 4 (Selesai)
 
-### Mengapa Urutan Saat Ini (`Bab 01`–`17`) Perlu Diurutkan Ulang?
-Karena Bab 12–17 ditambahkan di bagian belakang, terjadi **4 ketidaksesuaian dependensi belajar**:
-1. **Waktu, Hari, Bulan & Tanggal** ada di **Bab 16**, padahal materinya langsung memakai *ordinal numbers* dari **Bab 2**, dan sudah dipakai sebagai contoh di **Bab 8 (`Simple Present`)** serta **Bab 12 (`Prepositions: on Monday, in August, at 7 o'clock`)**.
-2. **There is / There are & Some / Any (Bab 14)** adalah lanjutan langsung dari **To Be (Bab 4)**, **Articles (Bab 5)**, dan **Singular/Plural & Countable/Uncountable (Bab 6)**, tetapi terpisah jauh di belakang 4 Tenses.
-3. **Prepositions: in, on, at (Bab 12)** sangat dibutuhkan *sebelum* pemula membuat kalimat Tenses (`I go to school at 7`, `He works in Jakarta`, `We study on Friday`).
-4. **WH-Questions (Bab 13)** mengajarkan pola `to be` + `do / does / did` — posisi paling efektifnya adalah **tepat setelah `Simple Present` & `Simple Past`**, sebelum masuk `Simple Future` dan `Modals`.
-
-### Peta Urutan Baru yang Direkomendasikan (4 Fase Runtut)
-
-| Urutan Baru | Urutan Lama | `slug` *(TETAP — jangan diubah!)* | Judul Bab | Fase Belajar | Alasan Pedagogis |
-|---:|---:|---|---|---|---|
-| **01** | 01 | `alphabet-greetings` | Alfabet & Salam | **Fase 1: Fondasi Dasar** | Pintu masuk ejaan, bunyi huruf, & salam |
-| **02** | 02 | `numbers` | Angka (Cardinal & Ordinal) | Fase 1: Fondasi Dasar | Dasar angka pokok & urutan |
-| **03** | **16** ↑ | `time-dates` | **Waktu, Hari, Bulan & Tanggal** | Fase 1: Fondasi Dasar | Langsung mempraktikkan angka & ordinal Bab 02; bekal wajib sebelum Prepositions & Tenses |
-| **04** | 03 | `pronouns` | Kata Ganti (Pronouns) | Fase 1: Fondasi Dasar | Dasar subjek, objek, & kepemilikan |
-| **05** | 04 | `to-be` | To Be (`am, is, are, was, were`) | **Fase 2: Kalimat Dasar & Kata Benda** | Kalimat non-aksi pertama |
-| **06** | 05 | `articles` | Kata Sandang (`a, an, the`) | Fase 2: Kalimat Dasar & Kata Benda | Menyebut kata benda tunggal |
-| **07** | 06 | `singular-plural` | Kata Benda Tunggal & Jamak | Fase 2: Kalimat Dasar & Kata Benda | Tunggal, jamak, & `countable/uncountable` |
-| **08** | 07 | `demonstratives` | Kata Tunjuk (`this, that, these, those`) | Fase 2: Kalimat Dasar & Kata Benda | Menunjuk benda tunggal/jamak dekat/jauh |
-| **09** | **14** ↑ | `there-is-are` | **There is / There are & Some / Any** | Fase 2: Kalimat Dasar & Kata Benda | Lanjutan langsung To Be + Articles + Uncountable |
-| **10** | **12** ↑ | `prepositions` | **Kata Depan Waktu & Tempat (`in, on, at`)** | Fase 2: Kalimat Dasar & Kata Benda | Menggabungkan Waktu/Hari (Bab 03) + Lokasi benda (Bab 09) sebelum masuk Tenses |
-| **11** | 08 | `simple-present` | Simple Present Tense | **Fase 3: Tenses Inti & Bertanya** | Kebiasaan & fakta sehari-hari |
-| **12** | 09 | `present-continuous` | Present Continuous Tense | Fase 3: Tenses Inti & Bertanya | Kontras langsung dengan Simple Present (sedang berlangsung sekarang) |
-| **13** | 10 | `simple-past` | Simple Past Tense | Fase 3: Tenses Inti & Bertanya | Cerita masa lampau (V2 + `did`) |
-| **14** | **13** ↓ | `wh-questions` | **Kata Tanya (WH-Questions)** | Fase 3: Tenses Inti & Bertanya | Tepat setelah Present & Past untuk melatih pola `to be` + `do/does/did` |
-| **15** | 11 | `simple-future` | Simple Future Tense (`will`, `be going to`) | Fase 3: Tenses Inti & Bertanya | Rencana & prediksi masa depan |
-| **16** | 15 | `basic-modals` | Kata Kerja Bantu Dasar (`can, must, should`) | **Fase 4: Ekspresi Lanjutan A1** | Kemampuan, kewajiban, saran (`Modal + V1`) |
-| **17** | 17 | `adjectives-comparatives` | Kata Sifat, Frekuensi & Perbandingan | Fase 4: Ekspresi Lanjutan A1 | Merangkum kalimat deskriptif, frekuensi, & perbandingan |
-
-> **Jaminan Aman Migrasi:** Progres di `localStorage` (`dasarenglish-progress-v1`) menggunakan kunci `slug` dan `lesson.id` (bukan `order`). Jadi selama `slug` & `lesson.id` tidak diubah, mengurutkan ulang `ALL_CHAPTERS` dan field `order` **100% aman dan tidak mereset progres pengguna yang sudah belajar**.
-> *(Catatan kecil: periksa referensi nomor bab di teks materi jika ada yang menyebut nomor eksplisit, mis. di `bab-16-time-dates.ts` tetap merujuk Bab 2 — tetap cocok!)*
-
----
-
-## 6. Saran Penambahan Materi Lanjutan (`SUG-08` – `SUG-12`)
-
-Kurikulum **17 Bab** saat ini sudah menutupi **~90% CEFR A0–A1**. Untuk menyempurnakan hingga **100% A1 + jembatan ke A2** (dan menghubungkan kolom **V3** pada Kamus Verb!), berikut 5 saran bernilai tinggi:
-
-| ID | Prioritas | Jenis | Usulan Materi | Alasan Pedagogis & Keterkaitan Fitur | Usulan Sub-Materi |
-|---|---|---|---|---|---|
-| `SUG-08` | **Prioritas #1 (Sangat Direkomendasikan)** | Bab Baru (`present-perfect`) | **Present Perfect Tense (`have / has + V3`)** | **Kritis untuk integrasi fitur:** Kamus Verb 1–2–3 sudah punya kolom **Verb 3** dengan penjelasan *"dipakai bersama have/has/had"*, namun belum ada bab yang mengajarkan Present Perfect! Mengajar perbedaan `Simple Past` vs `Present Perfect` + `ever/never`, `already/yet`, `for/since`. | `m1`: Pengenalan `have / has + V3` (Pengalaman & hasil saat ini)<br>`m2`: `for` vs `since`, `already` vs `yet`, & beda dengan Simple Past |
-| `SUG-09` | **Prioritas #2 (Direkomendasikan)** | Bab Baru (`possessive-imperatives`) | **Kepemilikan `’s` & Kalimat Perintah (`Possessive ’s & Imperatives`)** | Pemula Indonesia sering menulis *"the bag of Rina"* bukannya **"Rina’s bag"**, dan sering butuh instruksi/ajakan sederhana (*"Open the door"*, *"Don’t be late"*, *"Let’s study!"*). | `m1`: Kepemilikan `’s` & `s’` (`Rina’s book`, `students’ room`)<br>`m2`: Kalimat Perintah, Larangan (`Don’t + V1`), & Ajakan (`Let’s + V1`) |
-| `SUG-10` | **Prioritas #3 (Direkomendasikan)** | Bab Baru (`conjunctions`) | **Kata Penghubung Dasar (`and, but, or, because, so`)** | Jembatan dari kalimat tunggal ke paragraf & percakapan natural (`I stayed home because it rained` vs `It rained, so I stayed home`). | `m1`: `and`, `but`, dan `or`<br>`m2`: `because` (sebab) vs `so` (akibat) |
-| `SUG-11` | **Prioritas #4 (Pengayaan Percakapan)** | Bab Baru (`daily-expressions`) | **Percakapan Sehari-hari (`Shopping, Directions & Polite Requests`)** | Mempraktikkan seluruh grammar A1 ke situasi nyata: memesan makanan (*"I’d like..."*), tanya arah (*"Turn left / Go straight"*), belanja (*"Can I try this on?"*), & sopan santun. | `m1`: Belanja & Memesan Makanan (`I’d like...`, `How much...?`)<br>`m2`: Menanyakan Arah & Permintaan Sopan (`Excuse me`, `Could you...?`) |
-| `SUG-12` | **Quick Win (Kamus Verb)** | Ekspansi Data (`server/data/verbs.ts`) | **Perluas Kamus Verb dari 61 → 85–90 Kata Kerja** | Pola `AAA` saat ini baru 4 kata (`cost, cut, put, read`) dan beberapa verb A1 sehari-hari belum ada (`hit`, `hurt`, `let`, `set`, `fly`, `grow`, `hold`, `ride`, `ring`, `send/spend/lend`, `show`, `sing`, `stand`, `swim`, `understand`, `wake`, `wear`, `win`, `ask`, `call`, `close`, `finish`, `need`, `want`). | Tambah 24–29 entry baru ke `server/data/verbs.ts` dengan tetap menjaga urutan alfabetis & validasi `scripts/validate-content.ts`. |
-
----
-
-## 7. Checklist Eksekusi Putaran 3
-
-- [x] `ISS-18` — Optimasi `/kamus-verb`: selective `useSpeechButton(speechId)` + render 1 layout via `useIsDesktop()`.
-- [x] `ISS-19` — Tambah `v1AudioText` & `exampleAudioText` pada `VerbEntrySchema` (`be`, `read`) + `audioText` `"7:30 a.m."` di Bab 15.
-- [x] `ISS-20` & Konversi Kuis — Seluruh 68 soal Essay di 17 bab dikonversi menjadi **Pilihan Ganda** (total **170 soal Pilihan Ganda**, 10 soal per bab).
-- [x] `ISS-21` — Tambah `maxLength={100}` pada input search `/kamus-verb` + `Cross-Origin-Resource-Policy: same-origin` di `server/app.ts`.
-- [x] `ISS-22` — Sinkronisasi seluruh `docs/*.md` + buat `FEATURES[0]` di `HomePage.tsx` dinamis.
-- [x] `ISS-23` — Tambah pintasan 1-klik ke `/kamus-verb` di Beranda & Bab Simple Past.
-- [x] `ISS-24` — Terapkan pengurutan ulang 17 bab ke alur 4 fase CEFR A0 → A1 (tanpa mengubah `slug` / `lesson.id`).
-- [x] `SUG-08` s.d. `SUG-12` — Penambahan 4 bab baru (`present-perfect`, `possessive-imperatives`, `conjunctions`, `daily-expressions`), pengurutan ulang optimal 21 bab (42 materi, 210 soal Pilihan Ganda), perluasan Kamus Verb (`61` → `85` kata kerja), dan penghapusan garis pembatas hero.
+- [x] `ISS-25` — Perbaiki rujukan usang `(lihat Bab 4)` → `(lihat Bab 5)` di `Simple Past`.
+- [x] `ISS-26` — Tutup 4 celah penjelasan yang diuji di soal (`possessive-imperatives`, `wh-questions`, `present-perfect`, `adjectives-comparatives`).
+- [x] `ISS-27` — Lengkapi penjelasan 6 bab Fase 1–2 (`time-dates`, `to-be`, `singular-plural`, `demonstratives`, `prepositions`, `wh-questions`).
+- [x] `ISS-28` — Lengkapi penjelasan 4 bab Fase 4 (`basic-modals`, `adjectives-comparatives`, `conjunctions`, `daily-expressions` — termasuk 2 mini-dialog).
+- [x] `ISS-29` — Rename file `server/data/chapters/` menjadi berbasis `<slug>.ts` saja (hapus angka prefix usang) + catatan SSOT di `docs/content/_FORMAT.md`.
+- [x] `ISS-30` — Tambah progressive loading (`20` verb awal + `"Tampilkan 20 Berikutnya"` & `"Tampilkan Semua"`) di `/kamus-verb`.
+- [x] `ISS-31` — Perbaiki `audioText` 4 contoh jawaban singkat bertanda `/`.
+- [x] `ISS-32` — Bersihkan dead code `EssayItem` di `QuizPage.tsx`.
+- [x] `SUG-13` s.d. `SUG-15` — Tambah 3 bab Track A2 (`past-continuous` Bab 15, `gerund-infinitive` Bab 22, `conditionals-basic` Bab 23) dan terapkan urutan optimal 24 bab (`daily-expressions` menjadi Bab 24 penutup).
 - [ ] `ISS-10` — Smoke test final pada URL live produksi Vercel.

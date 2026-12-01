@@ -3,7 +3,7 @@ import type { ServerChapter } from '../../../shared/schemas.js';
 export const bab21DailyExpressions: ServerChapter = {
   id: 'daily-expressions',
   slug: 'daily-expressions',
-  order: 21,
+  order: 24,
   title: 'Percakapan Sehari-hari',
   titleEn: 'Daily Phrases: Shopping, Directions & Polite Requests',
   description:
@@ -27,6 +27,8 @@ export const bab21DailyExpressions: ServerChapter = {
             ['How much is this shirt?', 'Berapa harga kemeja ini?'],
             ['Can I try this on?', 'Bolehkah saya mencoba (baju/sepatu) ini?'],
             ['Can I pay by card?', 'Bisakah saya membayar pakai kartu?'],
+            ['Here you are.', 'Ini dia / Silakan (saat menyerahkan barang atau uang).'],
+            ['No problem.', 'Tidak masalah / Sama-sama (respons santai dan ramah).'],
           ],
           audioColumns: [0],
         },
@@ -39,6 +41,16 @@ export const bab21DailyExpressions: ServerChapter = {
           type: 'example',
           en: "I'd like fried rice and iced tea, please.",
           id: 'Saya pesan nasi goreng dan es teh, tolong.',
+        },
+        {
+          type: 'heading',
+          text: 'Dialog singkat di kafe',
+        },
+        {
+          type: 'example',
+          en: "A: I'd like a cup of coffee, please. B: Sure! Here you are.",
+          id: 'A: Saya pesan secangkir kopi, tolong. B: Tentu! Ini dia.',
+          audioText: "I'd like a cup of coffee, please. Sure! Here you are.",
         },
         {
           type: 'tip',
@@ -63,6 +75,7 @@ export const bab21DailyExpressions: ServerChapter = {
             ['Excuse me, where is the station?', 'Permisi, di mana stasiunnya?'],
             ['Go straight ahead.', 'Jalan lurus ke depan.'],
             ['Turn left / Turn right.', 'Belok kiri / Belok kanan.'],
+            ["It's on your left.", 'Tempatnya ada di sebelah kirimu.'],
             ['Could you repeat that, please?', 'Bisakah Anda mengulanginya, tolong?'],
             ['Could you speak more slowly, please?', 'Bisakah Anda berbicara lebih pelan, tolong?'],
           ],
@@ -77,6 +90,16 @@ export const bab21DailyExpressions: ServerChapter = {
           type: 'example',
           en: 'Sorry, could you speak more slowly, please?',
           id: 'Maaf, bisakah Anda berbicara lebih pelan, tolong?',
+        },
+        {
+          type: 'heading',
+          text: 'Dialog singkat menanyakan arah',
+        },
+        {
+          type: 'example',
+          en: "A: Excuse me, where is the station? B: Go straight ahead. It's on your left. A: Thank you! B: No problem!",
+          id: 'A: Permisi, di mana stasiunnya? B: Jalan lurus ke depan. Ada di sebelah kirimu. A: Terima kasih! B: Sama-sama!',
+          audioText: "Excuse me, where is the station? Go straight ahead. It's on your left. Thank you! No problem!",
         },
       ],
     },

@@ -9,13 +9,11 @@ import type {
   CheckQuizResponse,
   GradedQuestionResult,
   PublicChapterDetail,
-  PublicEssayQuestion,
   PublicMultipleChoiceQuestion,
 } from '../../shared/schemas.js';
 import { ErrorState } from '../components/common/ErrorState.js';
 import { Icon } from '../components/common/Icon.js';
 import { LoadingState } from '../components/common/LoadingState.js';
-import { EssayItem } from '../components/quiz/EssayItem.js';
 import { MultipleChoiceItem } from '../components/quiz/MultipleChoiceItem.js';
 import { QuizResultSummary } from '../components/quiz/QuizResultSummary.js';
 import { useChapter, useCheckQuiz } from '../hooks/useChapters.js';
@@ -56,7 +54,6 @@ function QuizForm({ chapter, navigation }: QuizFormProps) {
 
   const {
     control,
-    register,
     handleSubmit,
     setValue,
     reset,
@@ -70,13 +67,6 @@ function QuizForm({ chapter, navigation }: QuizFormProps) {
     () =>
       chapter.exercises.filter(
         (q): q is PublicMultipleChoiceQuestion => q.type === 'multiple_choice'
-      ),
-    [chapter.exercises]
-  );
-  const essayQuestions = useMemo(
-    () =>
-      chapter.exercises.filter(
-        (q): q is PublicEssayQuestion => q.type === 'essay'
       ),
     [chapter.exercises]
   );
@@ -158,9 +148,7 @@ function QuizForm({ chapter, navigation }: QuizFormProps) {
           </div>
 
           <span className="inline-flex items-center rounded-full border border-pink-200 bg-pink-50 px-3.5 py-1 text-xs font-semibold text-pink-700 tabular-nums">
-            {essayQuestions.length > 0
-              ? `${chapter.exercises.length} Soal: ${multipleChoiceQuestions.length} Pilihan Ganda & ${essayQuestions.length} Essay`
-              : `${multipleChoiceQuestions.length} Soal Pilihan Ganda`}
+            {multipleChoiceQuestions.length} Soal Pilihan Ganda
           </span>
         </div>
       </header>
@@ -185,9 +173,7 @@ function QuizForm({ chapter, navigation }: QuizFormProps) {
         <section className="flex flex-col gap-4">
           <div className="flex items-center justify-between gap-2">
             <h2 className="text-xl font-bold text-ink-900">
-              {essayQuestions.length > 0
-                ? 'Bagian A — Pilihan Ganda'
-                : 'Soal Pilihan Ganda'}
+              Soal Pilihan Ganda
             </h2>
             <span className="text-xs font-semibold text-ink-500 tabular-nums">
               {multipleChoiceQuestions.length} Soal
@@ -212,39 +198,6 @@ function QuizForm({ chapter, navigation }: QuizFormProps) {
             />
           ))}
         </section>
-
-        {/* Bagian B: Essay Singkat (jika tersedia) */}
-        {essayQuestions.length > 0 ? (
-          <section className="flex flex-col gap-4">
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="text-xl font-bold text-ink-900">
-                Bagian B — Essay Singkat
-              </h2>
-              <span className="text-xs font-semibold text-ink-500 tabular-nums">
-                {essayQuestions.length} Soal
-              </span>
-            </div>
-
-            <p className="rounded-xl border border-pink-200 bg-pink-50 px-4 py-3 text-sm text-ink-600">
-              Huruf besar/kecil dan tanda baca akhir diabaikan saat penilaian
-              otomatis. Perhatikan penggunaan apostrof (seperti{' '}
-              <strong className="font-semibold text-ink-900">it&apos;s</strong>{' '}
-              vs <strong className="font-semibold text-ink-900">its</strong>).
-            </p>
-
-            {essayQuestions.map((question, idx) => (
-              <EssayItem
-                key={question.id}
-                question={question}
-                number={multipleChoiceQuestions.length + idx + 1}
-                registration={register(question.id)}
-                disabled={isLocked}
-                errorMessage={errors[question.id]?.message}
-                gradedResult={resultByQuestionId.get(question.id)}
-              />
-            ))}
-          </section>
-        ) : null}
 
         {/* Submit / Bottom Retry Actions */}
         <div className="pb-4">

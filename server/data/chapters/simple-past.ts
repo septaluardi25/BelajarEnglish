@@ -150,6 +150,7 @@ export const bab10SimplePast: ServerChapter = {
           type: 'example',
           en: "Yes, I did. / No, I didn't.",
           id: 'Ya, (saya belajar). / Tidak, (saya tidak belajar).',
+          audioText: "Yes, I did. No, I didn't.",
         },
         {
           type: 'heading',
@@ -157,7 +158,7 @@ export const bab10SimplePast: ServerChapter = {
         },
         {
           type: 'paragraph',
-          text: 'Jika kalimat di masa lampau hanya menjelaskan keadaan, profesi, atau lokasi (tanpa kata kerja aksi), pakai **was** atau **were** (lihat Bab 4), **bukan** "did".',
+          text: 'Jika kalimat di masa lampau hanya menjelaskan keadaan, profesi, atau lokasi (tanpa kata kerja aksi), pakai **was** atau **were** (lihat Bab 5), **bukan** "did".',
         },
         {
           type: 'tip',

@@ -113,6 +113,19 @@ export const bab04ToBe: ServerChapter = {
           ],
         },
         {
+          type: 'example',
+          en: "Yes, I was. / No, I wasn't.",
+          id: 'Ya, saya sakit. / Tidak, saya tidak sakit.',
+          audioText: "Yes, I was. No, I wasn't.",
+          note: 'Jawaban singkat lampau memakai was/were sesuai subjek.',
+        },
+        {
+          type: 'example',
+          en: "Yes, they were. / No, they weren't.",
+          id: 'Ya, mereka di rumah. / Tidak, mereka tidak di rumah.',
+          audioText: "Yes, they were. No, they weren't.",
+        },
+        {
           type: 'tip',
           variant: 'info',
           text: 'Singkatan "was not" = **wasn\'t**, "were not" = **weren\'t**. Keterangan waktu yang sering dipakai: **yesterday** (kemarin), **last night** (tadi malam), **last week** (minggu lalu), **two days ago** (dua hari lalu).',

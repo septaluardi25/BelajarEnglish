@@ -5,14 +5,14 @@
 
 | Atribut | Detail |
 |---|---|
-| **Versi Dokumen** | 1.0 |
+| **Versi Dokumen** | 1.4 |
 | **Target Pembaca** | Junior Frontend/Backend Engineer & AI Coding Assistant |
 | **Platform** | Web Desktop & Mobile (Responsive SPA — **tidak ada** aplikasi native) |
 | **Bahasa Pengantar** | Bahasa Indonesia (penjelasan & UI), Bahasa Inggris `en-US` (contoh & audio) |
 | **Tech Stack** | React (Vite) + TypeScript + Express + Tailwind CSS v4 |
 | **Deployment** | Vercel (Static SPA + 1 Express Serverless Function) |
 | **Desain UI** | Google Stitch Project [`10679428808495692988`](https://stitch.google.com/projects/10679428808495692988) — tema modern putih & pink (Design System `node_7532509022675231269`, lihat [DESIGN.md](./DESIGN.md)) |
-| **Sumber Materi** | 11 file bab siap pakai di [docs/content/](./content/_FORMAT.md) |
+| **Sumber Materi** | 24 file bab TypeScript di `server/data/chapters/<slug>.ts` (format di [docs/content/_FORMAT.md](./content/_FORMAT.md)) & 85 kata kerja di `server/data/verbs.ts` |
 
 ---
 
@@ -37,14 +37,14 @@ Membangun website pembelajaran Bahasa Inggris tingkat dasar untuk **remaja dan d
 
 ### 2.2 Alur Pengguna Utama
 1. Pengguna membuka **Beranda (`/`)**, melihat pengantar singkat, ringkasan progres (jika sudah pernah belajar), dan tombol **"Mulai Belajar"** atau **"Lanjutkan Bab X"**.
-2. Pengguna membuka **Daftar Bab (`/bab`)**, melihat 11 bab berurutan beserta status (`Belum dimulai`, `Sedang dipelajari`, `Lulus` jika nilai kuis ≥ 70%), lalu memilih bab.
-3. Di **Halaman Materi (`/bab/:slug`)**, pengguna membaca sub-materi (misal Materi 3.1, Materi 3.2), memutar suara contoh kalimat/tabel/kosakata dengan pilihan kecepatan `Normal (1.0x)` atau `Pelan (0.75x)`, dan menandai materi selesai.
-4. Di **Halaman Latihan (`/bab/:slug/latihan`)**, pengguna menjawab **10 soal Pilihan Ganda** (seluruh soal latihan menggunakan format Pilihan Ganda `A/B/C/D` untuk pengalaman belajar yang cepat & ramah pemula) lalu klik **"Periksa Jawaban"**.
+2. Pengguna membuka **Daftar Bab (`/bab`)**, melihat 24 bab berurutan beserta status (`Belum dimulai`, `Sedang dipelajari`, `Lulus` jika nilai kuis ≥ 70%), lalu memilih bab.
+3. Di **Halaman Materi (`/bab/:slug`)**, pengguna membaca sub-materi (misal Materi 4.1, Materi 4.2), memutar suara contoh kalimat/tabel/kosakata dengan pilihan kecepatan `Normal (1.0x)` atau `Pelan (0.75x)`, dan menandai materi selesai.
+4. Di **Halaman Latihan (`/bab/:slug/latihan`)**, pengguna menjawab **10 soal Pilihan Ganda** (seluruh 240 soal latihan menggunakan format Pilihan Ganda `A/B/C/D` untuk pengalaman belajar yang cepat & ramah pemula) lalu klik **"Periksa Jawaban"**.
 5. Frontend mengirim jawaban ke Express (`POST /api/chapters/:slug/check`). Server menilai dan mengembalikan skor, status lulus/belum, jawaban benar/contoh jawaban, serta pembahasan tiap soal.
 6. Frontend menampilkan skor, menyorot benar/salah tiap soal, menyimpan skor terbaik ke `localStorage` (Zustand), dan menampilkan toast notifikasi (`react-hot-toast`).
-7. Pengguna juga dapat membuka **Kamus Verb 1, 2, 3 (`/kamus-verb`)** untuk mencari, memfilter (`Irregular` dengan pola `AAA/ABB/ABC/ABA` dan `Regular`), serta mendengarkan pelafalan `en-US` untuk 61 kata kerja dasar beserta contoh kalimatnya.
+7. Pengguna juga dapat membuka **Kamus Verb 1, 2, 3 (`/kamus-verb`)** untuk mencari, memfilter (`Irregular` dengan pola `AAA/ABB/ABC/ABA` dan `Regular`), dengan progressive loading (`20` kata kerja awal + `"Tampilkan 20 Berikutnya"` / `"Tampilkan Semua"`), serta mendengarkan pelafalan `en-US` untuk **85 kata kerja dasar** beserta contoh kalimatnya.
 
-### 2.3 Daftar 21 Bab (Kurikulum Versi 1.3 — Urutan Runtut CEFR A0–A2 Bridge)
+### 2.3 Daftar 24 Bab (Kurikulum Versi 1.4 — Urutan Runtut CEFR A0 → A1 → A2)
 
 | No | `id` & `slug` | Judul Bab | Judul Inggris | Estimasi | Fase Belajar |
 |---:|---|---|---|---:|---|
@@ -59,16 +59,19 @@ Membangun website pembelajaran Bahasa Inggris tingkat dasar untuk **remaja dan d
 | 9 | `demonstratives` | Kata Tunjuk | This, That, These, Those | 15 mnt | Fase 2: Kalimat Dasar, Benda & Kepemilikan |
 | 10 | `there-is-are` | There is / There are & Some / Any | There is / There are & Some / Any | 20 mnt | Fase 2: Kalimat Dasar, Benda & Kepemilikan |
 | 11 | `prepositions` | Kata Depan Waktu & Tempat | Prepositions: in, on, at | 25 mnt | Fase 2: Kalimat Dasar, Benda & Kepemilikan |
-| 12 | `simple-present` | Simple Present Tense | Simple Present Tense | 30 mnt | Fase 3: 5 Tenses Inti & Bertanya |
-| 13 | `present-continuous` | Present Continuous Tense | Present Continuous Tense | 25 mnt | Fase 3: 5 Tenses Inti & Bertanya |
-| 14 | `simple-past` | Simple Past Tense | Simple Past Tense | 30 mnt | Fase 3: 5 Tenses Inti & Bertanya |
-| 15 | `wh-questions` | Kata Tanya (WH-Questions) | WH-Questions: What, Where, When, Who, Why, How | 25 mnt | Fase 3: 5 Tenses Inti & Bertanya |
-| 16 | `simple-future` | Simple Future Tense | Simple Future Tense | 25 mnt | Fase 3: 5 Tenses Inti & Bertanya |
-| 17 | `present-perfect` | Present Perfect Tense | Present Perfect Tense (have / has + V3) | 30 mnt | Fase 3: 5 Tenses Inti & Bertanya |
-| 18 | `basic-modals` | Kata Kerja Bantu Dasar | Basic Modals: can, must, should | 20 mnt | Fase 4: Ekspresi, Majemuk & Percakapan Nyata |
-| 19 | `adjectives-comparatives` | Kata Sifat & Perbandingan | Adjectives, Comparatives & Adverbs of Frequency | 25 mnt | Fase 4: Ekspresi, Majemuk & Percakapan Nyata |
-| 20 | `conjunctions` | Kata Penghubung Dasar | Conjunctions: and, but, or, because, so | 20 mnt | Fase 4: Ekspresi, Majemuk & Percakapan Nyata |
-| 21 | `daily-expressions` | Percakapan Sehari-hari | Daily Phrases: Shopping, Directions & Polite Requests | 25 mnt | Fase 4: Ekspresi, Majemuk & Percakapan Nyata |
+| 12 | `simple-present` | Simple Present Tense | Simple Present Tense | 30 mnt | Fase 3: 6 Tenses Inti & Bertanya |
+| 13 | `present-continuous` | Present Continuous Tense | Present Continuous Tense | 25 mnt | Fase 3: 6 Tenses Inti & Bertanya |
+| 14 | `simple-past` | Simple Past Tense | Simple Past Tense | 30 mnt | Fase 3: 6 Tenses Inti & Bertanya |
+| 15 | `past-continuous` | Past Continuous Tense | Past Continuous Tense (was / were + V-ing) | 25 mnt | Fase 3: 6 Tenses Inti & Bertanya |
+| 16 | `wh-questions` | Kata Tanya (WH-Questions) | WH-Questions: What, Where, When, Who, Why, How | 25 mnt | Fase 3: 6 Tenses Inti & Bertanya |
+| 17 | `simple-future` | Simple Future Tense | Simple Future Tense | 25 mnt | Fase 3: 6 Tenses Inti & Bertanya |
+| 18 | `present-perfect` | Present Perfect Tense | Present Perfect Tense (have / has + V3) | 30 mnt | Fase 3: 6 Tenses Inti & Bertanya |
+| 19 | `basic-modals` | Kata Kerja Bantu Dasar | Basic Modals: can, must, should | 20 mnt | Fase 4: Ekspresi, Kalimat Kompleks A2 & Percakapan Nyata |
+| 20 | `adjectives-comparatives` | Kata Sifat & Perbandingan | Adjectives, Comparatives & Adverbs of Frequency | 25 mnt | Fase 4: Ekspresi, Kalimat Kompleks A2 & Percakapan Nyata |
+| 21 | `conjunctions` | Kata Penghubung Dasar | Conjunctions: and, but, or, because, so | 20 mnt | Fase 4: Ekspresi, Kalimat Kompleks A2 & Percakapan Nyata |
+| 22 | `gerund-infinitive` | Gerund & To-Infinitive Dasar | Basic Gerund (V-ing) vs To-Infinitive (to + V1) | 25 mnt | Fase 4: Ekspresi, Kalimat Kompleks A2 & Percakapan Nyata |
+| 23 | `conditionals-basic` | Kalimat Pengandaian Dasar | Basic Conditionals (Zero & First Conditional) | 25 mnt | Fase 4: Ekspresi, Kalimat Kompleks A2 & Percakapan Nyata |
+| 24 | `daily-expressions` | Percakapan Sehari-hari | Daily Phrases: Shopping, Directions & Polite Requests | 25 mnt | Fase 4: Ekspresi, Kalimat Kompleks A2 & Percakapan Nyata |
 
 ### 2.4 Catatan Sumber Materi, Hak Cipta & Koreksi Akurasi
 Materi mengacu pada cakupan topik *Basic English for Young Learners* (Mujahidah dkk., IAIN Parepare, 2020), namun **tidak disalin kata per kata** karena dua alasan:
@@ -540,11 +543,11 @@ Semua endpoint berada di bawah prefix `/api` dan mengembalikan `Content-Type: ap
 Cek status backend.
 - **Response `200 OK`:**
   ```json
-  { "status": "ok", "chapterCount": 11 }
+  { "status": "ok", "chapterCount": 24 }
   ```
 
 ### 6.2 `GET /api/chapters`
-Mengambil daftar ringkasan seluruh 11 bab (terurut dari `order: 1` sampai `order: 11`).
+Mengambil daftar ringkasan seluruh 24 bab (terurut dari `order: 1` sampai `order: 24`).
 - **Response `200 OK`:**
   ```json
   {
