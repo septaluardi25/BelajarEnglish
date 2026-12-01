@@ -10,6 +10,9 @@ const PREFERRED_VOICE_PATTERNS = [
 ];
 
 let activeSpeakingId: string | null = null;
+let activeUtterance: SpeechSynthesisUtterance | null = null;
+let cachedEnglishVoice: SpeechSynthesisVoice | null = null;
+let voicesListenerInitialized = false;
 const listeners = new Set<() => void>();
 
 function notifyListeners(): void {
@@ -47,14 +50,9 @@ export function sanitizeSpeechText(raw: string): string {
   return raw.replace(/\s*\/\s*/g, ', ').trim();
 }
 
-export function stopAllSpeech(): void {
-  if (isSpeechSynthesisSupported()) {
-    window.speechSynthesis.cancel();
-  }
-  setActiveSpeakingId(null);
-}
-
-function pickEnglishVoice(voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | null {
+function pickEnglishVoice(
+  voices: SpeechSynthesisVoice[]
+): SpeechSynthesisVoice | null {
   if (voices.length === 0) {
     return null;
   }
@@ -83,6 +81,45 @@ function pickEnglishVoice(voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice 
   return anyEnglish ?? null;
 }
 
+function refreshCachedVoice(): void {
+  if (!isSpeechSynthesisSupported()) {
+    return;
+  }
+  cachedEnglishVoice = pickEnglishVoice(window.speechSynthesis.getVoices());
+}
+
+function ensureVoicesInitialized(): void {
+  if (voicesListenerInitialized || !isSpeechSynthesisSupported()) {
+    return;
+  }
+  voicesListenerInitialized = true;
+  refreshCachedVoice();
+
+  try {
+    if (typeof window.speechSynthesis.addEventListener === 'function') {
+      window.speechSynthesis.addEventListener(
+        'voiceschanged',
+        refreshCachedVoice
+      );
+      return;
+    }
+  } catch {
+    // Fallback ke properti onvoiceschanged untuk browser/WebView lama
+  }
+
+  if ('onvoiceschanged' in window.speechSynthesis) {
+    window.speechSynthesis.onvoiceschanged = refreshCachedVoice;
+  }
+}
+
+export function stopAllSpeech(): void {
+  activeUtterance = null;
+  if (isSpeechSynthesisSupported()) {
+    window.speechSynthesis.cancel();
+  }
+  setActiveSpeakingId(null);
+}
+
 export interface UseSpeechResult {
   isSupported: boolean;
   speakingId: string | null;
@@ -99,7 +136,6 @@ export function useSpeech(): UseSpeechResult {
     () => null
   );
 
-  const selectedVoiceRef = useRef<SpeechSynthesisVoice | null>(null);
   const ownedSpeechIdRef = useRef<string | null>(null);
 
   useEffect(() => {
@@ -107,22 +143,14 @@ export function useSpeech(): UseSpeechResult {
       return;
     }
 
-    const loadVoices = () => {
-      const voices = window.speechSynthesis.getVoices();
-      selectedVoiceRef.current = pickEnglishVoice(voices);
-    };
-
-    loadVoices();
-    window.speechSynthesis.addEventListener('voiceschanged', loadVoices);
+    ensureVoicesInitialized();
 
     return () => {
-      window.speechSynthesis.removeEventListener('voiceschanged', loadVoices);
       if (
         ownedSpeechIdRef.current !== null &&
         activeSpeakingId === ownedSpeechIdRef.current
       ) {
-        window.speechSynthesis.cancel();
-        setActiveSpeakingId(null);
+        stopAllSpeech();
       }
     };
   }, [isSupported]);
@@ -149,6 +177,7 @@ export function useSpeech(): UseSpeechResult {
         return;
       }
 
+      ensureVoicesInitialized();
       window.speechSynthesis.cancel();
 
       const utterance = new SpeechSynthesisUtterance(cleanText);
@@ -156,17 +185,22 @@ export function useSpeech(): UseSpeechResult {
       utterance.rate = speechRate;
 
       const voice =
-        selectedVoiceRef.current ??
+        cachedEnglishVoice ??
         pickEnglishVoice(window.speechSynthesis.getVoices());
       if (voice) {
-        selectedVoiceRef.current = voice;
+        cachedEnglishVoice = voice;
         utterance.voice = voice;
       }
 
+      // Simpan referensi modul agar tidak terkena GC Chromium sebelum onend
+      activeUtterance = utterance;
       ownedSpeechIdRef.current = speechId;
       setActiveSpeakingId(speechId);
 
       utterance.onend = () => {
+        if (activeUtterance === utterance) {
+          activeUtterance = null;
+        }
         if (activeSpeakingId === speechId) {
           ownedSpeechIdRef.current = null;
           setActiveSpeakingId(null);
@@ -174,6 +208,9 @@ export function useSpeech(): UseSpeechResult {
       };
 
       utterance.onerror = (event) => {
+        if (activeUtterance === utterance) {
+          activeUtterance = null;
+        }
         if (activeSpeakingId === speechId) {
           ownedSpeechIdRef.current = null;
           setActiveSpeakingId(null);

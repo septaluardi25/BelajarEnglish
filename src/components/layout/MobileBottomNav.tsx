@@ -1,10 +1,11 @@
-import { NavLink } from 'react-router';
+import { Link, NavLink, useLocation } from 'react-router';
 import { useChapters } from '../../hooks/useChapters.js';
 import { getRecommendedChapterSlug } from '../../lib/progress.js';
 import { useProgressStore } from '../../store/progressStore.js';
 import { Icon } from '../common/Icon.js';
 
 export function MobileBottomNav() {
+  const { pathname } = useLocation();
   const { data: chapters } = useChapters();
   const lastVisitedSlug = useProgressStore((state) => state.lastVisitedSlug);
   const quizResults = useProgressStore((state) => state.quizResults);
@@ -14,6 +15,10 @@ export function MobileBottomNav() {
     : lastVisitedSlug ?? 'alphabet-greetings';
 
   const continueTo = recommendedSlug ? `/bab/${recommendedSlug}` : '/bab';
+  const isContinueActive =
+    recommendedSlug !== null &&
+    (pathname === `/bab/${recommendedSlug}` ||
+      pathname.startsWith(`/bab/${recommendedSlug}/`));
 
   return (
     <nav
@@ -67,27 +72,22 @@ export function MobileBottomNav() {
           )}
         </NavLink>
 
-        <NavLink
+        <Link
           to={continueTo}
-          className={({ isActive }) =>
-            `flex flex-col items-center justify-center gap-0.5 text-xs font-semibold transition-colors ${
-              isActive ? 'text-pink-600' : 'text-ink-500'
-            }`
-          }
+          aria-current={isContinueActive ? 'page' : undefined}
+          className={`flex flex-col items-center justify-center gap-0.5 text-xs font-semibold transition-colors ${
+            isContinueActive ? 'text-pink-600' : 'text-ink-500'
+          }`}
         >
-          {({ isActive }) => (
-            <>
-              <span
-                className={`flex h-7 w-12 items-center justify-center rounded-full ${
-                  isActive ? 'bg-pink-50' : ''
-                }`}
-              >
-                <Icon name="play_circle" className="text-[22px]" />
-              </span>
-              <span>Lanjut</span>
-            </>
-          )}
-        </NavLink>
+          <span
+            className={`flex h-7 w-12 items-center justify-center rounded-full ${
+              isContinueActive ? 'bg-pink-50' : ''
+            }`}
+          >
+            <Icon name="play_circle" className="text-[22px]" />
+          </span>
+          <span>Lanjut</span>
+        </Link>
       </div>
     </nav>
   );

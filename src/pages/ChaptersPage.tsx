@@ -27,6 +27,7 @@ export function ChaptersPage() {
     (state) => state.completedLessonIds
   );
   const quizResults = useProgressStore((state) => state.quizResults);
+  const lastVisitedSlug = useProgressStore((state) => state.lastVisitedSlug);
   const resetProgress = useProgressStore((state) => state.resetProgress);
 
   if (isLoading) {
@@ -71,7 +72,15 @@ export function ChaptersPage() {
     { id: 'passed', label: 'Lulus', count: passedChapters.length },
   ];
 
+  const hasAnyProgress =
+    completedLessonIds.length > 0 ||
+    Object.keys(quizResults).length > 0 ||
+    lastVisitedSlug !== null;
+
   const handleResetProgress = () => {
+    if (!hasAnyProgress) {
+      return;
+    }
     const confirmed = window.confirm(
       'Yakin ingin menghapus seluruh progres belajar dan skor latihan? Tindakan ini tidak bisa dibatalkan.'
     );
@@ -115,7 +124,9 @@ export function ChaptersPage() {
                 <button
                   type="button"
                   onClick={handleResetProgress}
-                  className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-ink-600 transition-colors hover:border-pink-600 hover:bg-pink-50 hover:text-ink-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600"
+                  disabled={!hasAnyProgress}
+                  aria-disabled={!hasAnyProgress}
+                  className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-ink-600 transition-colors hover:border-pink-600 hover:bg-pink-50 hover:text-ink-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-border disabled:hover:bg-surface disabled:hover:text-ink-600"
                 >
                   <Icon name="restart_alt" className="text-[16px]" />
                   <span>Reset Progres</span>

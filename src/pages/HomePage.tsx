@@ -45,7 +45,7 @@ export function HomePage() {
   const lastVisitedSlug = useProgressStore((state) => state.lastVisitedSlug);
 
   if (isLoading) {
-    return <LoadingState message="Memuat beranda DasarEnglish..." cards={3} />;
+    return <LoadingState message="Memuat beranda Polkadot..." cards={3} />;
   }
 
   if (isError || !chapters) {

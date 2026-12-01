@@ -22,7 +22,7 @@ export function Navbar() {
             <Icon name="school" className="text-[20px]" />
           </span>
           <span className="font-heading text-lg font-extrabold tracking-tight text-ink-900">
-            Dasar<span className="text-pink-600">English</span>
+            Polka<span className="text-pink-600">dot</span>
           </span>
         </Link>
 

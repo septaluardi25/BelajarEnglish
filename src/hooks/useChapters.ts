@@ -13,7 +13,7 @@ const FIVE_MINUTES_MS = 5 * 60 * 1000;
 export function useChapters() {
   return useQuery({
     queryKey: ['chapters'] as const,
-    queryFn: getChapters,
+    queryFn: ({ signal }) => getChapters(signal),
     staleTime: FIVE_MINUTES_MS,
     retry: 1,
   });
@@ -22,11 +22,11 @@ export function useChapters() {
 export function useChapter(slug: string | undefined) {
   return useQuery({
     queryKey: ['chapter', slug] as const,
-    queryFn: () => {
+    queryFn: ({ signal }) => {
       if (!slug) {
         throw new ApiError(400, 'MISSING_SLUG', 'Slug bab tidak ditemukan.');
       }
-      return getChapterBySlug(slug);
+      return getChapterBySlug(slug, signal);
     },
     enabled: Boolean(slug),
     staleTime: FIVE_MINUTES_MS,

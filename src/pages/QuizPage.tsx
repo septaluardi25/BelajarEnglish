@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm, type FieldErrors } from 'react-hook-form';
 import toast from 'react-hot-toast';
@@ -20,6 +20,7 @@ import { MultipleChoiceItem } from '../components/quiz/MultipleChoiceItem.js';
 import { QuizResultSummary } from '../components/quiz/QuizResultSummary.js';
 import { useChapter, useCheckQuiz } from '../hooks/useChapters.js';
 import { ApiError } from '../lib/api.js';
+import { useProgressStore } from '../store/progressStore.js';
 import { NotFoundPage } from './NotFoundPage.js';
 
 type QuizFormValues = Record<string, string>;
@@ -269,6 +270,17 @@ function QuizForm({ chapter, navigation }: QuizFormProps) {
 export function QuizPage() {
   const { slug } = useParams();
   const { data, isLoading, isError, error, refetch } = useChapter(slug);
+  const setLastVisitedSlug = useProgressStore(
+    (state) => state.setLastVisitedSlug
+  );
+
+  const chapterSlug = data?.chapter.slug;
+
+  useEffect(() => {
+    if (chapterSlug) {
+      setLastVisitedSlug(chapterSlug);
+    }
+  }, [chapterSlug, setLastVisitedSlug]);
 
   if (isLoading) {
     return <LoadingState message="Memuat soal latihan..." cards={3} />;

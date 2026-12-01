@@ -55,6 +55,32 @@ chaptersRouter.post('/:slug/check', (req, res) => {
     return;
   }
 
+  const rawAnswers =
+    req.body && typeof req.body === 'object' && !Array.isArray(req.body)
+      ? (req.body as { answers?: unknown }).answers
+      : undefined;
+
+  if (
+    rawAnswers &&
+    typeof rawAnswers === 'object' &&
+    !Array.isArray(rawAnswers) &&
+    Object.keys(rawAnswers).length > 20
+  ) {
+    res.status(400).json({
+      error: {
+        code: 'VALIDATION_ERROR',
+        message: 'Jumlah jawaban melebihi batas maksimal.',
+        details: [
+          {
+            path: 'answers',
+            message: 'Jumlah jawaban melebihi batas maksimal (20).',
+          },
+        ],
+      },
+    });
+    return;
+  }
+
   const parsed = CheckQuizRequestSchema.safeParse(req.body);
   if (!parsed.success) {
     res.status(400).json({

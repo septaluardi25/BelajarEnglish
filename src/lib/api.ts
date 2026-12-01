@@ -41,7 +41,10 @@ async function requestJson<T>(
         ...init?.headers,
       },
     });
-  } catch {
+  } catch (err) {
+    if (err instanceof DOMException && err.name === 'AbortError') {
+      throw err;
+    }
     throw new ApiError(
       0,
       'NETWORK_ERROR',
@@ -72,20 +75,35 @@ async function requestJson<T>(
     );
   }
 
-  return schema.parse(payload);
+  const parsed = schema.safeParse(payload);
+  if (!parsed.success) {
+    throw new ApiError(
+      502,
+      'INVALID_RESPONSE',
+      'Respons server tidak sesuai format. Silakan coba lagi.'
+    );
+  }
+
+  return parsed.data;
 }
 
-export async function getChapters(): Promise<ChapterSummary[]> {
-  const data = await requestJson('/chapters', ChaptersListResponseSchema);
+export async function getChapters(
+  signal?: AbortSignal
+): Promise<ChapterSummary[]> {
+  const data = await requestJson('/chapters', ChaptersListResponseSchema, {
+    signal,
+  });
   return data.chapters;
 }
 
 export async function getChapterBySlug(
-  slug: string
+  slug: string,
+  signal?: AbortSignal
 ): Promise<ChapterDetailResponse> {
   return requestJson(
     `/chapters/${encodeURIComponent(slug)}`,
-    ChapterDetailResponseSchema
+    ChapterDetailResponseSchema,
+    { signal }
   );
 }
 

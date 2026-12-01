@@ -1,16 +1,32 @@
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
 import { Outlet, useLocation } from 'react-router';
 import { stopAllSpeech } from '../../hooks/useSpeech.js';
 import { MobileBottomNav } from './MobileBottomNav.js';
 import { Navbar } from './Navbar.js';
 
+function scrollToTopImmediately(): void {
+  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
+}
+
 export function AppLayout() {
-  const { pathname } = useLocation();
+  const { pathname, search, key } = useLocation();
 
   useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+  }, []);
+
+  useLayoutEffect(() => {
     stopAllSpeech();
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [pathname]);
+    scrollToTopImmediately();
+    const rafId = window.requestAnimationFrame(scrollToTopImmediately);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+    };
+  }, [pathname, search, key]);
 
   return (
     <div className="flex min-h-screen flex-col bg-canvas text-ink-900">
@@ -20,7 +36,7 @@ export function AppLayout() {
       </main>
       <footer className="hidden border-t border-border bg-surface py-6 text-center text-sm text-ink-500 md:block">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          DasarEnglish — Belajar Bahasa Inggris dari dasar secara terstruktur.
+          Polkadot — Belajar Bahasa Inggris dari dasar secara terstruktur.
         </div>
       </footer>
       <MobileBottomNav />

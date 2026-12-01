@@ -82,6 +82,13 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
+const FORBIDDEN_SLUGS = new Set(['__proto__', 'constructor', 'prototype']);
+const VALID_SLUG_PATTERN = /^[a-z0-9-]+$/;
+
+function isSafeSlug(slug: string): boolean {
+  return !FORBIDDEN_SLUGS.has(slug) && VALID_SLUG_PATTERN.test(slug);
+}
+
 function sanitizePersistedProgress(persisted: unknown): ProgressData {
   if (!isRecord(persisted)) {
     return { ...INITIAL_PROGRESS_DATA };
@@ -101,20 +108,37 @@ function sanitizePersistedProgress(persisted: unknown): ProgressData {
   if (isRecord(persisted.quizResults)) {
     for (const [slug, entry] of Object.entries(persisted.quizResults)) {
       if (
+        isSafeSlug(slug) &&
         isRecord(entry) &&
         typeof entry.bestScore === 'number' &&
+        Number.isFinite(entry.bestScore) &&
         typeof entry.totalQuestions === 'number' &&
+        Number.isFinite(entry.totalQuestions) &&
+        entry.totalQuestions > 0 &&
         typeof entry.bestPercentage === 'number' &&
+        Number.isFinite(entry.bestPercentage) &&
         typeof entry.passed === 'boolean' &&
         typeof entry.attempts === 'number' &&
+        Number.isFinite(entry.attempts) &&
         typeof entry.lastAttemptAt === 'string'
       ) {
+        const safeTotal = Math.max(1, Math.round(entry.totalQuestions));
+        const safeBestScore = Math.max(
+          0,
+          Math.min(Math.round(entry.bestScore), safeTotal)
+        );
+        const safeBestPercentage = Math.max(
+          0,
+          Math.min(100, Math.round(entry.bestPercentage))
+        );
+        const safeAttempts = Math.max(0, Math.round(entry.attempts));
+
         quizResults[slug] = {
-          bestScore: entry.bestScore,
-          totalQuestions: entry.totalQuestions,
-          bestPercentage: entry.bestPercentage,
+          bestScore: safeBestScore,
+          totalQuestions: safeTotal,
+          bestPercentage: safeBestPercentage,
           passed: entry.passed,
-          attempts: entry.attempts,
+          attempts: safeAttempts,
           lastAttemptAt: entry.lastAttemptAt,
         };
       }
@@ -128,7 +152,7 @@ function sanitizePersistedProgress(persisted: unknown): ProgressData {
 
   const lastVisitedSlug =
     typeof persisted.lastVisitedSlug === 'string' &&
-    persisted.lastVisitedSlug.length > 0
+    isSafeSlug(persisted.lastVisitedSlug)
       ? persisted.lastVisitedSlug
       : null;
 
@@ -205,6 +229,10 @@ export const useProgressStore = create<ProgressState>()(
       }),
       migrate: (persistedState: unknown, _version: number): ProgressData =>
         sanitizePersistedProgress(persistedState),
+      merge: (persistedState: unknown, currentState: ProgressState): ProgressState => ({
+        ...currentState,
+        ...sanitizePersistedProgress(persistedState),
+      }),
     }
   )
 );

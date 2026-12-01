@@ -60,7 +60,9 @@ export function gradeChapterQuiz(
   answers: Record<string, string>
 ): CheckQuizResponse {
   const results: GradedQuestionResult[] = chapter.exercises.map((question) => {
-    const rawAnswer = answers[question.id] ?? '';
+    const rawAnswer = Object.hasOwn(answers, question.id)
+      ? answers[question.id]
+      : '';
 
     if (question.type === 'multiple_choice') {
       const normalizedChoice = rawAnswer.trim().toUpperCase();

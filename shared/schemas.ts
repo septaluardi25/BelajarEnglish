@@ -191,7 +191,12 @@ export const HealthResponseSchema = z.object({
 });
 
 export const CheckQuizRequestSchema = z.object({
-  answers: z.record(z.string().min(1), z.string().max(300)),
+  answers: z
+    .record(z.string().min(1).max(64), z.string().max(300))
+    .refine(
+      (obj) => Object.keys(obj).length <= 20,
+      'Jumlah jawaban melebihi batas maksimal (20).'
+    ),
 });
 
 export const GradedQuestionResultSchema = z.object({
