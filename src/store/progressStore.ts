@@ -94,6 +94,9 @@ function isSafeLessonId(lessonId: string): boolean {
   return VALID_LESSON_ID_PATTERN.test(lessonId);
 }
 
+const MAX_COMPLETED_LESSONS = 200;
+const MAX_QUIZ_RESULTS = 100;
+
 function sanitizePersistedProgress(persisted: unknown): ProgressData {
   if (!isRecord(persisted)) {
     return { ...INITIAL_PROGRESS_DATA };
@@ -103,15 +106,19 @@ function sanitizePersistedProgress(persisted: unknown): ProgressData {
     ? Array.from(
         new Set(
           persisted.completedLessonIds.filter(
-            (id): id is string => typeof id === 'string' && id.length > 0
+            (id): id is string => typeof id === 'string' && isSafeLessonId(id)
           )
         )
-      )
+      ).slice(0, MAX_COMPLETED_LESSONS)
     : [];
 
   const quizResults: Record<string, ChapterQuizProgress> = {};
   if (isRecord(persisted.quizResults)) {
+    let acceptedCount = 0;
     for (const [slug, entry] of Object.entries(persisted.quizResults)) {
+      if (acceptedCount >= MAX_QUIZ_RESULTS) {
+        break;
+      }
       if (
         isSafeSlug(slug) &&
         isRecord(entry) &&
@@ -146,6 +153,7 @@ function sanitizePersistedProgress(persisted: unknown): ProgressData {
           attempts: safeAttempts,
           lastAttemptAt: entry.lastAttemptAt,
         };
+        acceptedCount += 1;
       }
     }
   }

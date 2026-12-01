@@ -58,7 +58,7 @@ export function getOverallProgress(
  * Menentukan bab yang disarankan untuk tombol "Lanjut" (Hero & Mobile Bottom Nav):
  * 1. Jika `lastVisitedSlug` valid dan belum lulus -> lanjutkan bab tersebut.
  * 2. Jika belum pernah belajar atau bab terakhir sudah lulus -> bab belum lulus pertama sesuai `order`.
- * 3. Jika semua 11 bab sudah lulus -> kembalikan `null` (arahkan ke `/bab`).
+ * 3. Jika semua bab sudah lulus -> kembalikan `null` (arahkan ke `/bab`).
  */
 export function getRecommendedChapterSlug(
   chapters: readonly Pick<ChapterSummary, 'slug' | 'order'>[],

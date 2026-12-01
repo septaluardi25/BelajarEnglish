@@ -193,7 +193,14 @@ export const HealthResponseSchema = z.object({
 export const CheckQuizRequestSchema = z
   .object({
     answers: z
-      .record(z.string().min(1).max(64), z.string().max(300))
+      .record(
+        z
+          .string()
+          .min(1)
+          .max(64)
+          .regex(/^[a-z0-9-]+-q\d+$/, 'Format ID soal tidak valid.'),
+        z.string().max(300)
+      )
       .refine(
         (obj) => Object.keys(obj).length <= 20,
         'Jumlah jawaban melebihi batas maksimal (20).'

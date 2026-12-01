@@ -74,7 +74,7 @@ borderRadius:
 
 # 1. Overview & Theme
 
-**DasarEnglish** is a modern, high-contrast, distraction-free web application for Indonesian teenagers and adult beginners learning English from scratch (11 structured chapters with interactive pronunciation audio and quizzes).
+**Polkadot** *(sebelumnya DasarEnglish)* is a modern, high-contrast, distraction-free web application for Indonesian teenagers and adult beginners learning English from scratch (30 structured chapters from CEFR A0 to B1 Bridge with interactive pronunciation audio, Verb 1–2–3 dictionary, and multiple-choice quizzes).
 
 - **Aesthetic Direction:** Modern editorial EdTech — **Soft Pastel Pink (`#FBCFE8`)** structural anchors (navbar, hero & formula cards), **Vibrant Pink (`#DB2777`)** CTAs, crisp **Pure White (`#FFFFFF`)** reading cards on a **Soft Blush (`#FFF5F8`)** canvas, and **Deep Rose-Pink (`#500724` / `#831843`)** typography for sharp legibility with **zero black**.
 - **Personality:** Chic, modern, confident, crisp, and approachable — never childish, neon-heavy, or visually noisy.

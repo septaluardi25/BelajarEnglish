@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {
   ChapterSummarySchema,
+  CheckQuizRequestSchema,
   CheckQuizResponseSchema,
   PublicChapterDetailSchema,
   ServerChapterSchema,
@@ -77,8 +78,22 @@ function validateAllChapters(): void {
       );
       seenLessonIds.add(lesson.id);
 
-      // Invariant 8: Validasi TableBlock (jumlah kolom & rentang audioColumns)
+      // Invariant 8: Validasi TableBlock (jumlah kolom & rentang audioColumns) & balanced **bold**
+      const assertBalancedBold = (text: string, ctx: string) => {
+        const count = (text.match(/\*\*/g) ?? []).length;
+        assert.equal(
+          count % 2,
+          0,
+          `Format **bold** tidak berpasangan pada ${ctx}: "${text.slice(0, 60)}"`
+        );
+      };
+
       lesson.blocks.forEach((block, blockIdx) => {
+        if (block.type === 'paragraph' || block.type === 'tip') {
+          assertBalancedBold(block.text, `${lesson.id}#b${blockIdx}`);
+        } else if (block.type === 'example' && block.note) {
+          assertBalancedBold(block.note, `${lesson.id}#b${blockIdx}.note`);
+        }
         if (block.type === 'table') {
           const headerCount = block.headers.length;
           block.rows.forEach((row, rowIdx) => {
@@ -272,6 +287,22 @@ function runGradingUnitTests(): void {
   assert.equal(emptyResult.passed, false);
   assert.equal(emptyResult.results.length, 10);
   assert.ok(emptyResult.results.every((r) => !r.isCorrect && r.userAnswer === ''));
+
+  // Test 12: Keamanan — CheckQuizRequestSchema menolak key prototype pollution & format tidak valid
+  assert.equal(
+    CheckQuizRequestSchema.safeParse(
+      JSON.parse('{"answers":{"__proto__":"A"}}')
+    ).success,
+    false
+  );
+  assert.equal(
+    CheckQuizRequestSchema.safeParse({ answers: { constructor: 'A' } }).success,
+    false
+  );
+  assert.equal(
+    CheckQuizRequestSchema.safeParse({ answers: { 'pronouns-q1': 'C' } }).success,
+    true
+  );
 }
 
 function validateVerbsDictionary(): void {

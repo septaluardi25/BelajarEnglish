@@ -56,9 +56,9 @@ chaptersRouter.post('/:slug/check', (req, res) => {
   }
 
   if (
-    req.body &&
-    typeof req.body === 'object' &&
-    !Array.isArray(req.body) &&
+    !req.body ||
+    typeof req.body !== 'object' ||
+    Array.isArray(req.body) ||
     Object.keys(req.body as Record<string, unknown>).length > 5
   ) {
     res.status(400).json({

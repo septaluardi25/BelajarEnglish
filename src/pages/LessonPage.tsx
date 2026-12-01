@@ -6,7 +6,6 @@ import { Icon } from '../components/common/Icon.js';
 import { LoadingState } from '../components/common/LoadingState.js';
 import { BlockRenderer } from '../components/lesson/BlockRenderer.js';
 import { useChapter } from '../hooks/useChapters.js';
-import { stopAllSpeech } from '../hooks/useSpeech.js';
 import { ApiError } from '../lib/api.js';
 import { useProgressStore, type SpeechRate } from '../store/progressStore.js';
 import { NotFoundPage } from './NotFoundPage.js';
@@ -15,6 +14,12 @@ const SPEED_OPTIONS: readonly { rate: SpeechRate; label: string }[] = [
   { rate: 1, label: 'Normal 1.0x' },
   { rate: 0.75, label: 'Pelan 0.75x' },
 ];
+
+const VERB_REFERENCE_SLUGS = new Set([
+  'simple-past',
+  'present-perfect',
+  'passive-voice',
+]);
 
 export function LessonPage() {
   const { slug } = useParams();
@@ -42,10 +47,6 @@ export function LessonPage() {
   }, [chapterSlug, setLastVisitedSlug]);
 
   const requestedLessonId = searchParams.get('materi');
-
-  useEffect(() => {
-    stopAllSpeech();
-  }, [chapterSlug, requestedLessonId]);
 
   const hasInvalidLessonParam = Boolean(
     data &&
@@ -95,14 +96,13 @@ export function LessonPage() {
 
   const isActiveLessonDone = completedLessonIds.includes(activeLesson.id);
   const formattedOrder = String(chapter.order).padStart(2, '0');
+  const showVerbDictionaryShortcut = VERB_REFERENCE_SLUGS.has(chapter.slug);
 
   const handleSelectLesson = (lessonId: string) => {
     if (lessonId === activeLesson.id) {
       return;
     }
-    stopAllSpeech();
     setSearchParams({ materi: lessonId });
-    window.scrollTo(0, 0);
   };
 
   const handleMarkDone = () => {
@@ -127,17 +127,28 @@ export function LessonPage() {
     <div className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
       {/* Mobile Horizontal Sub-Lesson Pills (< 1024px) */}
       <div className="mb-6 flex flex-col gap-3 lg:hidden">
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="inline-flex items-center rounded-full border border-pink-200 bg-pink-50 px-3 py-1 text-xs font-semibold text-pink-700 tabular-nums">
             Bab {formattedOrder} · {chapter.estimatedMinutes} mnt
           </span>
-          <Link
-            to={`/bab/${chapter.slug}/latihan`}
-            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-pink-600 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-pink-700"
-          >
-            <Icon name="quiz" className="text-[16px]" />
-            <span>Latihan</span>
-          </Link>
+          <div className="flex items-center gap-2">
+            {showVerbDictionaryShortcut ? (
+              <Link
+                to="/kamus-verb"
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-pink-200 bg-pink-50 px-3 py-1.5 text-xs font-semibold text-pink-700 transition-colors hover:border-pink-600 hover:bg-pink-100"
+              >
+                <Icon name="translate" className="text-[15px]" />
+                <span>Kamus Verb</span>
+              </Link>
+            ) : null}
+            <Link
+              to={`/bab/${chapter.slug}/latihan`}
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-pink-600 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-pink-700"
+            >
+              <Icon name="quiz" className="text-[16px]" />
+              <span>Latihan</span>
+            </Link>
+          </div>
         </div>
 
         <nav
@@ -240,8 +251,7 @@ export function LessonPage() {
                 <Icon name="quiz" className="text-[18px]" />
                 <span>Mulai Latihan Bab {chapter.order}</span>
               </Link>
-              {chapter.slug === 'simple-past' ||
-              chapter.slug === 'present-perfect' ? (
+              {showVerbDictionaryShortcut ? (
                 <Link
                   to="/kamus-verb"
                   className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-pink-200 bg-pink-50 px-4 py-2 text-xs font-semibold text-pink-700 transition-colors hover:border-pink-600 hover:bg-pink-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600"

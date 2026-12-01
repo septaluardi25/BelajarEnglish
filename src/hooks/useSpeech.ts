@@ -34,10 +34,6 @@ function subscribeSpeakingId(listener: () => void): () => void {
   };
 }
 
-function getSpeakingIdSnapshot(): string | null {
-  return activeSpeakingId;
-}
-
 export function isSpeechSynthesisSupported(): boolean {
   return (
     typeof window !== 'undefined' &&
@@ -118,13 +114,6 @@ export function stopAllSpeech(): void {
     window.speechSynthesis.cancel();
   }
   setActiveSpeakingId(null);
-}
-
-export interface UseSpeechResult {
-  isSupported: boolean;
-  speakingId: string | null;
-  speak: (text: string, speechId: string) => void;
-  stop: () => void;
 }
 
 export interface UseSpeechButtonResult {
@@ -247,54 +236,6 @@ export function useSpeechButton(speechId: string): UseSpeechButtonResult {
   return {
     isSupported,
     isPlaying,
-    speak,
-    stop,
-  };
-}
-
-export function useSpeech(): UseSpeechResult {
-  const isSupported = isSpeechSynthesisSupported();
-  const speechRate = useProgressStore((state) => state.speechRate);
-  const speakingId = useSyncExternalStore(
-    subscribeSpeakingId,
-    getSpeakingIdSnapshot,
-    () => null
-  );
-
-  const ownedSpeechIdRef = useRef<string | null>(null);
-
-  useEffect(() => {
-    if (!isSupported) {
-      return;
-    }
-
-    ensureVoicesInitialized();
-
-    return () => {
-      if (
-        ownedSpeechIdRef.current !== null &&
-        activeSpeakingId === ownedSpeechIdRef.current
-      ) {
-        stopAllSpeech();
-      }
-    };
-  }, [isSupported]);
-
-  const stop = useCallback(() => {
-    ownedSpeechIdRef.current = null;
-    stopAllSpeech();
-  }, []);
-
-  const speak = useCallback(
-    (text: string, speechId: string) => {
-      speakWithModuleState(text, speechId, speechRate, ownedSpeechIdRef);
-    },
-    [speechRate]
-  );
-
-  return {
-    isSupported,
-    speakingId,
     speak,
     stop,
   };

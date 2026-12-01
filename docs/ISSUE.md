@@ -1,190 +1,185 @@
-# ISSUE.md — Audit Putaran 4 & Ekspansi Kurikulum 24 Bab (Polkadot)
+# ISSUE.md — Audit Putaran 5: Code Review, Debugging & Keamanan (Polkadot — 30 Bab)
 
-**Tanggal Audit & Implementasi:** 2026-12-01 (Putaran 4 — 24 Bab · 48 Sub-Materi · 240 Soal PG · 85 Verb)  
-**Auditor:** Senior Engineering & Curriculum Review  
+**Tanggal Audit:** 2026-12-01 (Putaran 5 — Pasca Commit `d0c0dd5`, 30 Bab · 60 Sub-Materi · 300 Soal PG · 85 Verb)  
+**Auditor:** Senior Engineering Review  
 **Acuan Dokumen:** `docs/PRD.md`, `docs/DESIGN.md`, `docs/DATABASE_DESIGN.md`, `docs/API_DOCUMENTATION.md`, `docs/DEVELOPMENT_PLAN.md`  
 **Target Eksekutor:** Programmer Junior / AI Model Hemat  
-**Status Eksekusi:** **SELESAI DIIMPLEMENTASIKAN** (`ISS-25`–`ISS-32` & `SUG-13`–`SUG-15` selesai; hanya `ISS-10` smoke test live Vercel yang tersisa)
+**Status Eksekusi:** **SELESAI DIIMPLEMENTASIKAN** (`ISS-33`–`ISS-39` selesai; hanya `ISS-40` smoke test live Vercel yang tersisa)
 
 ---
 
-## 1. Ringkasan Eksekutif
+## 0. Aturan Keras untuk Eksekutor (Wajib Dibaca Sebelum Mengerjakan)
 
-Aplikasi **Polkadot** (pasca commit `37f2129`) berada dalam kondisi teknis & keamanan yang **sangat kuat**:
-- **Gerbang kualitas:** `npm run validate:content` (`21 bab, 42 materi, 210 soal PG, 85 kata kerja`), `npm run lint`, dan `npm run build` semuanya **exit code `0`** (**0 warning**).
-- **Keamanan:** Semua security headers aktif (`X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Resource-Policy: same-origin`), CSP `vercel.json` lengkap (`base-uri`, `form-action`, `object-src`, `frame-ancestors`), validasi ketat `.strict()` + pre-check key count sebelum Zod (`50kb` limit), **0** `.env`/secret, **0** `dangerouslySetInnerHTML`, **0** kebocoran kunci jawaban.
-
-Namun, hasil **audit baris-per-baris seluruh 21 bab (42 sub-materi & 210 soal)** ditambah **code review & maintainability check** menemukan:
-1. **1 Bug Rujukan Bab Usang (`ISS-25`)** di Bab 14 (*Simple Past*) yang masih merujuk `"Bab 4"` padahal *To Be* kini berada di **Bab 5**.
-2. **12 Bab yang Penjelasannya Masih Kurang / Terlalu Tipis (`ISS-26`, `ISS-27`, `ISS-28`)** — termasuk **4 aturan yang sudah diuji di soal kuis tetapi belum dijelaskan secara eksplisit di teks materi**.
-3. **4 Issue Teknis & Maintainability (`ISS-29` s.d. `ISS-32`)** — termasuk ketidaksesuaian nama file `bab-XX-*.ts` vs `order` aktual pada **17 file**, beban DOM `/kamus-verb` yang kembali naik (`425` tombol di mobile dengan 85 verb), pembersihan dead-code `EssayItem`, dan paritas `docs/content/`.
-
----
-
-## 2. Guardrail Wajib untuk Programmer Junior / AI Model Hemat
-
-> **WAJIB DITAATI sebelum mulai mengerjakan issue mana pun:**
-
-1. **Strict Library Allowlist:** **DILARANG** menambah/mengubah paket npm di luar `docs/DEVELOPMENT_PLAN.md` Bagian 5 (12 `dependencies` + 16 `devDependencies`). **DILARANG menjalankan `npm audit fix --force`**.
-2. **Zero-DB, Zero-Credential, Zero `dangerouslySetInnerHTML`.**
-3. **Batas Lapisan & ESM:** `src/` dilarang mengimpor dari `server/`/`api/`; seluruh import relatif di `api/`, `server/`, `shared/`, `scripts/` **wajib berekstensi `.js`**.
-4. **Kompatibilitas Progres (`localStorage`):** **DILARANG** mengubah `slug`, `lesson.id` (`<slug>-m1`, `<slug>-m2`), `question.id`, atau kunci storage `dasarenglish-progress-v1`.
-5. **Verifikasi Wajib Setelah Setiap Issue:**
-   ```powershell
-   npm run validate:content
-   npm run lint
-   npm run build
-   ```
+Sebelum menyentuh kode apa pun, patuhi 6 guardrail proyek ini:
+1. **DILARANG menambah npm package baru** (tetap 12 `dependencies` + 16 `devDependencies` di `package.json`). Jangan jalankan `npm audit fix --force` tanpa persetujuan user.
+2. **Zero-DB & Zero-Credential:** Tidak ada database, tidak ada login, tidak ada file `.env` yang di-commit.
+3. **Pertahankan kunci `localStorage` (`dasarenglish-progress-v1`), semua `slug`, dan `lesson.id`** agar progres pengguna lama tidak hilang.
+4. **DILARANG memakai `dangerouslySetInnerHTML`** — seluruh formatting teks wajib berupa elemen React aman.
+5. **Satu Serverless Function saja (`api/index.ts`)** dan semua import relatif di `api/`, `server/`, `shared/`, `scripts/` wajib berakhiran `.js`.
+6. **Gerbang wajib sebelum selesai:** `npm run validate:content`, `npm run lint`, dan `npm run build` semuanya wajib lulus dengan **exit code `0`** (0 error, 0 warning).
 
 ---
 
-## 3. Matriks Prioritas Issue Putaran 4 (`ISS-25` – `ISS-32` + `ISS-10`)
+## 1. Ringkasan Eksekutif Audit
 
-Kerjakan berurutan dari **P0 → P1 → P2**:
+| Dimensi Audit | Status | Temuan Kunci |
+|---|---|---|
+| **Fungsional & Data (30 Bab)** | **Lulus Validasi** | `30 bab`, `60 materi`, `300 soal PG`, `85 verb`, seluruh 4 rujukan silang (`Bab 2`, `Bab 5`, `Bab 19`, `Bab 24`) akurat, `0` kebocoran kunci jawaban, `0` error build/lint. |
+| **Debugging / UI Rendering** | **1 Bug P0 Ditemukan** | **58 potongan teks `*italic*` mentah bocor di layar** pada **19 dari 30 bab** karena `renderBoldText.tsx` hanya mem-parsing `**bold**` dan mengabaikan `*italic*`. |
+| **Keamanan (Security)** | **Perlu Hardening (P0)** | (1) Header drift `vercel.json` vs `server/app.ts` (HSTS, CORP, API CSP); (2) `sanitizePersistedProgress()` di `progressStore.ts` lupa memfilter `completedLessonIds` dengan `isSafeLessonId` & tanpa batas panjang array; (3) `CheckQuizRequestSchema` menerima key `__proto__`/`constructor`; (4) `npm audit` melaporkan 1 High CVE pada `zod < 4.6.6` (`GHSA-mrhx-c7xc-m3w5`). |
+| **Arsitektur & Performa** | **3 Peningkatan P1** | `MobileBottomNav` men-trigger `GET /api/chapters` sia-sia di Desktop; shortcut Kamus Verb hilang di Bab 29 (`passive-voice`) & di layar mobile; grid 30 bab di `/bab` belum punya pencarian/pengelompokan fase. |
+| **Code Hygiene & Docs** | **2 Cleanup P1** | Dead code (`EssayItem.tsx`, fungsi `useSpeech()` tidak terpakai) & beberapa bagian `docs/` masih menyebut `11 bab` / `24 bab` / `DasarEnglish` / `6 PG & 4 Essay`. |
+
+---
+
+## 2. Daftar Prioritas Issue (`ISS-33` – `ISS-40`)
 
 | ID | Prioritas | Kategori | Ringkasan Issue | File Utama | Status |
 |---|---|---|---|---|---|
-| `ISS-25` | **P0 — High** | Bug / Konten | Rujukan nomor bab usang di `Bab 14 (Simple Past)`: tertulis `"(lihat Bab 4)"`, diperbaiki ke **Bab 5** (*To Be*) | `server/data/chapters/simple-past.ts` | [x] |
-| `ISS-26` | **P0 — High** | Pedagogi / Gap Soal | **4 aturan yang diuji di soal kuis** kini dijelaskan eksplisit di materi (Bab 08, Bab 16, Bab 18, Bab 20) | `possessive-imperatives.ts`, `wh-questions.ts`, `present-perfect.ts`, `adjectives-comparatives.ts` | [x] |
-| `ISS-27` | **P1 — Medium** | Kelengkapan Materi | Penjelasan diperkaya pada **6 bab Fase 1–2 & WH-Questions** (`time-dates`, `to-be`, `singular-plural`, `demonstratives`, `prepositions`, `wh-questions`) | `server/data/chapters/*.ts` | [x] |
-| `ISS-28` | **P1 — Medium** | Kelengkapan Materi | Penjelasan diperkaya pada **4 bab Fase 4** (`basic-modals`, `adjectives-comparatives`, `conjunctions`, `daily-expressions` — termasuk 2 mini-dialog A ↔ B) | `server/data/chapters/*.ts` | [x] |
-| `ISS-29` | **P1 — Medium** | Maintainability / DX | Seluruh file `server/data/chapters/` di-rename menjadi `<slug>.ts` tanpa prefiks nomor usang + catatan SSOT di `docs/content/_FORMAT.md` | `server/data/chapters/*.ts`, `docs/content/_FORMAT.md` | [x] |
-| `ISS-30` | **P1 — Medium** | Performance / DOM | Progressive loading di `/kamus-verb` (`20` verb awal + `"Tampilkan 20 Berikutnya"` & `"Tampilkan Semua"`) | `src/pages/VerbDictionaryPage.tsx` | [x] |
-| `ISS-31` | **P2 — Low** | Audio TTS / Polish | Tambah `audioText` eksplisit berjeda titik pada 4 contoh jawaban singkat bertanda `/` | `simple-present.ts`, `present-continuous.ts`, `simple-past.ts`, `simple-future.ts` | [x] |
-| `ISS-32` | **P2 — Low** | Code Hygiene / Sec | Hapus import `EssayItem` & cabang dead-code essay di `QuizPage.tsx` | `src/pages/QuizPage.tsx` | [x] |
-| `SUG-13`–`15` | **Track A2** | Kurikulum Baru | Tambah 3 bab baru (`past-continuous`, `gerund-infinitive`, `conditionals-basic`) & susun urutan optimal **24 Bab (CEFR A0 → A2)** | `server/data/chapters/*.ts`, `index.ts` | [x] |
-| `ISS-10` *(carry-over)* | **P2 — Low** | Ops / Deploy | Smoke test final pada URL live produksi Vercel & centang 100% `Step 18` + `PRD.md` Bagian 13 | `docs/DEVELOPMENT_PLAN.md`, `docs/PRD.md` | [ ] |
+| `ISS-33` | **P0 — High** | Bug / UI Rendering | **58 teks `*italic*` mentah bocor** (tanda `*` terlihat di layar) pada **19 bab** karena `renderBoldText.tsx` hanya mendukung `**bold**` | `src/lib/renderBoldText.tsx`, `scripts/validate-content.ts` | [x] |
+| `ISS-34` | **P0 — High** | Security Hardening | Sinkronisasi security headers (`HSTS`, `CORP`, `API CSP`), sanitasi ketat `completedLessonIds` saat hidrasi `localStorage`, validasi ketat key `answers` di Zod, serta dokumentasi mitigasi CVE `zod` | `vercel.json`, `server/app.ts`, `src/store/progressStore.ts`, `shared/schemas.ts`, `server/routes/chapters.ts` | [x] |
+| `ISS-35` | **P1 — Medium** | Bug / UX | Shortcut `"Buka Kamus Verb 1–2–3"` di `LessonPage` tidak muncul untuk **Bab 29 (`passive-voice`)** dan tidak tampil sama sekali di **mobile (`< 1024px`)** | `src/pages/LessonPage.tsx` | [x] |
+| `ISS-36` | **P1 — Medium** | Performance / Debugging | `MobileBottomNav` tetap memanggil `useChapters()` di Desktop (`>= 768px`) padahal disembunyikan CSS; duplikasi `stopAllSpeech()`/`scrollTo` di `LessonPage` vs `AppLayout` | `src/components/layout/MobileBottomNav.tsx`, `src/hooks/useMediaQuery.ts`, `src/pages/LessonPage.tsx` | [x] |
+| `ISS-37` | **P1 — Medium** | UX / Skalabilitas | Halaman `/bab` menampilkan **30 kartu datar** tanpa kolom pencarian & tanpa pengelompokan/filter 5 Fase Belajar (A0 → B1 Bridge) | `src/pages/ChaptersPage.tsx` | [x] |
+| `ISS-38` | **P1 — Medium** | Code Hygiene | Hapus dead code yatim: `src/components/quiz/EssayItem.tsx` (0 import) & hook `useSpeech()` (0 import) yang digantikan `useSpeechButton()` | `src/components/quiz/EssayItem.tsx`, `src/hooks/useSpeech.ts` | [x] |
+| `ISS-39` | **P1 — Medium** | Dokumentasi | Sinkronisasi sisa teks usang (`11 bab`, `24 bab`, `DasarEnglish`, `6 PG & 4 Essay`) di `PRD.md`, `DESIGN.md`, `DEVELOPMENT_PLAN.md`, `API_DOCUMENTATION.md`, & komentar kode | `docs/*.md`, `src/lib/progress.ts`, `src/pages/ChaptersPage.tsx` | [x] |
+| `ISS-40` *(carry-over `ISS-10`)* | **P2 — Low** | Ops / Deployment | Verifikasi smoke test pada URL produksi live Vercel (`chapterCount: 30`, hard-refresh SPA, header keamanan) dan centang `Step 18` | `docs/DEVELOPMENT_PLAN.md`, `docs/PRD.md` | [ ] |
 
 ---
 
-## 4. Audit Lengkap: Penjelasan yang Kurang di Seluruh 21 Bab (`ISS-25` – `ISS-28`)
+## 3. Detail Panduan Implementasi (High-Level untuk Eksekutor)
 
-### Status Kelengkapan per Bab (Seluruh 21 Bab)
-
-| No | Bab (`slug`) | Status Materi | Catatan Audit Penjelasan |
-|---:|---|---|---|
-| 01 | `alphabet-greetings` | **Lengkap** | Sudah kaya (8 + 14 blok), ada jebakan bunyi penutur Indonesia |
-| 02 | `numbers` | **Lengkap** | Sudah lengkap (13 + 5 blok), ada perbedaan *thirteen/thirty* & koma/titik |
-| 03 | `time-dates` | **Perlu Dilengkapi** | Kurang format tanggal US vs UK, cara baca tahun (`1998`/`2026`), aturan menit `past` (1–30) vs `to` (31–59), contoh `a.m./p.m.` |
-| 04 | `pronouns` | **Lengkap** | Sudah solid (8 + 7 blok), sudah ada tip `its/it's` & `your/you're` |
-| 05 | `to-be` | **Perlu Dilengkapi** | `m2` (`was/were`) hanya 4 blok — kurang contoh jawaban singkat lampau (`Yes, I was.` / `No, they weren't.`) |
-| 06 | `articles` | **Lengkap** | Sudah sangat lengkap (7 + 9 blok) |
-| 07 | `singular-plural` | **Perlu Dilengkapi** | `m1` hanya 4 blok & **0 contoh kalimat penuh** (`a book` → `two books`) |
-| 08 | `possessive-imperatives` | **Kurang (Gap Soal!)** | `q4` menguji `Don't be late!`, tapi `m2` belum menjelaskan pola **`Don't be + kata sifat`** |
-| 09 | `demonstratives` | **Perlu Dilengkapi** | `m2` hanya 4 contoh tanpa paragraf pengantar, tanpa beda `this` pronoun vs determiner, tanpa bentuk negatif |
-| 10 | `there-is-are` | **Lengkap** | Sudah jelas dan proporsional (5 + 5 blok) |
-| 11 | `prepositions` | **Perlu Dilengkapi** | `m2` belum mencantumkan `in front of`, `above`, `opposite`, & beda `at` vs `in` untuk gedung |
-| 12 | `simple-present` | **Lengkap** | Sangat lengkap (10 + 7 blok) |
-| 13 | `present-continuous` | **Lengkap** | Sangat lengkap (7 + 9 blok), termasuk stative verbs |
-| 14 | `simple-past` | **Bug Rujukan!** | Teks `m2` masih menulis `"(lihat Bab 4)"`, padahal *To Be* sekarang **Bab 5** |
-| 15 | `wh-questions` | **Kurang (Gap Soal!)** | Tipis (4 + 4 blok); kurang penjelasan `How much` vs `How many` (diuji di `q6`), `Whose`/`Which`, & **Subject Question `Who`** tanpa `do/does/did` |
-| 16 | `simple-future` | **Lengkap** | Sudah lengkap (8 + 6 blok) |
-| 17 | `present-perfect` | **Kurang (Gap Soal!)** | `m1` hanya 4 blok; kurang **tabel kontras `Simple Past` vs `Present Perfect`** (diuji di `q7`), tabel 8–10 contoh `V1–V2–V3`, & `ever/never` |
-| 18 | `basic-modals` | **Perlu Dilengkapi** | `m1` hanya 3 blok; kurang rumus kalimat tanya + jawaban singkat (`Yes, I can.`), `could` sopan, & beda `mustn't` vs `don't have to` |
-| 19 | `adjectives-comparatives` | **Kurang (Gap Soal!)** | `q7` menguji `big → bigger`, tapi `m2` belum menjelaskan **aturan ejaan CVC**; `m1` kurang `often`, `rarely`, & `as ... as` |
-| 20 | `conjunctions` | **Perlu Dilengkapi** | Tipis (4 + 3 blok); kurang penjelasan `Because` di awal kalimat (dengan koma) & tanda koma sebelum `but`/`so` |
-| 21 | `daily-expressions` | **Perlu Dilengkapi** | Belum ada **mini-dialog 2 arah (A ↔ B)** & ungkapan respon sopan (`Here you are`, `No problem`, `It's on your left`) |
+### `ISS-33` [P0 — Bug UI] Parser Teks `renderBoldText.tsx` Tidak Merender `*italic*` (58 Kebocoran di 19 Bab)
+- **Bukti Audit:** Pemindaian otomatis terhadap seluruh 30 bab menemukan **58 penggunaan format `*italic*`** di 19 bab (contoh: `*ordinal numbers*` di `time-dates`, `*"the book of Rina"*` di `possessive-imperatives`, `*I am at the hospital*` di `prepositions`, `*"Where you live?"*` di `wh-questions`, `*for 2 days*` di `present-perfect`, `*because + so*` di `contrast-conjunctions`, dan lainnya pada `paragraph`, `tip`, `example.note`, serta `explanation`). Saat ini karakter `*` tampil mentah di layar pengguna.
+- **File Terdampak:**
+  - `src/lib/renderBoldText.tsx`
+  - `scripts/validate-content.ts`
+- **Arah Perbaikan (High-Level):**
+  1. Perbarui `renderBoldText()` (nama fungsi boleh tetap dipertahankan agar tidak perlu mengubah semua pemanggil) untuk memecah string dengan pola gabungan yang mendahulukan `**bold**` lalu `*italic*`, misalnya `/(\*\*[^*]+\*\*|\*[^*\n]+\*)/g`.
+  2. Render `**...**` sebagai `<strong className="font-semibold">...</strong>` dan `*...*` sebagai `<em className="italic">...</em>` secara aman tanpa `dangerouslySetInnerHTML`.
+  3. Tambahkan pemeriksaan ringan di `scripts/validate-content.ts` untuk mendeteksi jika ada simbol `**` yang tidak berpasangan (ganjil) pada teks materi/pembahasan.
+- **Kriteria Lulus:**
+  - Tidak ada lagi karakter `*` mentah yang tampak pada halaman materi maupun pembahasan kuis di seluruh 30 bab.
+  - Tidak menggunakan `dangerouslySetInnerHTML`.
 
 ---
 
-### Detail Spesifikasi Perbaikan Issue Konten (`ISS-25` – `ISS-28`)
-
-#### `ISS-25` — Perbaiki Rujukan Silang Usang `"Bab 4"` → `"Bab 5"` pada `Simple Past`
-- **Prioritas:** `P0 — High` | **Lokasi:** `server/data/chapters/bab-10-simple-past.ts` (baris 160)
-- **Langkah Perbaikan:** Ubah `(lihat Bab 4)` menjadi `(lihat Bab 5)`.
-- **Kriteria Lulus:** Tidak ada lagi referensi nomor bab yang tidak sesuai dengan `order` aktual di seluruh 21 bab.
-
-#### `ISS-26` — Tutup 4 Celah Penjelasan yang Diuji di Soal Kuis
-- **Prioritas:** `P0 — High`
-- **Lokasi & Langkah Perbaikan (High-Level):**
-  1. **Bab 08 (`bab-19-possessive-imperatives.ts`, `m2`):** Tambahkan blok `FormulaBlock` atau `TipBlock` khusus pola **`Be + kata sifat` / `Don't be + kata sifat`** dengan contoh `"Be quiet, please."` dan `"Don't be late!"`.
-  2. **Bab 15 (`bab-13-wh-questions.ts`, `m1`):** Tambahkan 1 `TipBlock` + 2 `ExampleBlock` yang menjelaskan secara eksplisit perbedaan **`How much` (harga & benda tak terhitung)** vs **`How many` (benda jamak terhitung)**.
-  3. **Bab 17 (`bab-18-present-perfect.ts`, `m1`):** Tambahkan 1 `TableBlock` perbandingan langsung **Simple Past vs Present Perfect** (`I went to Bali last year` vs `I have been to Bali twice`), plus 1 `TableBlock` ringkas 8 verb V1–V2–V3 populer (`see–saw–seen`, `do–did–done`, `eat–ate–eaten`, `go–went–gone`, `buy–bought–bought`, `make–made–made`, `write–wrote–written`, `take–took–taken`) dan catatan singkat `ever` / `never`.
-  4. **Bab 19 (`bab-17-adjectives-comparatives.ts`, `m2`):** Tambahkan 1 `TipBlock` (`info`) yang menjelaskan **aturan ejaan CVC (1 suku kata konsonan–vokal–konsonan digandakan)**: `big → bigger / biggest`, `hot → hotter / hottest`, `sad → sadder / saddest`.
-- **Kriteria Lulus:** Seluruh aturan yang muncul pada 210 soal kuis sudah diajarkan secara eksplisit di materi bab masing-masing.
-
-#### `ISS-27` — Lengkapi Penjelasan 6 Bab Fase 1–2 yang Masih Tipis
-- **Prioritas:** `P1 — Medium`
-- **Langkah Perbaikan (High-Level):**
-  1. **Bab 03 (`bab-16-time-dates.ts`):** Tambah penjelasan format tanggal US vs UK + cara baca tahun (`1998`, `2026`) di `m1`; tambah aturan menit `01–30 = past` vs `31–59 = to` + contoh kalimat `a.m.` vs `p.m.` di `m2`.
-  2. **Bab 05 (`bab-04-to-be.ts`, `m2`):** Tambah 2 `ExampleBlock` jawaban singkat lampau (`Yes, I was. / No, I wasn't.` dan `Yes, they were. / No, they weren't.`).
-  3. **Bab 07 (`bab-06-singular-plural.ts`, `m1`):** Tambah 2–3 `ExampleBlock` kalimat penuh yang menunjukkan perubahan `is → are` dan hilangnya `a/an` pada bentuk jamak (`I have a book.` → `I have three books.`).
-  4. **Bab 09 (`bab-07-demonstratives.ts`, `m2`):** Tambah 1 `paragraph` pengantar di awal `m2`, 1 `TipBlock` beda `"This is a book"` vs `"This book is good"`, dan 1 contoh kalimat negatif (`This isn't my pen.`).
-  5. **Bab 11 (`bab-12-prepositions.ts`, `m2`):** Tambah 3 baris tabel (`in front of`, `above`, `opposite / across from`) + 1 `TipBlock` beda singkat `at` vs `in` untuk gedung.
-  6. **Bab 15 (`bab-13-wh-questions.ts`, `m1` & `m2`):** Tambah `Whose` & `Which` ke tabel `m1`, dan 1 `TipBlock` (`warning`) di `m2` tentang **Subject Question dengan `Who`** tanpa `do/does/did` (`Who called you?`).
-- **Kriteria Lulus:** Setiap sub-materi di atas memiliki minimal 5–6 blok yang seimbang (penjelasan + tabel/rumus + contoh kalimat + tips).
-
-#### `ISS-28` — Lengkapi Penjelasan 4 Bab Fase 4 (`Bab 18`–`Bab 21`)
-- **Prioritas:** `P1 — Medium`
-- **Langkah Perbaikan (High-Level):**
-  1. **Bab 18 (`bab-15-basic-modals.ts`, `m1` & `m2`):** Tambah `FormulaBlock` kalimat tanya & jawaban singkat modal (`Can you...? → Yes, I can. / No, I can't.`), catatan singkat `could` untuk permintaan lebih sopan, serta 1 `TipBlock` beda `mustn't` (dilarang) vs `don't have to` (tidak wajib).
-  2. **Bab 19 (`bab-17-adjectives-comparatives.ts`, `m1` & `m2`):** Tambah `often` (sering ~70%) dan `rarely` (jarang ~10%) pada tabel frekuensi `m1`, serta 1 contoh kesetaraan `as ... as` (`Rina is as tall as Sinta.`) di `m2`.
-  3. **Bab 20 (`bab-20-conjunctions.ts`, `m1` & `m2`):** Tambah 1 `ExampleBlock` posisi `Because` di awal kalimat dengan koma (`Because it rained, I stayed at home.`) dan 1 `TipBlock` tanda koma sebelum `but`/`so`.
-  4. **Bab 21 (`bab-21-daily-expressions.ts`, `m1` & `m2`):** Tambah 2 `ExampleBlock` mini-dialog 2 arah (Kasir ↔ Pelanggan dan Penanya ↔ Penduduk lokal) + kosakata respon sopan (`Here you are.`, `No problem.`, `It's on your left.`).
-- **Kriteria Lulus:** Seluruh Bab 18–21 terasa kaya, praktis, dan memiliki contoh percakapan nyata yang bisa diputar suaranya.
+### `ISS-34` [P0 — Security] Hardening Security Headers, Sanitasi `localStorage`, Validasi Key Zod & Mitigasi CVE `zod`
+- **Bukti Audit:**
+  1. **Security Headers tidak sinkron:** `vercel.json` belum memasang `Strict-Transport-Security` (HSTS) dan `Cross-Origin-Resource-Policy: same-origin` (yang sudah dipasang di `server/app.ts`). Sebaliknya, `server/app.ts` belum memasang `Content-Security-Policy: default-src 'none'; frame-ancestors 'none'` pada respons JSON API.
+  2. **Hidrasi `localStorage` (`src/store/progressStore.ts`):** Fungsi `sanitizePersistedProgress()` pada `completedLessonIds` hanya mengecek `typeof id === 'string' && id.length > 0` — **tidak** memanggil `isSafeLessonId(id)` dan tidak memberi batas maksimum entri (`completedLessonIds` & `quizResults`).
+  3. **Key payload kuis (`shared/schemas.ts`):** `CheckQuizRequestSchema` meloloskan key seperti `"__proto__"` atau `"constructor"` (meski `gradeChapterQuiz` sudah aman memakai `Object.hasOwn`, sebaiknya ditolak sejak lapisan validasi). Selain itu, pastikan di `server/routes/chapters.ts` bahwa `req.body` adalah plain object (bukan `null`/array/primitif) sebelum masuk `CheckQuizRequestSchema.safeParse()`.
+  4. **Temuan `npm audit`:** `zod < 4.6.6` memiliki 1 celah High (`GHSA-mrhx-c7xc-m3w5`: *memory exhaustion on oversized constrained collections*). Upgrade ke `zod@4` merupakan **breaking change** (butuh `@hookform/resolvers@^5.1` dan persetujuan user sesuai Guardrail #1).
+- **File Terdampak:**
+  - `vercel.json`
+  - `server/app.ts`
+  - `server/routes/chapters.ts`
+  - `shared/schemas.ts`
+  - `src/store/progressStore.ts`
+- **Arah Perbaikan (High-Level):**
+  1. Di `vercel.json`: tambahkan header `Strict-Transport-Security: max-age=31536000; includeSubDomains` dan `Cross-Origin-Resource-Policy: same-origin`.
+  2. Di `server/app.ts`: tambahkan `res.setHeader('Content-Security-Policy', "default-src 'none'; frame-ancestors 'none'")` di middleware global API.
+  3. Di `src/store/progressStore.ts`: gunakan `isSafeLessonId(id)` saat menyaring `completedLessonIds` di `sanitizePersistedProgress()`, serta batasi ukuran maksimum (mis. `.slice(0, 200)` untuk `completedLessonIds` dan maksimal `100` entri untuk `quizResults`).
+  4. Di `shared/schemas.ts`: perketat key `answers` pada `CheckQuizRequestSchema` menggunakan regex `/^[a-z0-9-]+-q\d+$/` (atau tolak explicit forbidden keys `__proto__`, `constructor`, `prototype`), dan di `server/routes/chapters.ts` tolak langsung jika `!req.body || typeof req.body !== 'object' || Array.isArray(req.body)` sebelum memanggil Zod (mitigasi pertahanan lapis ganda untuk `GHSA-mrhx-c7xc-m3w5` tanpa mengubah allowlist paket).
+  5. *(Keputusan untuk User)* Catat opsi upgrade `zod@4` + `@hookform/resolvers@5` bila user ingin `npm audit` menunjukkan 0 vulnerabilities (membutuhkan persetujuan perubahan allowlist di `PRD.md`).
+- **Kriteria Lulus:**
+  - Payload `{"answers":{"__proto__":"A"}}` ditolak `400 VALIDATION_ERROR`.
+  - Data `localStorage` rusak/disuntik string acak pada `completedLessonIds` otomatis dibersihkan saat hidrasi.
+  - Header `HSTS`, `CORP`, dan `CSP` hadir konsisten di `vercel.json` dan `server/app.ts`.
 
 ---
 
-## 5. Detail Issue Teknis, Performa & Keamanan Putaran 4 (`ISS-29` – `ISS-32`)
-
-### `ISS-29` — 17 Nama File `bab-XX-*.ts` Tidak Cocok Lagi dengan `order` Aktual & Paritas `docs/content/`
-- **Prioritas:** `P1 — Medium` | **Kategori:** Maintainability / Developer Experience
-- **Lokasi:** `server/data/chapters/bab-*.ts`, `server/data/chapters/index.ts`, `docs/content/`
-- **Akar Masalah:** Setelah pengurutan ulang 21 bab, **17 dari 21 nama file** memiliki angka prefix yang berbeda dengan `order` aktual (mis. `bab-16-time-dates.ts` adalah `order: 3`, `bab-19-possessive-imperatives.ts` adalah `order: 8`). Selain itu `docs/content/` masih tertinggal di 11 file `.md` (belum memuat 10 bab tambahan).
-- **Langkah Perbaikan (High-Level):**
-  1. Hapus angka prefix yang mudah usang pada nama file modul chapter — ubah menjadi nama berbasis `slug` saja (`server/data/chapters/alphabet-greetings.ts`, `time-dates.ts`, `present-perfect.ts`, dst.) dan perbarui import di `server/data/chapters/index.ts`. Urutan 1..21 cukup ditentukan oleh array `ALL_CHAPTERS` dan field `order`!
-  2. Perbarui `docs/content/` (atau tambahkan catatan resmi di `docs/content/_FORMAT.md` bahwa `server/data/chapters/*.ts` adalah single source of truth untuk Bab 12–21).
-- **Kriteria Lulus:** Tidak ada lagi kebingungan nomor file vs `order`; `npm run validate:content` dan `npm run build` lulus 0 error.
-
-### `ISS-30` — Pagination / Progressive Rendering di `/kamus-verb` (425 `AudioButton` di Mobile)
-- **Prioritas:** `P1 — Medium` | **Kategori:** Performance / Mobile UX
-- **Lokasi:** `src/pages/VerbDictionaryPage.tsx`
-- **Akar Masalah:** Setelah Kamus Verb diperluas menjadi **85 kata kerja**, tampilan mobile kembali me-mount **425 `AudioButton`** (85 × 5) sekaligus pada render awal.
-- **Langkah Perbaikan (High-Level):**
-  1. Tambahkan state `visibleLimit` (awal `20`). Saat `search` kosong, potong `filteredVerbs.slice(0, visibleLimit)` dan tampilkan tombol `"Tampilkan 20 Berikutnya (tersisa X)"` + `"Tampilkan Semua"`.
-  2. Saat pengguna mengetik pencarian (`search.trim().length > 0`), tampilkan seluruh hasil pencarian langsung. Reset `visibleLimit` ke `20` saat filter kategori/pola diganti.
-- **Kriteria Lulus:** Render awal `/kamus-verb` di mobile hanya me-mount `<= 100` `AudioButton` (~75% lebih ringan) dan semua 85 verb tetap bisa diakses/dicari dengan cepat.
-
-### `ISS-31` — Penyempurnaan `audioText` untuk Contoh Bertanda `/` dan Tanggal Ordinal
-- **Prioritas:** `P2 — Low` | **Kategori:** Audio TTS Polish
-- **Lokasi:** `bab-08-simple-present.ts`, `bab-09-present-continuous.ts`, `bab-10-simple-past.ts`, `bab-11-simple-future.ts`, `bab-12-prepositions.ts`
-- **Akar Masalah:** 4 `ExampleBlock` jawaban singkat memakai `"Yes, I do. / No, she doesn't."` (tanda `/` diubah jadi `, ` oleh `sanitizeSpeechText`, sehingga jeda terlalu pendek) dan `prepositions-m1` tabel memiliki `"on May 1st"` yang kadang dibaca berbeda oleh sebagian voice TTS.
-- **Langkah Perbaikan (High-Level):** Tambahkan `audioText` eksplisit dengan jeda titik (`"Yes, I do. No, she doesn't."`) pada 4 contoh tersebut, atau pisahkan menjadi 2 `ExampleBlock` terpisah seperti di `to-be-m1`.
-- **Kriteria Lulus:** Pengucapan jawaban singkat positif dan negatif terdengar berjeda alami saat diputar.
-
-### `ISS-32` — Pembersihan Dead Code `EssayItem` & Catatan Keamanan Produksi
-- **Prioritas:** `P2 — Low` | **Kategori:** Code Hygiene & Production Security Note
-- **Lokasi:** `src/pages/QuizPage.tsx`, `src/components/quiz/EssayItem.tsx`
-- **Akar Masalah:** Seluruh 210 soal kini 100% Pilihan Ganda, namun `QuizPage.tsx` masih mengimpor `EssayItem.tsx` & `register` yang tidak pernah ter-render di runtime.
-- **Langkah Perbaikan (High-Level):**
-  1. *(Pilihan A — Bersih total)* Hapus import `EssayItem` & cabang `essayQuestions` di `QuizPage.tsx` (tetap pertahankan `shared/schemas.ts` & `server/utils/grading.ts` jika ingin backward-compatible, atau arsipkan `EssayItem.tsx`).
-  2. *(Keamanan Produksi Vercel — Opsional tanpa npm baru)* Saat aplikasi sudah live di Vercel dengan traffic publik, aktifkan aturan **Vercel Firewall Rate Limit** untuk `POST /api/chapters/*/check` (mis. maks 60 req/menit per IP) langsung dari Dashboard Vercel.
-- **Kriteria Lulus:** Bundle `QuizPage` lebih ramping tanpa dead code dan 0 warning ESLint/TypeScript.
+### `ISS-35` [P1 — Bug UX] Shortcut Kamus Verb Hilang di Bab 29 (`passive-voice`) & Mobile Lesson View
+- **Bukti Audit:** Pada `src/pages/LessonPage.tsx`, tombol `"Buka Kamus Verb 1–2–3"` hanya muncul jika `chapter.slug === 'simple-past' || chapter.slug === 'present-perfect'` dan hanya di sidebar desktop (`hidden ... lg:block`). Padahal Bab 29 (`passive-voice`) secara eksplisit mengarahkan siswa membuka Kamus Verb 1–2–3 untuk mengecek bentuk **V3**, dan pengguna mobile tidak melihat tombol tersebut sama sekali.
+- **File Terdampak:** `src/pages/LessonPage.tsx`
+- **Arah Perbaikan (High-Level):**
+  1. Definisikan set slug terkait verb (`['simple-past', 'present-perfect', 'passive-voice']`) sebagai konstanta.
+  2. Tampilkan tombol shortcut `"Kamus Verb"` baik di sidebar desktop maupun di baris aksi atas pada tampilan mobile (`< 1024px`) untuk ketiga bab tersebut.
+- **Kriteria Lulus:**
+  - Shortcut Kamus Verb tampil rapi di desktop & mobile pada Bab 14 (`simple-past`), Bab 18 (`present-perfect`), dan Bab 29 (`passive-voice`).
 
 ---
 
-## 6. Evaluasi Urutan 21 Bab & Saran Materi Masa Depan (Track A2 — V2)
-
-### Evaluasi Urutan 21 Bab Saat Ini
-Urutan 4 fase yang sudah diterapkan pada commit `37f2129` (**Fase 1 Fondasi 01–04 → Fase 2 Benda & Kepemilikan 05–11 → Fase 3 Lima Tenses & Bertanya 12–17 → Fase 4 Ekspresi & Percakapan 18–21**) **sudah sangat runtut dan optimal**! Tidak disarankan mengubah urutan lagi sekarang — cukup selesaikan `ISS-25` (perbaiki teks `"Bab 4"` → `"Bab 5"`) dan `ISS-29` (hilangkan prefix angka pada nama file `.ts`).
-
-### Saran Penambahan Materi Opsional (Jika Ingin Masuk Level A2 Penuh — V2)
-Kurikulum **21 Bab** saat ini sudah **100% tuntas untuk CEFR A0–A1 + gerbang A2**. Jika suatu saat ingin memperluas ke **Track A2 (24 Bab)**:
-- **`SUG-13` (Bab 22 — `past-continuous`):** **Past Continuous Tense (`was/were + V-ing` + `when` vs `while`)** — pasangan alami *Simple Past* untuk bercerita (*"I was cooking when you called"*).
-- **`SUG-14` (Bab 23 — `gerund-infinitive`):** **Gerund (`V-ing`) vs To-Infinitive (`to + V1`) Dasar** — menjawab kebingungan pemula mengapa *"enjoy swimming"* pakai `-ing` sementara *"want to swim"* pakai `to`.
-- **`SUG-15` (Bab 24 — `conditionals-basic`):** **Kalimat Pengandaian Dasar (`Zero & First Conditional`: `If + Present, will + V1`)** — sangat sering dipakai sehari-hari (*"If it rains, I will stay at home"*).
+### `ISS-36` [P1 — Performance / Debugging] Fetch `useChapters()` Sia-Sia di `MobileBottomNav` (Desktop) & Duplikasi Scroll/Speech
+- **Bukti Audit:**
+  1. `AppLayout.tsx` selalu me-mount `<MobileBottomNav />` di semua ukuran layar (disembunyikan lewat `md:hidden`). Akibatnya, ketika pengguna desktop langsung membuka `/bab/pronouns` atau `/kamus-verb`, `MobileBottomNav` tetap menjalankan `useChapters()` dan menembak `GET /api/chapters` tanpa kebutuhan visual.
+  2. `LessonPage.tsx` memanggil `stopAllSpeech()` dan `window.scrollTo(0, 0)` pada pergantian `?materi=...`, sementara `AppLayout.tsx` juga sudah menjalankannya setiap `[pathname, search, key]` berubah.
+- **File Terdampak:**
+  - `src/hooks/useMediaQuery.ts` *(baru — pindahkan logika `useIsDesktop` dari `VerbDictionaryPage.tsx` agar bisa dipakai bersama)*
+  - `src/pages/VerbDictionaryPage.tsx`
+  - `src/components/layout/AppLayout.tsx` atau `src/components/layout/MobileBottomNav.tsx`
+  - `src/pages/LessonPage.tsx`
+- **Arah Perbaikan (High-Level):**
+  1. Ekstrak hook bersama `useIsDesktop()` (`(min-width: 768px)`) ke `src/hooks/useMediaQuery.ts` dan pakai ulang di `VerbDictionaryPage.tsx` serta `AppLayout.tsx`.
+  2. Hanya render `<MobileBottomNav />` ketika `!isDesktop` (sehingga 0 request `GET /api/chapters` ekstra pada desktop).
+  3. Hapus efek/panggilan `stopAllSpeech()` dan `window.scrollTo` yang redundan di `LessonPage.tsx` karena sudah terpusat di `AppLayout.tsx`.
+- **Kriteria Lulus:**
+  - Di Desktop (`1440px`), membuka langsung `/kamus-verb` tidak memicu request `GET /api/chapters`.
+  - Di Mobile (`375px`), `MobileBottomNav` tetap tampil penuh dengan tombol `Lanjut` akurat.
 
 ---
 
-## 7. Checklist Eksekusi Putaran 4 (Selesai)
+### `ISS-37` [P1 — UX / Skalabilitas] Pencarian & Filter Fase Belajar di `/bab` (30 Bab)
+- **Bukti Audit:** Setelah kurikulum berkembang menjadi **30 bab (5 Fase: A0 → A1 → A2 → B1 Bridge)**, `src/pages/ChaptersPage.tsx` menampilkan seluruh 30 kartu dalam satu grid datar. Pengguna yang mencari topik spesifik (mis. `"rather than"`, `"passive"`, `"tenses"`) harus memindai 30 kartu secara manual.
+- **File Terdampak:** `src/pages/ChaptersPage.tsx`
+- **Arah Perbaikan (High-Level):**
+  1. Tambahkan input pencarian ringan (`maxLength={100}`, font minimal `16px` sesuai aturan iOS Safari) untuk menyaring bab berdasarkan `title`, `titleEn`, atau `description`.
+  2. Tambahkan pengelompokan atau filter Fase Belajar yang konsisten dengan `PRD.md` Bagian 2.3 (`Fase 1: 01–04`, `Fase 2: 05–11`, `Fase 3: 12–18`, `Fase 4: 19–25`, `Fase 5: 26–30`), tetap menggunakan palet All-Pink Pastel & Crisp White (`DESIGN.md`).
+  3. Pastikan tetap ada empty state ramah + tombol `"Reset Pencarian/Filter"` bila hasil filter kosong.
+- **Kriteria Lulus:**
+  - Mengetik `"rather"` langsung menampilkan Bab 23 (*Preferensi & Pilihan (Rather Than)*).
+  - Rapi tanpa horizontal overflow di `375px`, `768px`, dan `1440px`.
 
-- [x] `ISS-25` — Perbaiki rujukan usang `(lihat Bab 4)` → `(lihat Bab 5)` di `Simple Past`.
-- [x] `ISS-26` — Tutup 4 celah penjelasan yang diuji di soal (`possessive-imperatives`, `wh-questions`, `present-perfect`, `adjectives-comparatives`).
-- [x] `ISS-27` — Lengkapi penjelasan 6 bab Fase 1–2 (`time-dates`, `to-be`, `singular-plural`, `demonstratives`, `prepositions`, `wh-questions`).
-- [x] `ISS-28` — Lengkapi penjelasan 4 bab Fase 4 (`basic-modals`, `adjectives-comparatives`, `conjunctions`, `daily-expressions` — termasuk 2 mini-dialog).
-- [x] `ISS-29` — Rename file `server/data/chapters/` menjadi berbasis `<slug>.ts` saja (hapus angka prefix usang) + catatan SSOT di `docs/content/_FORMAT.md`.
-- [x] `ISS-30` — Tambah progressive loading (`20` verb awal + `"Tampilkan 20 Berikutnya"` & `"Tampilkan Semua"`) di `/kamus-verb`.
-- [x] `ISS-31` — Perbaiki `audioText` 4 contoh jawaban singkat bertanda `/`.
-- [x] `ISS-32` — Bersihkan dead code `EssayItem` di `QuizPage.tsx`.
-- [x] `SUG-13` s.d. `SUG-15` — Tambah 3 bab Track A2 (`past-continuous` Bab 15, `gerund-infinitive` Bab 22, `conditionals-basic` Bab 23) dan terapkan urutan optimal 24 bab (`daily-expressions` menjadi Bab 24 penutup).
-- [ ] `ISS-10` — Smoke test final pada URL live produksi Vercel.
+---
+
+### `ISS-38` [P1 — Code Hygiene] Pembersihan Dead Code (`EssayItem.tsx` & `useSpeech()`)
+- **Bukti Audit:**
+  - `src/components/quiz/EssayItem.tsx` memiliki **0 pemanggil** sejak seluruh 300 soal menjadi 100% Pilihan Ganda dan `QuizPage.tsx` dibersihkan (`ISS-32`).
+  - Fungsi `export function useSpeech()` dan `UseSpeechResult` di `src/hooks/useSpeech.ts` memiliki **0 pemanggil** karena seluruh tombol audio sudah menggunakan `useSpeechButton()`.
+- **File Terdampak:**
+  - `src/components/quiz/EssayItem.tsx`
+  - `src/hooks/useSpeech.ts`
+- **Arah Perbaikan (High-Level):**
+  1. Hapus `src/components/quiz/EssayItem.tsx`.
+  2. Hapus fungsi `useSpeech` & interface `UseSpeechResult` yang tidak terpakai di `src/hooks/useSpeech.ts` (pertahankan `useSpeechButton`, `stopAllSpeech`, `isSpeechSynthesisSupported`, dan `sanitizeSpeechText`).
+  3. *(Catatan)* Tetap pertahankan `normalizeEssayAnswer` & skema essay di `shared/schemas.ts` / `server/utils/grading.ts` selama unit test di `scripts/validate-content.ts` masih mengujinya untuk backward-compatibility kontrak API.
+- **Kriteria Lulus:**
+  - `npm run lint`, `npm run build`, dan `npm run validate:content` lulus dengan 0 error.
+
+---
+
+### `ISS-39` [P1 — Dokumentasi] Sinkronisasi Teks Usang di `docs/` & Komentar Kode
+- **Bukti Audit:**
+  - `docs/PRD.md`: masih memuat beberapa rujukan lama (`24 bab`/`240 soal` pada Bagian 2.2, `11 bab` pada diagram & Bagian 4.2/10.1, serta `6 Pilihan Ganda & 4 Essay` pada Bagian 2.1/10.1).
+  - `docs/API_DOCUMENTATION.md`: Bagian 6 (Checklist Smoke Test) masih menyebut `24 bab` dan `chapterCount: 24`.
+  - `docs/DESIGN.md`: beberapa baris masih memakai nama lama `DasarEnglish` dan `11 structured chapters`.
+  - `docs/DEVELOPMENT_PLAN.md`: judul & header masih `DasarEnglish`, `"Status Saat Ini: Tahap Perencanaan — belum ada kode yang ditulis"`, dan rujukan `11 bab`.
+  - `src/lib/progress.ts:61` & `src/pages/ChaptersPage.tsx:146`: komentar kode masih menyebut `11 bab`.
+- **Arah Perbaikan (High-Level):**
+  - Perbarui seluruh angka dan penamaan yang tertinggal agar konsisten 100% menjadi **Polkadot**, **30 bab · 60 materi · 300 soal Pilihan Ganda · 85 kata kerja**, tanpa mengubah riwayat langkah `Step 01`–`Step 18` yang memang dokumentasi historis fase awal (cukup tambahkan catatan ringkas status terkini di bagian atas `DEVELOPMENT_PLAN.md`).
+- **Kriteria Lulus:**
+  - Tidak ada lagi angka `11 bab` atau `24 bab` yang kontradiktif pada bagian aktif di `PRD.md` dan `API_DOCUMENTATION.md`.
+
+---
+
+### `ISS-40` [P2 — Ops / Carry-Over `ISS-10`] Smoke Test Produksi Live Vercel
+- **Arah Perbaikan (High-Level):**
+  1. Setelah deploy ke Vercel, verifikasi:
+     - `GET <LIVE_URL>/api/health` → `200 OK` dengan `{"status":"ok","chapterCount":30}`.
+     - Hard-refresh `<LIVE_URL>/bab/preferences-rather` → tidak 404.
+     - Periksa header respons (`Content-Security-Policy`, `Strict-Transport-Security`, `X-Frame-Options`, `Cross-Origin-Resource-Policy`).
+  2. Centang `Step 18` di `docs/DEVELOPMENT_PLAN.md` dan checklist rilis di `docs/PRD.md`.
+
+---
+
+## 4. Checklist Eksekusi Putaran 5 (Selesai)
+
+- [x] `ISS-33` — Dukung `*italic*` di `src/lib/renderBoldText.tsx` (tutup 58 kebocoran tanda `*` di 19 bab) + cek validasi di `scripts/validate-content.ts`.
+- [x] `ISS-34` — Hardening keamanan (`vercel.json` HSTS/CORP, `server/app.ts` API CSP, `progressStore.ts` `isSafeLessonId` + batas ukuran saat hidrasi, `CheckQuizRequestSchema` regex key & plain-object guard).
+- [x] `ISS-35` — Tambah shortcut Kamus Verb untuk Bab 29 (`passive-voice`) dan tampilkan di mobile `LessonPage`.
+- [x] `ISS-36` — Ekstrak `useIsDesktop()` bersama agar `MobileBottomNav` tidak fetch `GET /api/chapters` di Desktop + rapikan duplikasi scroll/speech di `LessonPage`.
+- [x] `ISS-37` — Tambah pencarian & pengelompokan/filter Fase 1–5 pada `/bab` (30 bab).
+- [x] `ISS-38` — Hapus dead code `src/components/quiz/EssayItem.tsx` dan `useSpeech()` yang tidak terpakai.
+- [x] `ISS-39` — Sinkronisasi sisa teks usang di `docs/` dan komentar kode ke **Polkadot (30 Bab · 300 Soal PG)**.
+- [ ] `ISS-40` — Smoke test live Vercel pasca deploy.
+- [ ] *(Opsional — Butuh Persetujuan User)* Upgrade `zod` ke v4 + `@hookform/resolvers` ke v5 untuk menutup `GHSA-mrhx-c7xc-m3w5` di `npm audit`.

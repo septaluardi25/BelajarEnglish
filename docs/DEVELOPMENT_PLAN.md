@@ -1,15 +1,15 @@
 # Rencana Pengembangan Bertahap (Step-by-Step by Criteria)
-# DasarEnglish — Website Belajar Bahasa Inggris dari Dasar
+# Polkadot (sebelumnya DasarEnglish) — Website Belajar Bahasa Inggris dari Dasar
 
 | Atribut | Detail |
 |---|---|
-| **Versi Dokumen** | 2.0 (Sequential Step-by-Step by Criteria) |
+| **Versi Dokumen** | 2.1 (Sequential Step-by-Step + Update Status Kurikulum 30 Bab) |
 | **Dokumen Acuan** | [PRD.md](./PRD.md), [DESIGN.md](./DESIGN.md), [DATABASE_DESIGN.md](./DATABASE_DESIGN.md), [API_DOCUMENTATION.md](./API_DOCUMENTATION.md), [content/_FORMAT.md](./content/_FORMAT.md) |
 | **Google Stitch** | Project [`10679428808495692988`](https://stitch.google.com/projects/10679428808495692988) · Design System `node_7532509022675231269` (10 Screen Desktop & Mobile) |
 | **Target Pelaksana** | Junior Engineer & AI Coding Assistant |
 | **Pola Eksekusi** | **Ketat Berurutan (`Step 01` → `Step 18`)** dibagi menjadi **6 Kriteria Tahap (Stage Gates)** |
 | **Aturan Emas** | **DILARANG melompat ke `Step N+1` sebelum 100% Exit Criteria pada `Step N` lulus.** |
-| **Status Saat Ini** | Tahap Perencanaan — **belum ada kode yang ditulis** |
+| **Status Saat Ini** | **Implementasi V1.5 Aktif (`Step 01`–`Step 17` Lulus)** — Kurikulum telah diperluas menjadi **30 bab · 60 materi · 300 soal PG · 85 Kamus Verb**; tersisa `Step 18` smoke test live Vercel. |
 
 ---
 

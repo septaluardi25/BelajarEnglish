@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect } from 'react';
 import { Outlet, useLocation } from 'react-router';
+import { useIsDesktop } from '../../hooks/useMediaQuery.js';
 import { stopAllSpeech } from '../../hooks/useSpeech.js';
 import { MobileBottomNav } from './MobileBottomNav.js';
 import { Navbar } from './Navbar.js';
@@ -12,6 +13,7 @@ function scrollToTopImmediately(): void {
 
 export function AppLayout() {
   const { pathname, search, key } = useLocation();
+  const isDesktop = useIsDesktop();
 
   useEffect(() => {
     if ('scrollRestoration' in window.history) {
@@ -39,7 +41,7 @@ export function AppLayout() {
           Polkadot — Belajar Bahasa Inggris dari dasar secara terstruktur.
         </div>
       </footer>
-      <MobileBottomNav />
+      {!isDesktop ? <MobileBottomNav /> : null}
     </div>
   );
 }

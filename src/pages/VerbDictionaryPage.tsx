@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import type { VerbEntry, VerbPattern } from '../../shared/schemas.js';
 import { AudioButton } from '../components/common/AudioButton.js';
 import { ErrorState } from '../components/common/ErrorState.js';
 import { Icon } from '../components/common/Icon.js';
 import { LoadingState } from '../components/common/LoadingState.js';
+import { useIsDesktop } from '../hooks/useMediaQuery.js';
 import { useVerbs } from '../hooks/useVerbs.js';
 
 type TypeFilter = 'all' | 'irregular' | 'regular';
@@ -22,31 +23,6 @@ function getTrioAudioText(verb: VerbEntry): string {
   const v2Text = verb.v2AudioText ?? verb.v2;
   const v3Text = verb.v3AudioText ?? verb.v3;
   return `${v1Text}, ${v2Text}, ${v3Text}`;
-}
-
-function useIsDesktop(): boolean {
-  const [isDesktop, setIsDesktop] = useState<boolean>(() =>
-    typeof window !== 'undefined'
-      ? window.matchMedia('(min-width: 768px)').matches
-      : true
-  );
-
-  useEffect(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) {
-      return;
-    }
-    const mq = window.matchMedia('(min-width: 768px)');
-    const onChange = (event: MediaQueryListEvent) => {
-      setIsDesktop(event.matches);
-    };
-    setIsDesktop(mq.matches);
-    mq.addEventListener('change', onChange);
-    return () => {
-      mq.removeEventListener('change', onChange);
-    };
-  }, []);
-
-  return isDesktop;
 }
 
 const PAGE_SIZE = 20;

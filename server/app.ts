@@ -24,6 +24,10 @@ app.use((_req, res, next) => {
     'camera=(), microphone=(), geolocation=()'
   );
   res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
+  res.setHeader(
+    'Content-Security-Policy',
+    "default-src 'none'; frame-ancestors 'none'"
+  );
   next();
 });
 app.use(express.json({ limit: '50kb' }));

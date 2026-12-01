@@ -424,15 +424,15 @@ Menilai jawaban latihan (6 pilihan ganda + 4 essay) di server menggunakan fungsi
 
 ---
 
-## 6. Checklist Smoke Test API (QA Kurikulum 24 Bab)
+## 6. Checklist Smoke Test API (QA Kurikulum 30 Bab)
 
 Backend dinyatakan selesai apabila seluruh 8 pengujian berikut lulus:
 
-- [x] `GET /api/health` mengembalikan `200` dengan `chapterCount: 24`.
-- [x] `GET /api/chapters` mengembalikan `200`, tepat 24 bab berurutan (`order: 1..24`), dan setiap item memiliki `lessonIds`.
+- [x] `GET /api/health` mengembalikan `200` dengan `chapterCount: 30`.
+- [x] `GET /api/chapters` mengembalikan `200`, tepat 30 bab berurutan (`order: 1..30`), dan setiap item memiliki `lessonIds`.
 - [x] `GET /api/chapters/pronouns` mengembalikan `200` lengkap dengan `navigation.previous.slug === "time-dates"` dan `navigation.next.slug === "to-be"`.
 - [x] `GET /api/chapters/alphabet-greetings` memiliki `navigation.previous === null`, dan `GET /api/chapters/daily-expressions` memiliki `navigation.next === null`.
-- [x] Response `GET /api/chapters/:slug` untuk seluruh 24 bab **tidak mengandung** string `correctOptionId`, `acceptedAnswers`, `sampleAnswer`, maupun `explanation`.
+- [x] Response `GET /api/chapters/:slug` untuk seluruh 30 bab **tidak mengandung** string `correctOptionId`, `acceptedAnswers`, `sampleAnswer`, maupun `explanation`.
 - [x] `GET /api/chapters/bab-ngawur` mengembalikan `404` dengan `error.code === "CHAPTER_NOT_FOUND"`, dan `GET /api/tidak-ada` mengembalikan `404` dengan `error.code === "NOT_FOUND"`.
 - [x] `POST /api/chapters/pronouns/check` dengan 10 jawaban Pilihan Ganda benar mengembalikan `200`, `score: 10`, `percentage: 100`, `passed: true`.
 - [x] `POST /api/chapters/pronouns/check` dengan body `{}` mengembalikan `400` (`VALIDATION_ERROR`), dan body JSON rusak `{` mengembalikan `400` (`INVALID_JSON`) bukan HTML stack trace.

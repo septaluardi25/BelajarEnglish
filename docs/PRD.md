@@ -33,13 +33,13 @@ Setiap developer atau AI model yang mengerjakan proyek ini **wajib** mematuhi at
 ## 2. Ringkasan Produk & Kurikulum
 
 ### 2.1 Tujuan Produk
-Membangun website pembelajaran Bahasa Inggris tingkat dasar untuk **remaja dan dewasa pemula** penutur Bahasa Indonesia. Pengguna dapat membaca materi terstruktur per bab, mendengarkan pelafalan langsung di browser (tanpa biaya/API key), dan mengerjakan latihan pilihan ganda serta essay dengan penilaian otomatis dan pembahasan lengkap.
+Membangun website pembelajaran Bahasa Inggris tingkat dasar hingga menengah awal (CEFR A0 → B1 Bridge) untuk **remaja dan dewasa pemula** penutur Bahasa Indonesia. Pengguna dapat membaca materi terstruktur per bab, mendengarkan pelafalan langsung di browser (tanpa biaya/API key), dan mengerjakan latihan pilihan ganda dengan penilaian otomatis dan pembahasan lengkap.
 
 ### 2.2 Alur Pengguna Utama
 1. Pengguna membuka **Beranda (`/`)**, melihat pengantar singkat, ringkasan progres (jika sudah pernah belajar), dan tombol **"Mulai Belajar"** atau **"Lanjutkan Bab X"**.
-2. Pengguna membuka **Daftar Bab (`/bab`)**, melihat 24 bab berurutan beserta status (`Belum dimulai`, `Sedang dipelajari`, `Lulus` jika nilai kuis ≥ 70%), lalu memilih bab.
+2. Pengguna membuka **Daftar Bab (`/bab`)**, melihat 30 bab berurutan beserta status (`Belum dimulai`, `Sedang dipelajari`, `Lulus` jika nilai kuis ≥ 70%), pencarian topik, dan filter 5 Fase Belajar, lalu memilih bab.
 3. Di **Halaman Materi (`/bab/:slug`)**, pengguna membaca sub-materi (misal Materi 4.1, Materi 4.2), memutar suara contoh kalimat/tabel/kosakata dengan pilihan kecepatan `Normal (1.0x)` atau `Pelan (0.75x)`, dan menandai materi selesai.
-4. Di **Halaman Latihan (`/bab/:slug/latihan`)**, pengguna menjawab **10 soal Pilihan Ganda** (seluruh 240 soal latihan menggunakan format Pilihan Ganda `A/B/C/D` untuk pengalaman belajar yang cepat & ramah pemula) lalu klik **"Periksa Jawaban"**.
+4. Di **Halaman Latihan (`/bab/:slug/latihan`)**, pengguna menjawab **10 soal Pilihan Ganda** (seluruh 300 soal latihan menggunakan format Pilihan Ganda `A/B/C/D` untuk pengalaman belajar yang cepat & ramah pemula) lalu klik **"Periksa Jawaban"**.
 5. Frontend mengirim jawaban ke Express (`POST /api/chapters/:slug/check`). Server menilai dan mengembalikan skor, status lulus/belum, jawaban benar/contoh jawaban, serta pembahasan tiap soal.
 6. Frontend menampilkan skor, menyorot benar/salah tiap soal, menyimpan skor terbaik ke `localStorage` (Zustand), dan menampilkan toast notifikasi (`react-hot-toast`).
 7. Pengguna juga dapat membuka **Kamus Verb 1, 2, 3 (`/kamus-verb`)** untuk mencari, memfilter (`Irregular` dengan pola `AAA/ABB/ABC/ABA` dan `Regular`), dengan progressive loading (`20` kata kerja awal + `"Tampilkan 20 Berikutnya"` / `"Tampilkan Semua"`), serta mendengarkan pelafalan `en-US` untuk **85 kata kerja dasar** beserta contoh kalimatnya.
@@ -758,9 +758,10 @@ Project Stitch resmi: [`https://stitch.google.com/projects/10679428808495692988`
 | Path | Halaman | Komponen | Stitch Screen (Desktop / Mobile) | Deskripsi Singkat |
 |---|---|---|---|---|
 | `/` | Beranda | `HomePage` | `node_5992300751186502452` / `node_7936424308535325881` | Hero pastel pink & putih yang cerah dan modern, progres belajar ringkas, tombol Mulai/Lanjutkan, 3–4 kartu pratinjau bab & keunggulan (suara, latihan, terstruktur) |
-| `/bab` | Daftar Bab | `ChaptersPage` | `node_11121505793559181829` / `node_2658862908573601839` | Progress bar keseluruhan (X dari 11 bab lulus), tab filter (`Semua`, `Belum Selesai`, `Lulus`), grid 11 kartu bab |
-| `/bab/:slug` | Materi Bab | `LessonPage` | `node_256663266932731085` / `node_17747507881100922012` | Breadcrumb, daftar sub-materi (sidebar di desktop / tab horizontal di mobile), kontrol kecepatan suara, isi blok materi + tombol suara, tombol "Tandai Materi Selesai", tombol "Mulai Latihan Bab Ini", navigasi Bab Sebelumnya/Berikutnya |
-| `/bab/:slug/latihan` | Latihan Kuis | `QuizPage` | `node_13695289765074137559` / `node_4075378763126374829` | Form `react-hook-form` + `zodResolver`. Bagian A: 6 Pilihan Ganda (kartu radio besar mudah diklik), Bagian B: 4 Essay singkat (input teks `16px`). Tombol "Periksa Jawaban". Setelah dinilai: banner skor, pembahasan per soal, tombol "Coba Lagi" dan "Lanjut ke Bab Berikutnya" |
+| `/bab` | Daftar Bab | `ChaptersPage` | `node_11121505793559181829` / `node_2658862908573601839` | Progress bar keseluruhan (X dari 30 bab lulus), pencarian topik, tab filter status (`Semua`, `Belum Selesai`, `Lulus`), filter 5 Fase Belajar, grid 30 kartu bab |
+| `/bab/:slug` | Materi Bab | `LessonPage` | `node_256663266932731085` / `node_17747507881100922012` | Breadcrumb, daftar sub-materi (sidebar di desktop / tab horizontal di mobile), kontrol kecepatan suara, isi blok materi + tombol suara, tombol "Tandai Materi Selesai", shortcut Kamus Verb (untuk bab V2/V3), tombol "Mulai Latihan Bab Ini", navigasi Bab Sebelumnya/Berikutnya |
+| `/bab/:slug/latihan` | Latihan Kuis | `QuizPage` | `node_13695289765074137559` / `node_4075378763126374829` | Form `react-hook-form` + `zodResolver`. 10 soal Pilihan Ganda (kartu radio besar mudah diklik). Tombol "Periksa Jawaban". Setelah dinilai: banner skor, pembahasan per soal, tombol "Coba Lagi" dan "Lanjut ke Bab Berikutnya" |
+| `/kamus-verb` | Kamus Verb | `VerbDictionaryPage` | — | Referensi 85 kata kerja dasar (V1–V2–V3, Regular & Irregular), pencarian, filter pola `AAA/ABB/ABC/ABA`, progressive loading (20 item awal), dan tombol suara `en-US` |
 | `*` | 404 | `NotFoundPage` | `node_7259636928166051430` / `node_14259091120737470702` | Pesan ramah + tombol kembali ke Beranda dan Daftar Bab |
 
 ### 10.2 Integrasi `react-hook-form` + `zodResolver` di `QuizPage`
