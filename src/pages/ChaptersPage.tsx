@@ -31,7 +31,7 @@ export function ChaptersPage() {
   const resetProgress = useProgressStore((state) => state.resetProgress);
 
   if (isLoading) {
-    return <LoadingState message="Memuat daftar 11 bab..." cards={6} />;
+    return <LoadingState message="Memuat daftar bab..." cards={6} />;
   }
 
   if (isError || !chapters) {
@@ -193,7 +193,7 @@ export function ChaptersPage() {
             <p className="mx-auto mb-6 max-w-md text-sm text-ink-600">
               {filter === 'passed'
                 ? 'Mulai pelajari bab pertama dan raih skor minimal 70% pada kuis latihan untuk menandai bab lulus.'
-                : 'Luar biasa! Kamu sudah menyelesaikan dan lulus seluruh 11 bab bahasa Inggris dasar.'}
+                : `Luar biasa! Kamu sudah menyelesaikan dan lulus seluruh ${chapters.length} bab bahasa Inggris dasar.`}
             </p>
             <button
               type="button"

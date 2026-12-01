@@ -14,6 +14,12 @@ import { bab08SimplePresent } from './bab-08-simple-present.js';
 import { bab09PresentContinuous } from './bab-09-present-continuous.js';
 import { bab10SimplePast } from './bab-10-simple-past.js';
 import { bab11SimpleFuture } from './bab-11-simple-future.js';
+import { bab12Prepositions } from './bab-12-prepositions.js';
+import { bab13WhQuestions } from './bab-13-wh-questions.js';
+import { bab14ThereIsAre } from './bab-14-there-is-are.js';
+import { bab15BasicModals } from './bab-15-basic-modals.js';
+import { bab16TimeDates } from './bab-16-time-dates.js';
+import { bab17AdjectivesComparatives } from './bab-17-adjectives-comparatives.js';
 
 export const ALL_CHAPTERS: readonly ServerChapter[] = [
   bab01AlphabetGreetings,
@@ -27,6 +33,12 @@ export const ALL_CHAPTERS: readonly ServerChapter[] = [
   bab09PresentContinuous,
   bab10SimplePast,
   bab11SimpleFuture,
+  bab12Prepositions,
+  bab13WhQuestions,
+  bab14ThereIsAre,
+  bab15BasicModals,
+  bab16TimeDates,
+  bab17AdjectivesComparatives,
 ];
 
 export const CHAPTER_BY_SLUG: ReadonlyMap<string, ServerChapter> = new Map(

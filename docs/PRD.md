@@ -44,7 +44,7 @@ Membangun website pembelajaran Bahasa Inggris tingkat dasar untuk **remaja dan d
 6. Frontend menampilkan skor, menyorot benar/salah tiap soal, menyimpan skor terbaik ke `localStorage` (Zustand), dan menampilkan toast notifikasi (`react-hot-toast`).
 7. Pengguna juga dapat membuka **Kamus Verb 1, 2, 3 (`/kamus-verb`)** untuk mencari, memfilter (`Irregular` dengan pola `AAA/ABB/ABC/ABA` dan `Regular`), serta mendengarkan pelafalan `en-US` untuk 61 kata kerja dasar beserta contoh kalimatnya.
 
-### 2.3 Daftar 11 Bab (Kurikulum Versi 1)
+### 2.3 Daftar 17 Bab (Kurikulum Versi 1.1 — CEFR A0–A1)
 
 | No | `id` & `slug` | Judul Bab | Judul Inggris | Estimasi | File Sumber Konten |
 |---:|---|---|---|---:|---|
@@ -59,6 +59,12 @@ Membangun website pembelajaran Bahasa Inggris tingkat dasar untuk **remaja dan d
 | 9 | `present-continuous` | Present Continuous Tense | Present Continuous Tense | 25 mnt | `docs/content/bab-09-present-continuous.md` |
 | 10 | `simple-past` | Simple Past Tense | Simple Past Tense | 30 mnt | `docs/content/bab-10-simple-past.md` |
 | 11 | `simple-future` | Simple Future Tense | Simple Future Tense | 25 mnt | `docs/content/bab-11-simple-future.md` |
+| 12 | `prepositions` | Kata Depan Waktu & Tempat | Prepositions: in, on, at | 25 mnt | `server/data/chapters/bab-12-prepositions.ts` |
+| 13 | `wh-questions` | Kata Tanya (WH-Questions) | WH-Questions: What, Where, When, Who, Why, How | 25 mnt | `server/data/chapters/bab-13-wh-questions.ts` |
+| 14 | `there-is-are` | There is / There are & Some / Any | There is / There are & Some / Any | 20 mnt | `server/data/chapters/bab-14-there-is-are.ts` |
+| 15 | `basic-modals` | Kata Kerja Bantu Dasar | Basic Modals: can, must, should | 20 mnt | `server/data/chapters/bab-15-basic-modals.ts` |
+| 16 | `time-dates` | Waktu, Hari, Bulan & Tanggal | Telling Time, Days, Months & Dates | 25 mnt | `server/data/chapters/bab-16-time-dates.ts` |
+| 17 | `adjectives-comparatives` | Kata Sifat & Perbandingan | Adjectives, Comparatives & Adverbs of Frequency | 25 mnt | `server/data/chapters/bab-17-adjectives-comparatives.ts` |
 
 ### 2.4 Catatan Sumber Materi, Hak Cipta & Koreksi Akurasi
 Materi mengacu pada cakupan topik *Basic English for Young Learners* (Mujahidah dkk., IAIN Parepare, 2020), namun **tidak disalin kata per kata** karena dua alasan:

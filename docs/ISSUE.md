@@ -4,7 +4,7 @@
 **Auditor:** Senior Engineering Review  
 **Acuan Dokumen:** `docs/PRD.md`, `docs/DESIGN.md`, `docs/DATABASE_DESIGN.md`, `docs/API_DOCUMENTATION.md`, `docs/DEVELOPMENT_PLAN.md`, `docs/content/bab-01..11.md`  
 **Target Eksekutor:** Programmer Junior / AI Model Hemat  
-**Status Eksekusi:** **`ISS-11` s.d. `ISS-17`, `SUG-07`, dan fitur baru Kamus Verb 1–2–3 (`/kamus-verb` + `GET /api/verbs`) SELESAI DIIMPLEMENTASIKAN & TERVERIFIKASI** *(sisa deploy produksi Vercel pada `ISS-10` & opsi Bab 12–17 `SUG-01`..`SUG-06`)*
+**Status Eksekusi:** **Seluruh `ISS-11`–`ISS-17`, `SUG-01`–`SUG-07` (Bab 12–17 → total 17 bab / 34 materi / 170 soal), dan Kamus Verb 1–2–3 (`/kamus-verb` + `GET /api/verbs`) SELESAI DIIMPLEMENTASIKAN & TERVERIFIKASI** *(sisa smoke test URL produksi Vercel pada `ISS-10`)*
 
 ---
 
@@ -225,5 +225,5 @@ Agar programmer junior / AI model tidak terjebak error validasi:
 - [x] `ISS-17` — Sinkronisasi brand **Polkadot** di `docs/*.md`.
 - [x] `SUG-07` — Pengayaan `TipBlock` pada Bab 1, Bab 3, dan Bab 10.
 - [x] **Fitur Baru:** Halaman **Kamus Verb 1, 2, 3** (`/kamus-verb` + `GET /api/verbs`, 61 kata kerja + pencarian + filter Irregular/Regular/Pola + audio `en-US`).
+- [x] `SUG-01` s.d. `SUG-06` — Penambahan 6 bab baru (`Bab 12`–`Bab 17`: `prepositions`, `wh-questions`, `there-is-are`, `basic-modals`, `time-dates`, `adjectives-comparatives`) sehingga total kurikulum menjadi **17 bab (34 sub-materi, 170 soal)**.
 - [ ] `ISS-10` — Smoke test produksi di URL Vercel & centang 100% `Step 18` + `PRD.md` Bagian 13.
-- [ ] *(Opsional, menunggu pilihan user)* Implementasi `SUG-01` s.d. `SUG-06` (Bab 12–17 tambahan).

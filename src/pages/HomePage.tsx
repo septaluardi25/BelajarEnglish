@@ -14,9 +14,9 @@ import { useProgressStore } from '../store/progressStore.js';
 const FEATURES = [
   {
     icon: 'menu_book',
-    title: 'Materi Terstruktur 11 Bab',
+    title: 'Materi Terstruktur 17 Bab',
     description:
-      'Disusun bertahap dari alfabet, kata ganti, to be, hingga 4 tenses inti bahasa Inggris.',
+      'Disusun bertahap dari alfabet, kata ganti, to be, 4 tenses inti, prepositions, WH-questions, hingga perbandingan.',
   },
   {
     icon: 'volume_up',
@@ -82,13 +82,13 @@ export function HomePage() {
     ? 'Mulai Belajar Sekarang'
     : recommendedChapter
       ? `Lanjutkan Bab ${recommendedChapter.order}: ${recommendedChapter.title}`
-      : 'Tinjau Semua 11 Bab';
+      : `Tinjau Semua ${chapters.length} Bab`;
 
   const cardActionLabel = !hasAnyProgress
     ? 'Mulai dari Bab 1: Alfabet & Salam'
     : recommendedChapter
       ? `Lanjutkan Bab ${recommendedChapter.order}: ${recommendedChapter.title}`
-      : 'Lihat Semua 11 Bab';
+      : `Lihat Semua ${chapters.length} Bab`;
 
   const previewChapters = chapters.slice(0, 3);
 
@@ -110,9 +110,10 @@ export function HomePage() {
             </h1>
 
             <p className="max-w-prose text-base leading-relaxed text-ink-600 text-pretty">
-              Kuasai dasar bahasa Inggris melalui 11 bab terstruktur lengkap
-              dengan penjelasan bahasa Indonesia, contoh suara pelafalan, serta
-              latihan pilihan ganda dan essay.
+              Kuasai dasar bahasa Inggris melalui {chapters.length} bab
+              terstruktur lengkap dengan penjelasan bahasa Indonesia, contoh
+              suara pelafalan, kamus verb 1-2-3, serta latihan pilihan ganda dan
+              essay.
             </p>
 
             <div className="flex w-full flex-col gap-3 pt-1 sm:w-auto sm:flex-row sm:items-center">
@@ -129,7 +130,7 @@ export function HomePage() {
                 className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-pink-400/60 bg-surface/90 px-5 py-3 text-sm font-semibold text-ink-900 transition-colors hover:border-pink-600 hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600 sm:w-auto"
               >
                 <Icon name="menu_book" className="text-[18px] text-pink-600" />
-                <span>Lihat 11 Bab</span>
+                <span>Lihat {chapters.length} Bab</span>
               </Link>
             </div>
           </div>
@@ -169,7 +170,7 @@ export function HomePage() {
                 <p className="mt-2.5 text-xs font-semibold text-ink-500">
                   {recommendedChapter
                     ? `Materi berikutnya: ${recommendedChapter.title} (${recommendedChapter.titleEn})`
-                    : 'Selamat! Kamu sudah lulus seluruh 11 bab dasar.'}
+                    : `Selamat! Kamu sudah lulus seluruh ${chapters.length} bab dasar.`}
                 </p>
               </div>
 

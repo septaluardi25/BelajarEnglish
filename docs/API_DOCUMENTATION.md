@@ -145,8 +145,8 @@ Mengambil daftar ringkasan seluruh 11 bab yang selalu terurut berdasarkan `order
 Mengambil konten lengkap satu bab (seluruh sub-materi, blok konten, 10 soal publik **tanpa kunci jawaban**, dan daftar sumber) beserta informasi navigasi bab sebelum dan sesudahnya. Dipakai pada **Halaman Materi (`/bab/:slug`)** dan **Halaman Latihan (`/bab/:slug/latihan`)**.
 
 - **Path Parameter:**
-  - `slug` (`string`, wajib) — salah satu dari 11 slug valid:
-    `alphabet-greetings`, `numbers`, `pronouns`, `to-be`, `articles`, `singular-plural`, `demonstratives`, `simple-present`, `present-continuous`, `simple-past`, `simple-future`.
+  - `slug` (`string`, wajib) — salah satu dari 17 slug valid:
+    `alphabet-greetings`, `numbers`, `pronouns`, `to-be`, `articles`, `singular-plural`, `demonstratives`, `simple-present`, `present-continuous`, `simple-past`, `simple-future`, `prepositions`, `wh-questions`, `there-is-are`, `basic-modals`, `time-dates`, `adjectives-comparatives`.
 
 - **Response `200 OK`:**
   ```json

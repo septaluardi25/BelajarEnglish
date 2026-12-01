@@ -21,8 +21,8 @@ import {
 } from '../server/utils/grading.js';
 
 function validateAllChapters(): void {
-  // Invariant 2: Tepat 11 bab dengan order 1..11 berurutan
-  assert.equal(ALL_CHAPTERS.length, 11, 'Harus ada tepat 11 bab.');
+  // Invariant 2: Tepat 17 bab dengan order 1..17 berurutan
+  assert.equal(ALL_CHAPTERS.length, 17, 'Harus ada tepat 17 bab.');
 
   const seenSlugs = new Set<string>();
   const seenLessonIds = new Set<string>();
@@ -172,7 +172,7 @@ function validateAllChapters(): void {
 
   // Validasi repository summaries & navigasi
   const summaries = getAllChapterSummaries();
-  assert.equal(summaries.length, 11);
+  assert.equal(summaries.length, 17);
   summaries.forEach((summary) => ChapterSummarySchema.parse(summary));
 
   assert.equal(getChapterNavigation('alphabet-greetings').previous, null);
@@ -180,7 +180,9 @@ function validateAllChapters(): void {
   assert.equal(getChapterNavigation('pronouns').previous?.slug, 'numbers');
   assert.equal(getChapterNavigation('pronouns').next?.slug, 'to-be');
   assert.equal(getChapterNavigation('simple-future').previous?.slug, 'simple-past');
-  assert.equal(getChapterNavigation('simple-future').next, null);
+  assert.equal(getChapterNavigation('simple-future').next?.slug, 'prepositions');
+  assert.equal(getChapterNavigation('adjectives-comparatives').previous?.slug, 'time-dates');
+  assert.equal(getChapterNavigation('adjectives-comparatives').next, null);
 }
 
 function runGradingUnitTests(): void {
@@ -316,7 +318,7 @@ try {
   validateVerbsDictionary();
   runGradingUnitTests();
   console.log(
-    `[OK] Seluruh 11 invariant data (11 bab, 22 materi, 110 soal), kamus verb (${ALL_VERBS.length} kata kerja), dan 11 unit test grading LULUS 100%.`
+    `[OK] Seluruh 11 invariant data (${ALL_CHAPTERS.length} bab, ${ALL_CHAPTERS.reduce((sum, ch) => sum + ch.lessons.length, 0)} materi, ${ALL_CHAPTERS.length * 10} soal), kamus verb (${ALL_VERBS.length} kata kerja), dan 11 unit test grading LULUS 100%.`
   );
 } catch (error) {
   console.error('[GAGAL] Validasi konten/grading gagal:', error);

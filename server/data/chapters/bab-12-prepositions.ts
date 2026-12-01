@@ -1,0 +1,216 @@
+import type { ServerChapter } from '../../../shared/schemas.js';
+
+export const bab12Prepositions: ServerChapter = {
+  id: 'prepositions',
+  slug: 'prepositions',
+  order: 12,
+  title: 'Kata Depan Waktu & Tempat',
+  titleEn: 'Prepositions: in, on, at',
+  description:
+    'Membedakan in, on, at untuk waktu dan tempat, serta kata depan lokasi dasar sehari-hari.',
+  estimatedMinutes: 25,
+  lessons: [
+    {
+      id: 'prepositions-m1',
+      title: 'Kata Depan Waktu (Prepositions of Time: at, on, in)',
+      blocks: [
+        {
+          type: 'paragraph',
+          text: 'Dalam bahasa Indonesia kita sering memakai satu kata **"pada"** atau **"di"** untuk semua keterangan waktu. Dalam bahasa Inggris, kita membedakannya menjadi **at** (paling spesifik), **on** (hari & tanggal), dan **in** (rentang waktu lebih panjang).',
+        },
+        {
+          type: 'table',
+          caption: 'Aturan cepat at, on, in untuk waktu',
+          headers: ['Kata Depan', 'Kapan Dipakai', 'Contoh'],
+          rows: [
+            ['at', 'Jam tepat, tengah malam, siang hari', 'at 7 o’clock, at noon, at night'],
+            ['on', 'Nama hari dan tanggal', 'on Monday, on May 1st, on my birthday'],
+            ['in', 'Bulan, tahun, musim, bagian hari', 'in July, in 2026, in the morning'],
+          ],
+          audioColumns: [0, 2],
+        },
+        {
+          type: 'example',
+          en: 'The class starts at 8 o’clock.',
+          id: 'Kelas mulai pada pukul 8.',
+        },
+        {
+          type: 'example',
+          en: 'We have an English test on Friday.',
+          id: 'Kami ada ujian bahasa Inggris pada hari Jumat.',
+        },
+        {
+          type: 'example',
+          en: 'My brother was born in August.',
+          id: 'Adik laki-laki saya lahir pada bulan Agustus.',
+        },
+        {
+          type: 'tip',
+          variant: 'warning',
+          text: 'Ingat pengecualian umum: kita pakai **in the morning**, **in the afternoon**, **in the evening**, tetapi untuk malam hari tanpa artikel kita pakai **at night** (bukan "in night"). Jangan juga memakai in/on/at sebelum **today, tomorrow, yesterday, next week, last night**.',
+        },
+      ],
+    },
+    {
+      id: 'prepositions-m2',
+      title: 'Kata Depan Tempat (Prepositions of Place)',
+      blocks: [
+        {
+          type: 'paragraph',
+          text: 'Untuk menjelaskan posisi benda atau lokasi, **in**, **on**, dan **at** juga punya aturan sederhana: **in** = di dalam ruang/kota/negara, **on** = menempel di atas permukaan, **at** = di suatu titik/tempat tertentu.',
+        },
+        {
+          type: 'table',
+          caption: 'Kata depan tempat yang paling sering dipakai',
+          headers: ['Kata Depan', 'Arti', 'Contoh'],
+          rows: [
+            ['in', 'di dalam / di (kota, negara)', 'in the bag, in Jakarta'],
+            ['on', 'di atas (menempel permukaan)', 'on the table, on the wall'],
+            ['at', 'di (titik/tempat spesifik)', 'at home, at school, at the bus stop'],
+            ['under', 'di bawah', 'under the chair'],
+            ['next to', 'di sebelah', 'next to the bank'],
+            ['between', 'di antara (dua benda)', 'between the book and the pen'],
+            ['behind', 'di belakang', 'behind the door'],
+          ],
+          audioColumns: [0, 2],
+        },
+        {
+          type: 'example',
+          en: 'My keys are on the table.',
+          id: 'Kunci saya ada di atas meja.',
+        },
+        {
+          type: 'example',
+          en: 'She lives in Bandung, and right now she is at school.',
+          id: 'Dia tinggal di Bandung, dan sekarang dia sedang di sekolah.',
+        },
+        {
+          type: 'example',
+          en: 'The cat is sleeping under the chair.',
+          id: 'Kucing itu sedang tidur di bawah kursi.',
+        },
+        {
+          type: 'tip',
+          variant: 'info',
+          text: 'Untuk nama kota atau negara selalu gunakan **in** (**in Indonesia**, **in Surabaya**), bukan "at Jakarta" atau "on Indonesia".',
+        },
+      ],
+    },
+  ],
+  exercises: [
+    {
+      id: 'prepositions-q1',
+      type: 'multiple_choice',
+      prompt: 'I usually wake up ___ 6 o’clock.',
+      options: [
+        { id: 'A', text: 'in' },
+        { id: 'B', text: 'on' },
+        { id: 'C', text: 'at' },
+        { id: 'D', text: 'under' },
+      ],
+      correctOptionId: 'C',
+      explanation: 'Untuk jam tepat (6 o’clock), kata depan yang benar adalah **at**.',
+    },
+    {
+      id: 'prepositions-q2',
+      type: 'multiple_choice',
+      prompt: 'Our football practice is ___ Saturday.',
+      options: [
+        { id: 'A', text: 'on' },
+        { id: 'B', text: 'in' },
+        { id: 'C', text: 'at' },
+        { id: 'D', text: 'behind' },
+      ],
+      correctOptionId: 'A',
+      explanation: 'Nama hari (Saturday) selalu memakai **on**.',
+    },
+    {
+      id: 'prepositions-q3',
+      type: 'multiple_choice',
+      prompt: 'My uncle lives ___ Bali.',
+      options: [
+        { id: 'A', text: 'at' },
+        { id: 'B', text: 'on' },
+        { id: 'C', text: 'in' },
+        { id: 'D', text: 'between' },
+      ],
+      correctOptionId: 'C',
+      explanation: 'Nama kota, pulau besar, atau negara memakai **in**.',
+    },
+    {
+      id: 'prepositions-q4',
+      type: 'multiple_choice',
+      prompt: 'Please put your notebook ___ the desk.',
+      options: [
+        { id: 'A', text: 'at' },
+        { id: 'B', text: 'on' },
+        { id: 'C', text: 'in' },
+        { id: 'D', text: 'between' },
+      ],
+      correctOptionId: 'B',
+      explanation: 'Menempel di atas permukaan meja memakai **on**.',
+    },
+    {
+      id: 'prepositions-q5',
+      type: 'multiple_choice',
+      prompt: 'The bakery is ___ the bank and the post office.',
+      options: [
+        { id: 'A', text: 'under' },
+        { id: 'B', text: 'on' },
+        { id: 'C', text: 'at' },
+        { id: 'D', text: 'between' },
+      ],
+      correctOptionId: 'D',
+      explanation: 'Berada di antara dua tempat memakai **between**.',
+    },
+    {
+      id: 'prepositions-q6',
+      type: 'multiple_choice',
+      prompt: 'He likes to read a book ___ night.',
+      options: [
+        { id: 'A', text: 'at' },
+        { id: 'B', text: 'on' },
+        { id: 'C', text: 'in' },
+        { id: 'D', text: 'under' },
+      ],
+      correctOptionId: 'A',
+      explanation: 'Frasa tetap untuk malam hari adalah **at night**.',
+    },
+    {
+      id: 'prepositions-q7',
+      type: 'essay',
+      prompt: 'Isi bagian kosong dengan satu kata (in/on/at): My birthday is ___ October.',
+      acceptedAnswers: ['in', 'my birthday is in october'],
+      sampleAnswer: 'My birthday is in October.',
+      explanation: 'Nama bulan (October) memakai **in**.',
+    },
+    {
+      id: 'prepositions-q8',
+      type: 'essay',
+      prompt: 'Isi bagian kosong dengan satu kata (in/on/at): She is waiting ___ the bus stop.',
+      acceptedAnswers: ['at', 'she is waiting at the bus stop'],
+      sampleAnswer: 'She is waiting at the bus stop.',
+      explanation: 'Titik lokasi spesifik (the bus stop) memakai **at**.',
+    },
+    {
+      id: 'prepositions-q9',
+      type: 'essay',
+      prompt: 'Isi bagian kosong dengan satu kata (di bawah): My shoes are ___ the bed.',
+      acceptedAnswers: ['under', 'my shoes are under the bed'],
+      sampleAnswer: 'My shoes are under the bed.',
+      explanation: '"Di bawah" dalam bahasa Inggris adalah **under**.',
+    },
+    {
+      id: 'prepositions-q10',
+      type: 'essay',
+      prompt: 'Terjemahkan ke bahasa Inggris: "Buku itu ada di dalam tas."',
+      acceptedAnswers: ['the book is in the bag'],
+      sampleAnswer: 'The book is in the bag.',
+      explanation: '"Di dalam" memakai **in**: **The book is in the bag.**',
+    },
+  ],
+  sources: [
+    'Cambridge Dictionary, English Grammar Today: At, on and in (time); At, on and in (place).',
+    'British Council LearnEnglish: Prepositions of time; Prepositions of place.',
+  ],
+};
