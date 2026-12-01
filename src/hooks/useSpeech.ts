@@ -127,6 +127,131 @@ export interface UseSpeechResult {
   stop: () => void;
 }
 
+export interface UseSpeechButtonResult {
+  isSupported: boolean;
+  isPlaying: boolean;
+  speak: (text: string) => void;
+  stop: () => void;
+}
+
+function speakWithModuleState(
+  text: string,
+  speechId: string,
+  speechRate: number,
+  ownedSpeechIdRef: { current: string | null }
+): void {
+  if (!isSpeechSynthesisSupported()) {
+    toast.error('Browser kamu belum mendukung fitur suara.');
+    return;
+  }
+
+  if (activeSpeakingId === speechId) {
+    ownedSpeechIdRef.current = null;
+    stopAllSpeech();
+    return;
+  }
+
+  const cleanText = sanitizeSpeechText(text);
+  if (!cleanText) {
+    return;
+  }
+
+  ensureVoicesInitialized();
+  window.speechSynthesis.cancel();
+
+  const utterance = new SpeechSynthesisUtterance(cleanText);
+  utterance.lang = 'en-US';
+  utterance.rate = speechRate;
+
+  const voice =
+    cachedEnglishVoice ??
+    pickEnglishVoice(window.speechSynthesis.getVoices());
+  if (voice) {
+    cachedEnglishVoice = voice;
+    utterance.voice = voice;
+  }
+
+  // Simpan referensi modul agar tidak terkena GC Chromium sebelum onend
+  activeUtterance = utterance;
+  ownedSpeechIdRef.current = speechId;
+  setActiveSpeakingId(speechId);
+
+  utterance.onend = () => {
+    if (activeUtterance === utterance) {
+      activeUtterance = null;
+    }
+    if (activeSpeakingId === speechId) {
+      ownedSpeechIdRef.current = null;
+      setActiveSpeakingId(null);
+    }
+  };
+
+  utterance.onerror = (event) => {
+    if (activeUtterance === utterance) {
+      activeUtterance = null;
+    }
+    if (activeSpeakingId === speechId) {
+      ownedSpeechIdRef.current = null;
+      setActiveSpeakingId(null);
+    }
+    if (event.error !== 'canceled' && event.error !== 'interrupted') {
+      toast.error('Gagal memutar suara. Coba klik lagi.');
+    }
+  };
+
+  window.speechSynthesis.speak(utterance);
+}
+
+/**
+ * Selective hook per tombol audio: hanya me-render ulang jika status `isPlaying`
+ * untuk `speechId` ini berubah (maksimal 2 tombol per klik, bukan ratusan tombol).
+ */
+export function useSpeechButton(speechId: string): UseSpeechButtonResult {
+  const isSupported = isSpeechSynthesisSupported();
+  const isPlaying = useSyncExternalStore(
+    subscribeSpeakingId,
+    () => activeSpeakingId === speechId,
+    () => false
+  );
+
+  const ownedSpeechIdRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (!isSupported) {
+      return;
+    }
+    ensureVoicesInitialized();
+    return () => {
+      if (
+        ownedSpeechIdRef.current !== null &&
+        activeSpeakingId === ownedSpeechIdRef.current
+      ) {
+        stopAllSpeech();
+      }
+    };
+  }, [isSupported]);
+
+  const stop = useCallback(() => {
+    ownedSpeechIdRef.current = null;
+    stopAllSpeech();
+  }, []);
+
+  const speak = useCallback(
+    (text: string) => {
+      const rate = useProgressStore.getState().speechRate;
+      speakWithModuleState(text, speechId, rate, ownedSpeechIdRef);
+    },
+    [speechId]
+  );
+
+  return {
+    isSupported,
+    isPlaying,
+    speak,
+    stop,
+  };
+}
+
 export function useSpeech(): UseSpeechResult {
   const isSupported = isSpeechSynthesisSupported();
   const speechRate = useProgressStore((state) => state.speechRate);
@@ -162,67 +287,9 @@ export function useSpeech(): UseSpeechResult {
 
   const speak = useCallback(
     (text: string, speechId: string) => {
-      if (!isSupported) {
-        toast.error('Browser kamu belum mendukung fitur suara.');
-        return;
-      }
-
-      if (activeSpeakingId === speechId) {
-        stop();
-        return;
-      }
-
-      const cleanText = sanitizeSpeechText(text);
-      if (!cleanText) {
-        return;
-      }
-
-      ensureVoicesInitialized();
-      window.speechSynthesis.cancel();
-
-      const utterance = new SpeechSynthesisUtterance(cleanText);
-      utterance.lang = 'en-US';
-      utterance.rate = speechRate;
-
-      const voice =
-        cachedEnglishVoice ??
-        pickEnglishVoice(window.speechSynthesis.getVoices());
-      if (voice) {
-        cachedEnglishVoice = voice;
-        utterance.voice = voice;
-      }
-
-      // Simpan referensi modul agar tidak terkena GC Chromium sebelum onend
-      activeUtterance = utterance;
-      ownedSpeechIdRef.current = speechId;
-      setActiveSpeakingId(speechId);
-
-      utterance.onend = () => {
-        if (activeUtterance === utterance) {
-          activeUtterance = null;
-        }
-        if (activeSpeakingId === speechId) {
-          ownedSpeechIdRef.current = null;
-          setActiveSpeakingId(null);
-        }
-      };
-
-      utterance.onerror = (event) => {
-        if (activeUtterance === utterance) {
-          activeUtterance = null;
-        }
-        if (activeSpeakingId === speechId) {
-          ownedSpeechIdRef.current = null;
-          setActiveSpeakingId(null);
-        }
-        if (event.error !== 'canceled' && event.error !== 'interrupted') {
-          toast.error('Gagal memutar suara. Coba klik lagi.');
-        }
-      };
-
-      window.speechSynthesis.speak(utterance);
+      speakWithModuleState(text, speechId, speechRate, ownedSpeechIdRef);
     },
-    [isSupported, speechRate, stop]
+    [speechRate]
   );
 
   return {

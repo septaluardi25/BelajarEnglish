@@ -95,7 +95,7 @@ export function ChaptersPage() {
   return (
     <div className="overflow-x-clip">
       {/* Header & Overall Progress Card */}
-      <section className="border-b border-pink-400/60 bg-gradient-to-b from-pink-200 via-pink-100/75 to-pink-50 py-8 lg:py-12">
+      <section className="bg-gradient-to-b from-pink-200 via-pink-100/70 to-canvas py-8 lg:py-12">
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-6 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
           <div className="flex flex-col gap-2 lg:col-span-7">
             <h1 className="text-[26px] leading-tight font-extrabold text-ink-900 text-balance lg:text-[34px]">

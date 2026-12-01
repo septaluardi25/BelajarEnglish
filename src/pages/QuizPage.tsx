@@ -158,8 +158,9 @@ function QuizForm({ chapter, navigation }: QuizFormProps) {
           </div>
 
           <span className="inline-flex items-center rounded-full border border-pink-200 bg-pink-50 px-3.5 py-1 text-xs font-semibold text-pink-700 tabular-nums">
-            {chapter.exercises.length} Soal: {multipleChoiceQuestions.length}{' '}
-            Pilihan Ganda &amp; {essayQuestions.length} Essay
+            {essayQuestions.length > 0
+              ? `${chapter.exercises.length} Soal: ${multipleChoiceQuestions.length} Pilihan Ganda & ${essayQuestions.length} Essay`
+              : `${multipleChoiceQuestions.length} Soal Pilihan Ganda`}
           </span>
         </div>
       </header>
@@ -180,11 +181,13 @@ function QuizForm({ chapter, navigation }: QuizFormProps) {
         noValidate
         className="flex flex-col gap-8"
       >
-        {/* Bagian A: Pilihan Ganda */}
+        {/* Pilihan Ganda */}
         <section className="flex flex-col gap-4">
           <div className="flex items-center justify-between gap-2">
             <h2 className="text-xl font-bold text-ink-900">
-              Bagian A — Pilihan Ganda
+              {essayQuestions.length > 0
+                ? 'Bagian A — Pilihan Ganda'
+                : 'Soal Pilihan Ganda'}
             </h2>
             <span className="text-xs font-semibold text-ink-500 tabular-nums">
               {multipleChoiceQuestions.length} Soal
@@ -210,36 +213,38 @@ function QuizForm({ chapter, navigation }: QuizFormProps) {
           ))}
         </section>
 
-        {/* Bagian B: Essay Singkat */}
-        <section className="flex flex-col gap-4">
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="text-xl font-bold text-ink-900">
-              Bagian B — Essay Singkat
-            </h2>
-            <span className="text-xs font-semibold text-ink-500 tabular-nums">
-              {essayQuestions.length} Soal
-            </span>
-          </div>
+        {/* Bagian B: Essay Singkat (jika tersedia) */}
+        {essayQuestions.length > 0 ? (
+          <section className="flex flex-col gap-4">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-xl font-bold text-ink-900">
+                Bagian B — Essay Singkat
+              </h2>
+              <span className="text-xs font-semibold text-ink-500 tabular-nums">
+                {essayQuestions.length} Soal
+              </span>
+            </div>
 
-          <p className="rounded-xl border border-pink-200 bg-pink-50 px-4 py-3 text-sm text-ink-600">
-            Huruf besar/kecil dan tanda baca akhir diabaikan saat penilaian
-            otomatis. Perhatikan penggunaan apostrof (seperti{' '}
-            <strong className="font-semibold text-ink-900">it&apos;s</strong> vs{' '}
-            <strong className="font-semibold text-ink-900">its</strong>).
-          </p>
+            <p className="rounded-xl border border-pink-200 bg-pink-50 px-4 py-3 text-sm text-ink-600">
+              Huruf besar/kecil dan tanda baca akhir diabaikan saat penilaian
+              otomatis. Perhatikan penggunaan apostrof (seperti{' '}
+              <strong className="font-semibold text-ink-900">it&apos;s</strong>{' '}
+              vs <strong className="font-semibold text-ink-900">its</strong>).
+            </p>
 
-          {essayQuestions.map((question, idx) => (
-            <EssayItem
-              key={question.id}
-              question={question}
-              number={multipleChoiceQuestions.length + idx + 1}
-              registration={register(question.id)}
-              disabled={isLocked}
-              errorMessage={errors[question.id]?.message}
-              gradedResult={resultByQuestionId.get(question.id)}
-            />
-          ))}
-        </section>
+            {essayQuestions.map((question, idx) => (
+              <EssayItem
+                key={question.id}
+                question={question}
+                number={multipleChoiceQuestions.length + idx + 1}
+                registration={register(question.id)}
+                disabled={isLocked}
+                errorMessage={errors[question.id]?.message}
+                gradedResult={resultByQuestionId.get(question.id)}
+              />
+            ))}
+          </section>
+        ) : null}
 
         {/* Submit / Bottom Retry Actions */}
         <div className="pb-4">

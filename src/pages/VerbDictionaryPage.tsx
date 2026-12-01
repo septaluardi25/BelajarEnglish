@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { VerbEntry, VerbPattern } from '../../shared/schemas.js';
 import { AudioButton } from '../components/common/AudioButton.js';
 import { ErrorState } from '../components/common/ErrorState.js';
@@ -18,13 +18,39 @@ const PATTERN_LABELS: Record<VerbPattern, string> = {
 };
 
 function getTrioAudioText(verb: VerbEntry): string {
-  const v1Text = verb.id === 'be' ? 'be' : verb.v1;
+  const v1Text = verb.v1AudioText ?? verb.v1;
   const v2Text = verb.v2AudioText ?? verb.v2;
   const v3Text = verb.v3AudioText ?? verb.v3;
   return `${v1Text}, ${v2Text}, ${v3Text}`;
 }
 
+function useIsDesktop(): boolean {
+  const [isDesktop, setIsDesktop] = useState<boolean>(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(min-width: 768px)').matches
+      : true
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) {
+      return;
+    }
+    const mq = window.matchMedia('(min-width: 768px)');
+    const onChange = (event: MediaQueryListEvent) => {
+      setIsDesktop(event.matches);
+    };
+    setIsDesktop(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => {
+      mq.removeEventListener('change', onChange);
+    };
+  }, []);
+
+  return isDesktop;
+}
+
 export function VerbDictionaryPage() {
+  const isDesktop = useIsDesktop();
   const [search, setSearch] = useState('');
   const [typeFilter, setTypeFilter] = useState<TypeFilter>('all');
   const [patternFilter, setPatternFilter] = useState<PatternFilter>('all');
@@ -97,7 +123,7 @@ export function VerbDictionaryPage() {
   return (
     <div className="overflow-x-clip">
       {/* Pastel Pink Header */}
-      <section className="border-b border-pink-400/60 bg-gradient-to-b from-pink-200 via-pink-100/75 to-pink-50 py-8 lg:py-12">
+      <section className="bg-gradient-to-b from-pink-200 via-pink-100/70 to-canvas py-8 lg:py-12">
         <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-2">
             <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-pink-400/50 bg-surface/90 px-3.5 py-1 text-xs font-semibold text-pink-700">
@@ -166,6 +192,7 @@ export function VerbDictionaryPage() {
             />
             <input
               type="search"
+              maxLength={100}
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Cari verb (mis. go, went, makan, belajar)..."
@@ -283,19 +310,205 @@ export function VerbDictionaryPage() {
               Reset Pencarian
             </button>
           </div>
+        ) : !isDesktop ? (
+          /* Mobile Card Layout (< 768px) — Mounts only on mobile */
+          <div className="flex flex-col gap-3">
+            {filteredVerbs.map((verb) => (
+              <article
+                key={verb.id}
+                className="flex flex-col gap-3 rounded-2xl border border-border bg-surface p-4 shadow-[0_2px_6px_rgba(219,39,119,0.05)]"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0 flex-1">
+                    <span
+                      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                        verb.type === 'irregular'
+                          ? 'border border-pink-200 bg-pink-50 text-pink-700'
+                          : 'border border-success-border bg-success-soft text-success'
+                      }`}
+                    >
+                      {PATTERN_LABELS[verb.pattern]}
+                    </span>
+                    <p className="mt-1.5 text-sm font-semibold text-ink-900">
+                      {verb.meaningId}
+                    </p>
+                  </div>
+                  <AudioButton
+                    text={getTrioAudioText(verb)}
+                    label={`Putar V1 V2 V3 ${verb.v1}`}
+                    speechId={`verb-trio-${verb.id}`}
+                    size="compact"
+                  />
+                </div>
+
+                <div className="grid grid-cols-3 gap-2">
+                  <div className="flex flex-col items-start gap-1.5 rounded-xl border border-pink-100 bg-canvas p-2.5">
+                    <span className="text-[11px] font-bold text-pink-600">
+                      V1
+                    </span>
+                    <span className="break-words text-sm font-bold text-ink-900">
+                      {verb.v1}
+                    </span>
+                    <AudioButton
+                      text={verb.v1AudioText ?? verb.v1}
+                      label={verb.v1}
+                      speechId={`verb-m-v1-${verb.id}`}
+                      size="compact"
+                    />
+                  </div>
+                  <div className="flex flex-col items-start gap-1.5 rounded-xl border border-pink-100 bg-canvas p-2.5">
+                    <span className="text-[11px] font-bold text-pink-600">
+                      V2
+                    </span>
+                    <span className="break-words text-sm font-bold text-ink-900">
+                      {verb.v2}
+                    </span>
+                    <AudioButton
+                      text={verb.v2AudioText ?? verb.v2}
+                      label={verb.v2}
+                      speechId={`verb-m-v2-${verb.id}`}
+                      size="compact"
+                    />
+                  </div>
+                  <div className="flex flex-col items-start gap-1.5 rounded-xl border border-pink-100 bg-canvas p-2.5">
+                    <span className="text-[11px] font-bold text-pink-600">
+                      V3
+                    </span>
+                    <span className="break-words text-sm font-bold text-ink-900">
+                      {verb.v3}
+                    </span>
+                    <AudioButton
+                      text={verb.v3AudioText ?? verb.v3}
+                      label={verb.v3}
+                      speechId={`verb-m-v3-${verb.id}`}
+                      size="compact"
+                    />
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-2.5 border-t border-border pt-3">
+                  <AudioButton
+                    text={verb.exampleAudioText ?? verb.exampleEn}
+                    label={verb.exampleEn}
+                    speechId={`verb-m-ex-${verb.id}`}
+                    size="compact"
+                  />
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-semibold text-ink-900">
+                      {verb.exampleEn}
+                    </p>
+                    <p className="mt-0.5 text-xs text-ink-600">
+                      {verb.exampleId}
+                    </p>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
         ) : (
-          <>
-            {/* Mobile Card Layout (< 768px) — Zero Horizontal Overflow */}
-            <div className="flex flex-col gap-3 md:hidden">
-              {filteredVerbs.map((verb) => (
-                <article
-                  key={verb.id}
-                  className="flex flex-col gap-3 rounded-2xl border border-border bg-surface p-4 shadow-[0_2px_6px_rgba(219,39,119,0.05)]"
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="min-w-0 flex-1">
+          /* Desktop & Tablet Table Layout (>= 768px) — Mounts only on desktop */
+          <div className="overflow-x-auto rounded-2xl border border-border bg-surface shadow-[0_2px_6px_rgba(219,39,119,0.05)]">
+            <table className="w-full border-collapse text-left">
+              <thead>
+                <tr className="border-b border-border bg-pink-100 text-pink-800">
+                  <th
+                    scope="col"
+                    className="px-4 py-3 text-sm font-semibold whitespace-nowrap"
+                  >
+                    Verb 1 (Base)
+                  </th>
+                  <th
+                    scope="col"
+                    className="px-4 py-3 text-sm font-semibold whitespace-nowrap"
+                  >
+                    Verb 2 (Past)
+                  </th>
+                  <th
+                    scope="col"
+                    className="px-4 py-3 text-sm font-semibold whitespace-nowrap"
+                  >
+                    Verb 3 (Participle)
+                  </th>
+                  <th scope="col" className="px-4 py-3 text-sm font-semibold">
+                    Arti &amp; Contoh Kalimat
+                  </th>
+                  <th
+                    scope="col"
+                    className="px-4 py-3 text-sm font-semibold whitespace-nowrap"
+                  >
+                    Pola
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border">
+                {filteredVerbs.map((verb) => (
+                  <tr
+                    key={verb.id}
+                    className="transition-colors duration-150 hover:bg-canvas"
+                  >
+                    <td className="px-4 py-3 align-middle whitespace-nowrap">
+                      <div className="flex items-center gap-2">
+                        <AudioButton
+                          text={verb.v1AudioText ?? verb.v1}
+                          label={verb.v1}
+                          speechId={`verb-d-v1-${verb.id}`}
+                          size="compact"
+                        />
+                        <span className="font-semibold text-ink-900">
+                          {verb.v1}
+                        </span>
+                      </div>
+                    </td>
+                    <td className="px-4 py-3 align-middle whitespace-nowrap">
+                      <div className="flex items-center gap-2">
+                        <AudioButton
+                          text={verb.v2AudioText ?? verb.v2}
+                          label={verb.v2}
+                          speechId={`verb-d-v2-${verb.id}`}
+                          size="compact"
+                        />
+                        <span className="font-semibold text-ink-900">
+                          {verb.v2}
+                        </span>
+                      </div>
+                    </td>
+                    <td className="px-4 py-3 align-middle whitespace-nowrap">
+                      <div className="flex items-center gap-2">
+                        <AudioButton
+                          text={verb.v3AudioText ?? verb.v3}
+                          label={verb.v3}
+                          speechId={`verb-d-v3-${verb.id}`}
+                          size="compact"
+                        />
+                        <span className="font-semibold text-ink-900">
+                          {verb.v3}
+                        </span>
+                      </div>
+                    </td>
+                    <td className="px-4 py-3 align-middle">
+                      <p className="text-sm font-semibold text-ink-900">
+                        {verb.meaningId}
+                      </p>
+                      <div className="mt-1 flex items-center gap-2">
+                        <AudioButton
+                          text={verb.exampleAudioText ?? verb.exampleEn}
+                          label={verb.exampleEn}
+                          speechId={`verb-d-ex-${verb.id}`}
+                          size="compact"
+                        />
+                        <div className="min-w-0">
+                          <p className="text-xs font-medium text-ink-900">
+                            {verb.exampleEn}
+                          </p>
+                          <p className="text-xs text-ink-500">
+                            {verb.exampleId}
+                          </p>
+                        </div>
+                      </div>
+                    </td>
+                    <td className="px-4 py-3 align-middle whitespace-nowrap">
                       <span
-                        className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                        className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold ${
                           verb.type === 'irregular'
                             ? 'border border-pink-200 bg-pink-50 text-pink-700'
                             : 'border border-success-border bg-success-soft text-success'
@@ -303,203 +516,12 @@ export function VerbDictionaryPage() {
                       >
                         {PATTERN_LABELS[verb.pattern]}
                       </span>
-                      <p className="mt-1.5 text-sm font-semibold text-ink-900">
-                        {verb.meaningId}
-                      </p>
-                    </div>
-                    <AudioButton
-                      text={getTrioAudioText(verb)}
-                      label={`Putar V1 V2 V3 ${verb.v1}`}
-                      speechId={`verb-trio-${verb.id}`}
-                      size="compact"
-                    />
-                  </div>
-
-                  <div className="grid grid-cols-3 gap-2">
-                    <div className="flex flex-col items-start gap-1.5 rounded-xl border border-pink-100 bg-canvas p-2.5">
-                      <span className="text-[11px] font-bold text-pink-600">
-                        V1
-                      </span>
-                      <span className="break-words text-sm font-bold text-ink-900">
-                        {verb.v1}
-                      </span>
-                      <AudioButton
-                        text={verb.id === 'be' ? 'be' : verb.v1}
-                        label={verb.v1}
-                        speechId={`verb-m-v1-${verb.id}`}
-                        size="compact"
-                      />
-                    </div>
-                    <div className="flex flex-col items-start gap-1.5 rounded-xl border border-pink-100 bg-canvas p-2.5">
-                      <span className="text-[11px] font-bold text-pink-600">
-                        V2
-                      </span>
-                      <span className="break-words text-sm font-bold text-ink-900">
-                        {verb.v2}
-                      </span>
-                      <AudioButton
-                        text={verb.v2AudioText ?? verb.v2}
-                        label={verb.v2}
-                        speechId={`verb-m-v2-${verb.id}`}
-                        size="compact"
-                      />
-                    </div>
-                    <div className="flex flex-col items-start gap-1.5 rounded-xl border border-pink-100 bg-canvas p-2.5">
-                      <span className="text-[11px] font-bold text-pink-600">
-                        V3
-                      </span>
-                      <span className="break-words text-sm font-bold text-ink-900">
-                        {verb.v3}
-                      </span>
-                      <AudioButton
-                        text={verb.v3AudioText ?? verb.v3}
-                        label={verb.v3}
-                        speechId={`verb-m-v3-${verb.id}`}
-                        size="compact"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-2.5 border-t border-border pt-3">
-                    <AudioButton
-                      text={verb.exampleEn}
-                      label={verb.exampleEn}
-                      speechId={`verb-m-ex-${verb.id}`}
-                      size="compact"
-                    />
-                    <div className="min-w-0 flex-1">
-                      <p className="text-sm font-semibold text-ink-900">
-                        {verb.exampleEn}
-                      </p>
-                      <p className="mt-0.5 text-xs text-ink-600">
-                        {verb.exampleId}
-                      </p>
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-
-            {/* Desktop & Tablet Table Layout (>= 768px) */}
-            <div className="hidden overflow-x-auto rounded-2xl border border-border bg-surface shadow-[0_2px_6px_rgba(219,39,119,0.05)] md:block">
-              <table className="w-full border-collapse text-left">
-                <thead>
-                  <tr className="border-b border-border bg-pink-100 text-pink-800">
-                    <th
-                      scope="col"
-                      className="px-4 py-3 text-sm font-semibold whitespace-nowrap"
-                    >
-                      Verb 1 (Base)
-                    </th>
-                    <th
-                      scope="col"
-                      className="px-4 py-3 text-sm font-semibold whitespace-nowrap"
-                    >
-                      Verb 2 (Past)
-                    </th>
-                    <th
-                      scope="col"
-                      className="px-4 py-3 text-sm font-semibold whitespace-nowrap"
-                    >
-                      Verb 3 (Participle)
-                    </th>
-                    <th
-                      scope="col"
-                      className="px-4 py-3 text-sm font-semibold"
-                    >
-                      Arti &amp; Contoh Kalimat
-                    </th>
-                    <th
-                      scope="col"
-                      className="px-4 py-3 text-sm font-semibold whitespace-nowrap"
-                    >
-                      Pola
-                    </th>
+                    </td>
                   </tr>
-                </thead>
-                <tbody className="divide-y divide-border">
-                  {filteredVerbs.map((verb) => (
-                    <tr
-                      key={verb.id}
-                      className="transition-colors duration-150 hover:bg-canvas"
-                    >
-                      <td className="px-4 py-3 align-middle whitespace-nowrap">
-                        <div className="flex items-center gap-2">
-                          <AudioButton
-                            text={verb.id === 'be' ? 'be' : verb.v1}
-                            label={verb.v1}
-                            speechId={`verb-d-v1-${verb.id}`}
-                            size="compact"
-                          />
-                          <span className="font-semibold text-ink-900">
-                            {verb.v1}
-                          </span>
-                        </div>
-                      </td>
-                      <td className="px-4 py-3 align-middle whitespace-nowrap">
-                        <div className="flex items-center gap-2">
-                          <AudioButton
-                            text={verb.v2AudioText ?? verb.v2}
-                            label={verb.v2}
-                            speechId={`verb-d-v2-${verb.id}`}
-                            size="compact"
-                          />
-                          <span className="font-semibold text-ink-900">
-                            {verb.v2}
-                          </span>
-                        </div>
-                      </td>
-                      <td className="px-4 py-3 align-middle whitespace-nowrap">
-                        <div className="flex items-center gap-2">
-                          <AudioButton
-                            text={verb.v3AudioText ?? verb.v3}
-                            label={verb.v3}
-                            speechId={`verb-d-v3-${verb.id}`}
-                            size="compact"
-                          />
-                          <span className="font-semibold text-ink-900">
-                            {verb.v3}
-                          </span>
-                        </div>
-                      </td>
-                      <td className="px-4 py-3 align-middle">
-                        <p className="text-sm font-semibold text-ink-900">
-                          {verb.meaningId}
-                        </p>
-                        <div className="mt-1 flex items-center gap-2">
-                          <AudioButton
-                            text={verb.exampleEn}
-                            label={verb.exampleEn}
-                            speechId={`verb-d-ex-${verb.id}`}
-                            size="compact"
-                          />
-                          <div className="min-w-0">
-                            <p className="text-xs font-medium text-ink-900">
-                              {verb.exampleEn}
-                            </p>
-                            <p className="text-xs text-ink-500">
-                              {verb.exampleId}
-                            </p>
-                          </div>
-                        </div>
-                      </td>
-                      <td className="px-4 py-3 align-middle whitespace-nowrap">
-                        <span
-                          className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold ${
-                            verb.type === 'irregular'
-                              ? 'border border-pink-200 bg-pink-50 text-pink-700'
-                              : 'border border-success-border bg-success-soft text-success'
-                          }`}
-                        >
-                          {PATTERN_LABELS[verb.pattern]}
-                        </span>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </section>
     </div>

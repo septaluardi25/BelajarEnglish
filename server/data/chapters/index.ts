@@ -20,25 +20,37 @@ import { bab14ThereIsAre } from './bab-14-there-is-are.js';
 import { bab15BasicModals } from './bab-15-basic-modals.js';
 import { bab16TimeDates } from './bab-16-time-dates.js';
 import { bab17AdjectivesComparatives } from './bab-17-adjectives-comparatives.js';
+import { bab18PresentPerfect } from './bab-18-present-perfect.js';
+import { bab19PossessiveImperatives } from './bab-19-possessive-imperatives.js';
+import { bab20Conjunctions } from './bab-20-conjunctions.js';
+import { bab21DailyExpressions } from './bab-21-daily-expressions.js';
 
 export const ALL_CHAPTERS: readonly ServerChapter[] = [
+  // Fase 1: Fondasi Dasar (01 - 04)
   bab01AlphabetGreetings,
   bab02Numbers,
+  bab16TimeDates,
   bab03Pronouns,
+  // Fase 2: Kalimat Dasar, Kata Benda & Kepemilikan (05 - 11)
   bab04ToBe,
   bab05Articles,
   bab06SingularPlural,
+  bab19PossessiveImperatives,
   bab07Demonstratives,
+  bab14ThereIsAre,
+  bab12Prepositions,
+  // Fase 3: 5 Tenses Inti & Bertanya (12 - 17)
   bab08SimplePresent,
   bab09PresentContinuous,
   bab10SimplePast,
-  bab11SimpleFuture,
-  bab12Prepositions,
   bab13WhQuestions,
-  bab14ThereIsAre,
+  bab11SimpleFuture,
+  bab18PresentPerfect,
+  // Fase 4: Ekspresi, Kalimat Majemuk & Percakapan Nyata (18 - 21)
   bab15BasicModals,
-  bab16TimeDates,
   bab17AdjectivesComparatives,
+  bab20Conjunctions,
+  bab21DailyExpressions,
 ];
 
 export const CHAPTER_BY_SLUG: ReadonlyMap<string, ServerChapter> = new Map(

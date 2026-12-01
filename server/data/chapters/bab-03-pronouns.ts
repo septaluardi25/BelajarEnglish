@@ -3,7 +3,7 @@ import type { ServerChapter } from '../../../shared/schemas.js';
 export const bab03Pronouns: ServerChapter = {
   id: 'pronouns',
   slug: 'pronouns',
-  order: 3,
+  order: 4,
   title: 'Kata Ganti',
   titleEn: 'Pronouns',
   estimatedMinutes: 25,
@@ -209,41 +209,60 @@ export const bab03Pronouns: ServerChapter = {
     },
     {
       id: 'pronouns-q7',
-      type: 'essay',
+      type: 'multiple_choice',
       prompt:
-        'Tulis satu kata ganti untuk menggantikan kata dalam kurung: (Rina and I) are friends.',
-      acceptedAnswers: ['we', 'we are friends'],
-      sampleAnswer: 'We are friends.',
-      explanation: '"Rina and I" = kami, dalam bahasa Inggris **we**.',
+        'Kata ganti yang tepat untuk menggantikan "(Rina and I)" pada kalimat "(Rina and I) are friends." adalah ...',
+      options: [
+        { id: 'A', text: 'They' },
+        { id: 'B', text: 'We' },
+        { id: 'C', text: 'Us' },
+        { id: 'D', text: 'Our' },
+      ],
+      correctOptionId: 'B',
+      explanation: '"Rina and I" = kami (sebagai subjek), dalam bahasa Inggris **We**.',
     },
     {
       id: 'pronouns-q8',
-      type: 'essay',
+      type: 'multiple_choice',
       prompt:
-        'Tulis satu kata ganti untuk menggantikan kata dalam kurung: Andi calls (Sinta) every day.',
-      acceptedAnswers: ['her', 'andi calls her every day'],
-      sampleAnswer: 'Andi calls her every day.',
+        'Kata ganti yang tepat untuk menggantikan "(Sinta)" pada kalimat "Andi calls (Sinta) every day." adalah ...',
+      options: [
+        { id: 'A', text: 'she' },
+        { id: 'B', text: 'hers' },
+        { id: 'C', text: 'her' },
+        { id: 'D', text: 'him' },
+      ],
+      correctOptionId: 'C',
       explanation:
         'Sinta adalah perempuan dan berada setelah kata kerja, jadi memakai kata ganti objek **her**.',
     },
     {
       id: 'pronouns-q9',
-      type: 'essay',
-      prompt:
-        'Isi bagian kosong dengan satu kata: This book belongs to me. This book is ___.',
-      acceptedAnswers: ['mine', 'this book is mine'],
-      sampleAnswer: 'This book is mine.',
+      type: 'multiple_choice',
+      prompt: 'This book belongs to me. This book is ___.',
+      options: [
+        { id: 'A', text: 'my' },
+        { id: 'B', text: 'me' },
+        { id: 'C', text: 'I' },
+        { id: 'D', text: 'mine' },
+      ],
+      correctOptionId: 'D',
       explanation:
         'Kepemilikan yang berdiri sendiri (tanpa kata benda setelahnya) untuk "I" adalah **mine**.',
     },
     {
       id: 'pronouns-q10',
-      type: 'essay',
-      prompt: 'Terjemahkan ke bahasa Inggris (satu kalimat): "Mereka adalah guru."',
-      acceptedAnswers: ['they are teachers', "they're teachers"],
-      sampleAnswer: 'They are teachers.',
+      type: 'multiple_choice',
+      prompt: 'Terjemahan yang tepat untuk "Mereka adalah guru." adalah ...',
+      options: [
+        { id: 'A', text: 'They are teachers.' },
+        { id: 'B', text: 'Them are teachers.' },
+        { id: 'C', text: 'Their are teachers.' },
+        { id: 'D', text: 'They is teacher.' },
+      ],
+      correctOptionId: 'A',
       explanation:
-        'Mereka = **they**, dan karena jamak, "guru" menjadi **teachers**.',
+        'Mereka = **They**, diikuti to be **are**, dan karena jamak "guru" menjadi **teachers**.',
     },
   ],
   sources: [

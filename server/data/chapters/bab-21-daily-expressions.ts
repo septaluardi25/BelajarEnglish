@@ -1,0 +1,220 @@
+import type { ServerChapter } from '../../../shared/schemas.js';
+
+export const bab21DailyExpressions: ServerChapter = {
+  id: 'daily-expressions',
+  slug: 'daily-expressions',
+  order: 21,
+  title: 'Percakapan Sehari-hari',
+  titleEn: 'Daily Phrases: Shopping, Directions & Polite Requests',
+  description:
+    'Mempraktikkan seluruh tata bahasa dasar dalam situasi nyata: memesan makanan, belanja, tanya arah, dan permintaan sopan.',
+  estimatedMinutes: 25,
+  lessons: [
+    {
+      id: 'daily-expressions-m1',
+      title: 'Belanja & Memesan Makanan (Shopping & Ordering)',
+      blocks: [
+        {
+          type: 'paragraph',
+          text: 'Di bab penutup ini, kita menggabungkan semua pelajaran sebelumnya ke dalam **ungkapan percakapan paling berguna** saat berbelanja atau memesan makanan.',
+        },
+        {
+          type: 'table',
+          caption: 'Ungkapan sopan saat memesan & berbelanja',
+          headers: ['Ungkapan', 'Arti & Situasi'],
+          rows: [
+            ["I'd like a cup of tea, please.", 'Saya mau pesan secangkir teh, tolong. (lebih sopan dari "I want")'],
+            ['How much is this shirt?', 'Berapa harga kemeja ini?'],
+            ['Can I try this on?', 'Bolehkah saya mencoba (baju/sepatu) ini?'],
+            ['Can I pay by card?', 'Bisakah saya membayar pakai kartu?'],
+          ],
+          audioColumns: [0],
+        },
+        {
+          type: 'example',
+          en: "Excuse me, how much are these shoes?",
+          id: 'Permisi, berapa harga sepatu-sepatu ini?',
+        },
+        {
+          type: 'example',
+          en: "I'd like fried rice and iced tea, please.",
+          id: 'Saya pesan nasi goreng dan es teh, tolong.',
+        },
+        {
+          type: 'tip',
+          variant: 'info',
+          text: '**I’d like ...** adalah singkatan dari **I would like ...** — terdengar jauh lebih sopan daripada *"I want ..."* saat memesan di restoran atau kafe.',
+        },
+      ],
+    },
+    {
+      id: 'daily-expressions-m2',
+      title: 'Menanyakan Arah & Permintaan Sopan (Directions & Politeness)',
+      blocks: [
+        {
+          type: 'paragraph',
+          text: 'Saat bepergian atau berbicara dengan orang baru, mulailah dengan **Excuse me** (permisi) dan gunakan **Could you ...?** untuk permintaan yang sangat sopan.',
+        },
+        {
+          type: 'table',
+          caption: 'Kosakata arah & permintaan sopan',
+          headers: ['Ungkapan', 'Arti'],
+          rows: [
+            ['Excuse me, where is the station?', 'Permisi, di mana stasiunnya?'],
+            ['Go straight ahead.', 'Jalan lurus ke depan.'],
+            ['Turn left / Turn right.', 'Belok kiri / Belok kanan.'],
+            ['Could you repeat that, please?', 'Bisakah Anda mengulanginya, tolong?'],
+            ['Could you speak more slowly, please?', 'Bisakah Anda berbicara lebih pelan, tolong?'],
+          ],
+          audioColumns: [0],
+        },
+        {
+          type: 'example',
+          en: 'Go straight ahead, then turn right at the bank.',
+          id: 'Jalan lurus ke depan, lalu belok kanan di dekat bank.',
+        },
+        {
+          type: 'example',
+          en: 'Sorry, could you speak more slowly, please?',
+          id: 'Maaf, bisakah Anda berbicara lebih pelan, tolong?',
+        },
+      ],
+    },
+  ],
+  exercises: [
+    {
+      id: 'daily-expressions-q1',
+      type: 'multiple_choice',
+      prompt: 'Cara yang paling sopan untuk memesan kopi di kafe adalah ...',
+      options: [
+        { id: 'A', text: 'Give me coffee now.' },
+        { id: 'B', text: "I'd like a cup of coffee, please." },
+        { id: 'C', text: 'I wanting coffee.' },
+        { id: 'D', text: 'Coffee for me!' },
+      ],
+      correctOptionId: 'B',
+      explanation: '**I\'d like ..., please.** adalah cara standar dan paling sopan saat memesan.',
+    },
+    {
+      id: 'daily-expressions-q2',
+      type: 'multiple_choice',
+      prompt: 'Kamu ingin menanyakan harga sebuah tas di toko. Pertanyaan yang tepat adalah ...',
+      options: [
+        { id: 'A', text: 'How many is this bag?' },
+        { id: 'B', text: 'What price are this bag?' },
+        { id: 'C', text: 'How much is this bag?' },
+        { id: 'D', text: 'Where much is this bag?' },
+      ],
+      correctOptionId: 'C',
+      explanation: 'Menanyakan harga satu barang memakai **How much is this ...?**.',
+    },
+    {
+      id: 'daily-expressions-q3',
+      type: 'multiple_choice',
+      prompt: '___, where is the nearest pharmacy?',
+      options: [
+        { id: 'A', text: 'Excuse me' },
+        { id: 'B', text: 'Good night' },
+        { id: 'C', text: "You're welcome" },
+        { id: 'D', text: 'See you' },
+      ],
+      correctOptionId: 'A',
+      explanation: 'Memulai pertanyaan kepada orang asing secara sopan memakai **Excuse me**.',
+    },
+    {
+      id: 'daily-expressions-q4',
+      type: 'multiple_choice',
+      prompt: 'Arti dari petunjuk arah "Go straight ahead" adalah ...',
+      options: [
+        { id: 'A', text: 'Belok kiri' },
+        { id: 'B', text: 'Belok kanan' },
+        { id: 'C', text: 'Putar balik' },
+        { id: 'D', text: 'Jalan lurus ke depan' },
+      ],
+      correctOptionId: 'D',
+      explanation: '**Go straight ahead** berarti "Jalan lurus ke depan".',
+    },
+    {
+      id: 'daily-expressions-q5',
+      type: 'multiple_choice',
+      prompt: 'Kamu tidak sempat menangkap ucapan lawan bicara. Kalimat sopan untuk meminta mengulang adalah ...',
+      options: [
+        { id: 'A', text: 'Speak again!' },
+        { id: 'B', text: 'Could you repeat that, please?' },
+        { id: 'C', text: 'You repeat now.' },
+        { id: 'D', text: 'What you say?' },
+      ],
+      correctOptionId: 'B',
+      explanation: '**Could you repeat that, please?** adalah ungkapan sopan untuk meminta pengulangan.',
+    },
+    {
+      id: 'daily-expressions-q6',
+      type: 'multiple_choice',
+      prompt: 'Kamu ingin mencoba jaket di toko pakaian. Kamu bertanya ...',
+      options: [
+        { id: 'A', text: 'Can I eat this?' },
+        { id: 'B', text: 'Can I go straight?' },
+        { id: 'C', text: 'Can I try this on?' },
+        { id: 'D', text: 'Can I repeat this?' },
+      ],
+      correctOptionId: 'C',
+      explanation: 'Mencoba pakaian/sepatu memakai frasa **try ... on**: **Can I try this on?**',
+    },
+    {
+      id: 'daily-expressions-q7',
+      type: 'multiple_choice',
+      prompt: '___ left at the traffic light.',
+      options: [
+        { id: 'A', text: 'Turn' },
+        { id: 'B', text: 'Turns' },
+        { id: 'C', text: 'Turning' },
+        { id: 'D', text: 'To turn' },
+      ],
+      correctOptionId: 'A',
+      explanation: 'Petunjuk arah memakai kalimat perintah (V1): **Turn left** ("Belok kiri").',
+    },
+    {
+      id: 'daily-expressions-q8',
+      type: 'multiple_choice',
+      prompt: 'Can I pay ___ card?',
+      options: [
+        { id: 'A', text: 'on' },
+        { id: 'B', text: 'by' },
+        { id: 'C', text: 'under' },
+        { id: 'D', text: 'between' },
+      ],
+      correctOptionId: 'B',
+      explanation: 'Membayar menggunakan kartu memakai frasa tetap **pay by card**.',
+    },
+    {
+      id: 'daily-expressions-q9',
+      type: 'multiple_choice',
+      prompt: 'Bentuk lengkap dari singkatan "I’d like" adalah ...',
+      options: [
+        { id: 'A', text: 'I did like' },
+        { id: 'B', text: 'I had like' },
+        { id: 'C', text: 'I would like' },
+        { id: 'D', text: 'I do like' },
+      ],
+      correctOptionId: 'C',
+      explanation: '**I\'d like** adalah singkatan dari **I would like**.',
+    },
+    {
+      id: 'daily-expressions-q10',
+      type: 'multiple_choice',
+      prompt: 'Terjemahan yang tepat untuk "Bisakah Anda berbicara lebih pelan, tolong?" adalah ...',
+      options: [
+        { id: 'A', text: 'Speak slow!' },
+        { id: 'B', text: 'Do you slow speak?' },
+        { id: 'C', text: 'Are you speak slowly?' },
+        { id: 'D', text: 'Could you speak more slowly, please?' },
+      ],
+      correctOptionId: 'D',
+      explanation: 'Permintaan sopan memakai **Could you + V1**: **Could you speak more slowly, please?**',
+    },
+  ],
+  sources: [
+    'Cambridge Dictionary, English Grammar Today: Politeness; Would like.',
+    'British Council LearnEnglish: Shopping; Asking for and giving directions.',
+  ],
+};

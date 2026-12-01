@@ -3,7 +3,7 @@ import type { ServerChapter } from '../../../shared/schemas.js';
 export const bab08SimplePresent: ServerChapter = {
   id: 'simple-present',
   slug: 'simple-present',
-  order: 8,
+  order: 12,
   title: 'Simple Present Tense',
   titleEn: 'Simple Present Tense',
   estimatedMinutes: 30,
@@ -250,40 +250,56 @@ export const bab08SimplePresent: ServerChapter = {
     },
     {
       id: 'simple-present-q7',
-      type: 'essay',
-      prompt:
-        'Isi bagian kosong dengan bentuk yang benar dari kata kerja "watch": He ___ TV every night.',
-      acceptedAnswers: ['watches', 'he watches tv every night'],
-      sampleAnswer: 'He watches TV every night.',
-      explanation: '"watch" berakhiran ch, jadi ditambah es: **watches**.',
+      type: 'multiple_choice',
+      prompt: 'He ___ TV every night.',
+      options: [
+        { id: 'A', text: 'watch' },
+        { id: 'B', text: 'watches' },
+        { id: 'C', text: 'watchs' },
+        { id: 'D', text: 'watching' },
+      ],
+      correctOptionId: 'B',
+      explanation: '"watch" berakhiran ch, jadi untuk subjek "He" ditambah es: **watches**.',
     },
     {
       id: 'simple-present-q8',
-      type: 'essay',
-      prompt:
-        'Ubah menjadi kalimat negatif (tulis kalimat lengkap): She likes apples.',
-      acceptedAnswers: ['she does not like apples', "she doesn't like apples"],
-      sampleAnswer: "She doesn't like apples.",
+      type: 'multiple_choice',
+      prompt: 'Bentuk negatif yang benar dari "She likes apples." adalah ...',
+      options: [
+        { id: 'A', text: "She doesn't likes apples." },
+        { id: 'B', text: "She don't like apples." },
+        { id: 'C', text: "She doesn't like apples." },
+        { id: 'D', text: 'She is not like apples.' },
+      ],
+      correctOptionId: 'C',
       explanation:
-        'Pakai **doesn\'t** dan kembalikan kata kerja ke bentuk dasar: like.',
+        'Pakai **doesn\'t** dan kembalikan kata kerja ke bentuk dasar: **like**.',
     },
     {
       id: 'simple-present-q9',
-      type: 'essay',
-      prompt:
-        'Ubah menjadi kalimat tanya (tulis kalimat lengkap): You live in Bandung.',
-      acceptedAnswers: ['do you live in bandung'],
-      sampleAnswer: 'Do you live in Bandung?',
+      type: 'multiple_choice',
+      prompt: 'Bentuk kalimat tanya yang benar dari "You live in Bandung." adalah ...',
+      options: [
+        { id: 'A', text: 'Do you live in Bandung?' },
+        { id: 'B', text: 'Does you live in Bandung?' },
+        { id: 'C', text: 'Are you live in Bandung?' },
+        { id: 'D', text: 'Live you in Bandung?' },
+      ],
+      correctOptionId: 'A',
       explanation: 'Subjek "you" memakai **Do** di awal kalimat tanya.',
     },
     {
       id: 'simple-present-q10',
-      type: 'essay',
-      prompt:
-        'Isi bagian kosong dengan bentuk yang benar dari kata kerja "have": My sister ___ a new bag.',
-      acceptedAnswers: ['has', 'my sister has a new bag'],
-      sampleAnswer: 'My sister has a new bag.',
-      explanation: 'Untuk he/she/it, "have" berubah menjadi **has**.',
+      type: 'multiple_choice',
+      prompt: 'My sister ___ a new bag.',
+      options: [
+        { id: 'A', text: 'have' },
+        { id: 'B', text: 'haves' },
+        { id: 'C', text: 'having' },
+        { id: 'D', text: 'has' },
+      ],
+      correctOptionId: 'D',
+      explanation: 'Untuk he/she/it ("My sister"), "have" berubah menjadi **has**.',
     },
   ],
   sources: [

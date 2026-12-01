@@ -3,7 +3,7 @@ import type { ServerChapter } from '../../../shared/schemas.js';
 export const bab11SimpleFuture: ServerChapter = {
   id: 'simple-future',
   slug: 'simple-future',
-  order: 11,
+  order: 16,
   title: 'Simple Future Tense',
   titleEn: 'Simple Future Tense',
   estimatedMinutes: 25,
@@ -252,47 +252,57 @@ export const bab11SimpleFuture: ServerChapter = {
     },
     {
       id: 'simple-future-q7',
-      type: 'essay',
-      prompt:
-        'Isi bagian kosong dengan satu kata (singkatan dari "will not"): I ___ forget your birthday.',
-      acceptedAnswers: ["won't", "i won't forget your birthday"],
-      sampleAnswer: "I won't forget your birthday.",
+      type: 'multiple_choice',
+      prompt: 'Singkatan dari "will not" untuk melengkapi "I ___ forget your birthday." adalah ...',
+      options: [
+        { id: 'A', text: "willn't" },
+        { id: 'B', text: "won't" },
+        { id: 'C', text: "don't will" },
+        { id: 'D', text: "isn't will" },
+      ],
+      correctOptionId: 'B',
       explanation: 'Singkatan dari "will not" adalah **won\'t**.',
     },
     {
       id: 'simple-future-q8',
-      type: 'essay',
-      prompt:
-        'Isi bagian kosong dengan tiga kata memakai "going to": She ___ buy a new phone next month.',
-      acceptedAnswers: [
-        'is going to',
-        'she is going to buy a new phone next month',
+      type: 'multiple_choice',
+      prompt: 'She ___ buy a new phone next month.',
+      options: [
+        { id: 'A', text: 'are going to' },
+        { id: 'B', text: 'going to' },
+        { id: 'C', text: 'is going to' },
+        { id: 'D', text: 'am going to' },
       ],
-      sampleAnswer: 'She is going to buy a new phone next month.',
+      correctOptionId: 'C',
       explanation: 'Subjek "she" memakai to be **is**, diikuti **going to**.',
     },
     {
       id: 'simple-future-q9',
-      type: 'essay',
-      prompt:
-        'Ubah menjadi kalimat negatif (tulis kalimat lengkap): He will wash his car tomorrow.',
-      acceptedAnswers: [
-        'he will not wash his car tomorrow',
-        "he won't wash his car tomorrow",
+      type: 'multiple_choice',
+      prompt: 'Bentuk negatif yang benar dari "He will wash his car tomorrow." adalah ...',
+      options: [
+        { id: 'A', text: "He won't wash his car tomorrow." },
+        { id: 'B', text: "He doesn't will wash his car tomorrow." },
+        { id: 'C', text: "He won't washes his car tomorrow." },
+        { id: 'D', text: 'He is not will wash his car tomorrow.' },
       ],
-      sampleAnswer: "He won't wash his car tomorrow.",
+      correctOptionId: 'A',
       explanation:
         'Bentuk negatifnya memakai **will not** atau **won\'t** sebelum V1 ("wash").',
     },
     {
       id: 'simple-future-q10',
-      type: 'essay',
-      prompt:
-        'Ubah menjadi kalimat tanya (tulis kalimat lengkap): They will arrive tonight.',
-      acceptedAnswers: ['will they arrive tonight'],
-      sampleAnswer: 'Will they arrive tonight?',
+      type: 'multiple_choice',
+      prompt: 'Bentuk kalimat tanya yang benar dari "They will arrive tonight." adalah ...',
+      options: [
+        { id: 'A', text: 'Do they will arrive tonight?' },
+        { id: 'B', text: 'Are they will arrive tonight?' },
+        { id: 'C', text: 'Will they arrives tonight?' },
+        { id: 'D', text: 'Will they arrive tonight?' },
+      ],
+      correctOptionId: 'D',
       explanation:
-        'Pindahkan **Will** ke awal kalimat: **Will they arrive tonight?**.',
+        'Pindahkan **Will** ke awal kalimat diikuti V1 ("arrive"): **Will they arrive tonight?**',
     },
   ],
   sources: [

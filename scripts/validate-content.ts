@@ -21,8 +21,8 @@ import {
 } from '../server/utils/grading.js';
 
 function validateAllChapters(): void {
-  // Invariant 2: Tepat 17 bab dengan order 1..17 berurutan
-  assert.equal(ALL_CHAPTERS.length, 17, 'Harus ada tepat 17 bab.');
+  // Invariant 2: Tepat 21 bab dengan order 1..21 berurutan
+  assert.equal(ALL_CHAPTERS.length, 21, 'Harus ada tepat 21 bab.');
 
   const seenSlugs = new Set<string>();
   const seenLessonIds = new Set<string>();
@@ -118,43 +118,22 @@ function validateAllChapters(): void {
       );
       seenQuestionIds.add(question.id);
 
-      if (qNum <= 6) {
-        assert.equal(
-          question.type,
-          'multiple_choice',
-          `Soal ${question.id} harus bertipe multiple_choice.`
-        );
-        // Invariant 7: Tepat 4 opsi unik A, B, C, D & correctOptionId valid
-        const optionIds = question.options.map((o) => o.id);
-        assert.deepEqual(
-          optionIds,
-          ['A', 'B', 'C', 'D'],
-          `Soal ${question.id} harus memiliki opsi berurutan A, B, C, D.`
-        );
-        assert.ok(
-          optionIds.includes(question.correctOptionId),
-          `Soal ${question.id}: correctOptionId ${question.correctOptionId} tidak valid.`
-        );
-      } else {
-        assert.equal(
-          question.type,
-          'essay',
-          `Soal ${question.id} harus bertipe essay.`
-        );
-        assert.ok(
-          question.acceptedAnswers.length >= 1,
-          `Soal ${question.id} harus memiliki minimal 1 acceptedAnswers.`
-        );
-        // Invariant 11: sampleAnswer essay wajib diterima oleh acceptedAnswers setelah normalisasi
-        const normalizedSample = normalizeEssayAnswer(question.sampleAnswer);
-        const normalizedAccepted = question.acceptedAnswers.map(
-          normalizeEssayAnswer
-        );
-        assert.ok(
-          normalizedAccepted.includes(normalizedSample),
-          `Soal ${question.id}: sampleAnswer "${question.sampleAnswer}" tidak cocok dengan acceptedAnswers.`
-        );
-      }
+      assert.equal(
+        question.type,
+        'multiple_choice',
+        `Soal ${question.id} harus bertipe multiple_choice.`
+      );
+      // Invariant 7: Tepat 4 opsi unik A, B, C, D & correctOptionId valid
+      const optionIds = question.options.map((o) => o.id);
+      assert.deepEqual(
+        optionIds,
+        ['A', 'B', 'C', 'D'],
+        `Soal ${question.id} harus memiliki opsi berurutan A, B, C, D.`
+      );
+      assert.ok(
+        optionIds.includes(question.correctOptionId),
+        `Soal ${question.id}: correctOptionId ${question.correctOptionId} tidak valid.`
+      );
     });
 
     // Invariant 9: Output toPublicChapter lulus PublicChapterDetailSchema & bebas field sensitif
@@ -172,17 +151,20 @@ function validateAllChapters(): void {
 
   // Validasi repository summaries & navigasi
   const summaries = getAllChapterSummaries();
-  assert.equal(summaries.length, 17);
+  assert.equal(summaries.length, 21);
   summaries.forEach((summary) => ChapterSummarySchema.parse(summary));
 
   assert.equal(getChapterNavigation('alphabet-greetings').previous, null);
   assert.equal(getChapterNavigation('alphabet-greetings').next?.slug, 'numbers');
-  assert.equal(getChapterNavigation('pronouns').previous?.slug, 'numbers');
-  assert.equal(getChapterNavigation('pronouns').next?.slug, 'to-be');
-  assert.equal(getChapterNavigation('simple-future').previous?.slug, 'simple-past');
-  assert.equal(getChapterNavigation('simple-future').next?.slug, 'prepositions');
-  assert.equal(getChapterNavigation('adjectives-comparatives').previous?.slug, 'time-dates');
-  assert.equal(getChapterNavigation('adjectives-comparatives').next, null);
+  assert.equal(getChapterNavigation('numbers').next?.slug, 'time-dates');
+  assert.equal(getChapterNavigation('time-dates').next?.slug, 'pronouns');
+  assert.equal(getChapterNavigation('singular-plural').next?.slug, 'possessive-imperatives');
+  assert.equal(getChapterNavigation('possessive-imperatives').next?.slug, 'demonstratives');
+  assert.equal(getChapterNavigation('simple-future').next?.slug, 'present-perfect');
+  assert.equal(getChapterNavigation('present-perfect').next?.slug, 'basic-modals');
+  assert.equal(getChapterNavigation('conjunctions').next?.slug, 'daily-expressions');
+  assert.equal(getChapterNavigation('daily-expressions').previous?.slug, 'conjunctions');
+  assert.equal(getChapterNavigation('daily-expressions').next, null);
 }
 
 function runGradingUnitTests(): void {
@@ -215,7 +197,7 @@ function runGradingUnitTests(): void {
   const pronounsChapter = getServerChapterBySlug('pronouns');
   assert.ok(pronounsChapter, 'Bab pronouns harus ditemukan.');
 
-  // Test 8: Skor 10/10 lulus (termasuk PG huruf kecil, tanda baca, apostrof miring & key asing diabaikan)
+  // Test 8: Skor 10/10 lulus (termasuk PG huruf kecil & key asing diabaikan)
   const perfectResult = gradeChapterQuiz(pronounsChapter, {
     'pronouns-q1': ' c ',
     'pronouns-q2': 'A',
@@ -223,10 +205,10 @@ function runGradingUnitTests(): void {
     'pronouns-q4': 'D',
     'pronouns-q5': 'a',
     'pronouns-q6': 'C',
-    'pronouns-q7': 'We.',
-    'pronouns-q8': '  HER! ',
-    'pronouns-q9': 'mine?',
-    'pronouns-q10': 'They’re teachers!',
+    'pronouns-q7': 'b',
+    'pronouns-q8': 'c',
+    'pronouns-q9': 'D',
+    'pronouns-q10': 'a',
     'unknown-foreign-key': 'ignored',
   });
   CheckQuizResponseSchema.parse(perfectResult);
@@ -236,8 +218,8 @@ function runGradingUnitTests(): void {
   assert.equal(perfectResult.passed, true);
   assert.equal(perfectResult.results[0]?.correctOptionId, 'C');
   assert.equal(perfectResult.results[0]?.correctAnswer, 'He');
-  assert.equal(perfectResult.results[6]?.correctOptionId, undefined);
-  assert.equal(perfectResult.results[6]?.correctAnswer, 'We are friends.');
+  assert.equal(perfectResult.results[6]?.correctOptionId, 'B');
+  assert.equal(perfectResult.results[6]?.correctAnswer, 'We');
 
   // Test 9: Batas bawah kelulusan (7/10 = 70% -> passed: true)
   const boundaryPassResult = gradeChapterQuiz(pronounsChapter, {
@@ -247,10 +229,10 @@ function runGradingUnitTests(): void {
     'pronouns-q4': 'D',
     'pronouns-q5': 'A',
     'pronouns-q6': 'C',
-    'pronouns-q7': 'we',
-    'pronouns-q8': 'wrong',
-    'pronouns-q9': 'wrong',
-    'pronouns-q10': 'wrong',
+    'pronouns-q7': 'B',
+    'pronouns-q8': 'A',
+    'pronouns-q9': 'A',
+    'pronouns-q10': 'B',
   });
   assert.equal(boundaryPassResult.score, 7);
   assert.equal(boundaryPassResult.percentage, 70);
@@ -264,10 +246,10 @@ function runGradingUnitTests(): void {
     'pronouns-q4': 'D',
     'pronouns-q5': 'A',
     'pronouns-q6': 'C',
-    'pronouns-q7': 'wrong',
-    'pronouns-q8': 'wrong',
-    'pronouns-q9': 'wrong',
-    'pronouns-q10': 'wrong',
+    'pronouns-q7': 'A',
+    'pronouns-q8': 'A',
+    'pronouns-q9': 'A',
+    'pronouns-q10': 'B',
   });
   assert.equal(failResult.score, 6);
   assert.equal(failResult.percentage, 60);

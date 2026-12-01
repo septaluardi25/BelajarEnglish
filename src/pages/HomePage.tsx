@@ -11,26 +11,34 @@ import {
 } from '../lib/progress.js';
 import { useProgressStore } from '../store/progressStore.js';
 
-const FEATURES = [
-  {
-    icon: 'menu_book',
-    title: 'Materi Terstruktur 17 Bab',
-    description:
-      'Disusun bertahap dari alfabet, kata ganti, to be, 4 tenses inti, prepositions, WH-questions, hingga perbandingan.',
-  },
-  {
-    icon: 'volume_up',
-    title: 'Contoh Suara Pelafalan',
-    description:
-      'Putar audio bahasa Inggris Amerika (en-US) pada kecepatan normal 1.0x atau pelan 0.75x.',
-  },
-  {
-    icon: 'quiz',
-    title: 'Latihan Pilihan Ganda & Essay',
-    description:
-      'Uji pemahaman setiap bab dengan koreksi otomatis di server dan pembahasan lengkap.',
-  },
-] as const;
+function buildFeatures(chapterCount: number) {
+  return [
+    {
+      icon: 'menu_book',
+      title: `Materi Terstruktur ${chapterCount} Bab`,
+      description:
+        'Disusun bertahap dari alfabet, angka, waktu, to be, prepositions, 4 tenses inti, hingga perbandingan.',
+      to: '/bab',
+      ctaLabel: `Lihat ${chapterCount} Bab`,
+    },
+    {
+      icon: 'translate',
+      title: 'Kamus Verb 1, 2, 3 & Suara',
+      description:
+        'Cari kata kerja regular & irregular lengkap dengan suara en-US (normal 1.0x atau pelan 0.75x).',
+      to: '/kamus-verb',
+      ctaLabel: 'Buka Kamus Verb',
+    },
+    {
+      icon: 'quiz',
+      title: 'Latihan 10 Soal Pilihan Ganda',
+      description:
+        'Uji pemahaman setiap bab dengan koreksi otomatis di server, skor instan, dan pembahasan lengkap.',
+      to: '/bab',
+      ctaLabel: 'Pilih Bab Latihan',
+    },
+  ] as const;
+}
 
 function formatChapterNumber(order: number): string {
   return `Bab ${String(order).padStart(2, '0')}`;
@@ -91,11 +99,12 @@ export function HomePage() {
       : `Lihat Semua ${chapters.length} Bab`;
 
   const previewChapters = chapters.slice(0, 3);
+  const features = buildFeatures(chapters.length);
 
   return (
     <div className="overflow-x-clip">
-      {/* Hero Section — Pastel Pink Anchor (#FBCFE8) + Crisp White Floating Progress Card */}
-      <section className="border-b border-pink-400/60 bg-gradient-to-b from-pink-200 via-pink-100/75 to-pink-50 py-10 lg:py-16">
+      {/* Hero Section — Pastel Pink Anchor (#FBCFE8) blending smoothly into canvas (tanpa garis pembatas) */}
+      <section className="bg-gradient-to-b from-pink-200 via-pink-100/70 to-canvas py-10 lg:py-16">
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-6 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
           <div className="flex flex-col items-start gap-5 lg:col-span-7 lg:gap-6">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-pink-400/50 bg-surface/90 px-3.5 py-1 text-xs font-semibold text-pink-700">
@@ -112,8 +121,8 @@ export function HomePage() {
             <p className="max-w-prose text-base leading-relaxed text-ink-600 text-pretty">
               Kuasai dasar bahasa Inggris melalui {chapters.length} bab
               terstruktur lengkap dengan penjelasan bahasa Indonesia, contoh
-              suara pelafalan, kamus verb 1-2-3, serta latihan pilihan ganda dan
-              essay.
+              suara pelafalan, kamus verb 1-2-3, serta latihan pilihan ganda
+              interaktif.
             </p>
 
             <div className="flex w-full flex-col gap-3 pt-1 sm:w-auto sm:flex-row sm:items-center">
@@ -189,20 +198,29 @@ export function HomePage() {
       {/* 3 Feature Cards */}
       <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
         <div className="grid grid-cols-1 items-stretch gap-4 md:grid-cols-3 lg:gap-6">
-          {FEATURES.map((feature) => (
+          {features.map((feature) => (
             <article
               key={feature.title}
-              className="flex h-full flex-col gap-3 rounded-2xl border border-border bg-surface p-6 shadow-[0_2px_6px_rgba(219,39,119,0.05)]"
+              className="flex h-full flex-col justify-between gap-4 rounded-2xl border border-border bg-surface p-6 shadow-[0_2px_6px_rgba(219,39,119,0.05)]"
             >
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-pink-200 bg-pink-50 text-pink-600">
-                <Icon name={feature.icon} className="text-[22px]" />
+              <div className="flex flex-col gap-3">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-pink-200 bg-pink-50 text-pink-600">
+                  <Icon name={feature.icon} className="text-[22px]" />
+                </div>
+                <h2 className="text-lg font-semibold text-ink-900">
+                  {feature.title}
+                </h2>
+                <p className="text-base leading-relaxed text-ink-600 text-pretty">
+                  {feature.description}
+                </p>
               </div>
-              <h2 className="text-lg font-semibold text-ink-900">
-                {feature.title}
-              </h2>
-              <p className="text-base leading-relaxed text-ink-600 text-pretty">
-                {feature.description}
-              </p>
+              <Link
+                to={feature.to}
+                className="inline-flex w-fit items-center gap-1 text-sm font-semibold text-pink-700 transition-colors hover:text-pink-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600"
+              >
+                <span>{feature.ctaLabel}</span>
+                <Icon name="arrow_forward" className="text-[16px]" />
+              </Link>
             </article>
           ))}
         </div>

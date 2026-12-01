@@ -3,7 +3,7 @@ import type { ServerChapter } from '../../../shared/schemas.js';
 export const bab09PresentContinuous: ServerChapter = {
   id: 'present-continuous',
   slug: 'present-continuous',
-  order: 9,
+  order: 13,
   title: 'Present Continuous Tense',
   titleEn: 'Present Continuous Tense',
   estimatedMinutes: 25,
@@ -251,44 +251,57 @@ export const bab09PresentContinuous: ServerChapter = {
     },
     {
       id: 'present-continuous-q7',
-      type: 'essay',
-      prompt: 'Tulis bentuk -ing dari kata kerja: swim',
-      acceptedAnswers: ['swimming'],
-      sampleAnswer: 'swimming',
+      type: 'multiple_choice',
+      prompt: 'Bentuk V-ing yang benar dari kata kerja "swim" adalah ...',
+      options: [
+        { id: 'A', text: 'swiming' },
+        { id: 'B', text: 'swimming' },
+        { id: 'C', text: 'swimeing' },
+        { id: 'D', text: 'swims' },
+      ],
+      correctOptionId: 'B',
       explanation:
         '"swim" berpola konsonan-vokal-konsonan (1 suku kata), jadi huruf m digandakan: **swimming**.',
     },
     {
       id: 'present-continuous-q8',
-      type: 'essay',
-      prompt:
-        'Isi bagian kosong dengan dua kata (to be + V-ing dari kata "read"): He ___ a book now.',
-      acceptedAnswers: ['is reading', 'he is reading a book now'],
-      sampleAnswer: 'He is reading a book now.',
+      type: 'multiple_choice',
+      prompt: 'He ___ a book now.',
+      options: [
+        { id: 'A', text: 'reading' },
+        { id: 'B', text: 'are reading' },
+        { id: 'C', text: 'is reading' },
+        { id: 'D', text: 'is read' },
+      ],
+      correctOptionId: 'C',
       explanation:
-        'Subjek "he" memakai **is**, dan "read" + ing = **reading**.',
+        'Subjek "he" memakai **is**, diikuti "read" + ing = **is reading**.',
     },
     {
       id: 'present-continuous-q9',
-      type: 'essay',
-      prompt:
-        'Ubah menjadi kalimat negatif (tulis kalimat lengkap): They are sleeping now.',
-      acceptedAnswers: [
-        'they are not sleeping now',
-        "they aren't sleeping now",
-        "they're not sleeping now",
+      type: 'multiple_choice',
+      prompt: 'Bentuk negatif yang benar dari "They are sleeping now." adalah ...',
+      options: [
+        { id: 'A', text: 'They are not sleeping now.' },
+        { id: 'B', text: "They don't sleeping now." },
+        { id: 'C', text: 'They not are sleeping now.' },
+        { id: 'D', text: 'They is not sleeping now.' },
       ],
-      sampleAnswer: 'They are not sleeping now.',
+      correctOptionId: 'A',
       explanation:
-        "Tambahkan **not** setelah to be: They are not sleeping now (atau They aren't sleeping now).",
+        "Tambahkan **not** setelah to be: **They are not sleeping now.** (atau They aren't sleeping now.)",
     },
     {
       id: 'present-continuous-q10',
-      type: 'essay',
-      prompt:
-        'Ubah menjadi kalimat tanya (tulis kalimat lengkap): She is studying English.',
-      acceptedAnswers: ['is she studying english'],
-      sampleAnswer: 'Is she studying English?',
+      type: 'multiple_choice',
+      prompt: 'Bentuk kalimat tanya yang benar dari "She is studying English." adalah ...',
+      options: [
+        { id: 'A', text: 'Does she studying English?' },
+        { id: 'B', text: 'Are she studying English?' },
+        { id: 'C', text: 'She is studying English?' },
+        { id: 'D', text: 'Is she studying English?' },
+      ],
+      correctOptionId: 'D',
       explanation:
         'Pindahkan **Is** ke awal kalimat: **Is she studying English?**',
     },

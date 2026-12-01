@@ -22,7 +22,7 @@
 2. **Batas Ukuran Request Body:** `express.json({ limit: '50kb' })`. Payload melebihi 50 KB ditolak dengan `413 Payload Too Large`.
 3. **Middleware Wajib pada `server/app.ts` (berurutan):**
    - `app.disable('x-powered-by')` (tidak mengekspos header Express).
-   - Security headers middleware (`X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`).
+   - Security headers middleware (`X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`, `Cross-Origin-Resource-Policy: same-origin`).
    - `app.use(express.json({ limit: '50kb' }))`.
    - Route `/api/health`, `/api/chapters*`, dan `/api/verbs`.
    - 404 fallback khusus API: `app.use('/api', ...)` (**JANGAN** memakai wildcard `app.get('/api/*', ...)` agar aman untuk Express v4 & v5).
@@ -145,8 +145,8 @@ Mengambil daftar ringkasan seluruh 11 bab yang selalu terurut berdasarkan `order
 Mengambil konten lengkap satu bab (seluruh sub-materi, blok konten, 10 soal publik **tanpa kunci jawaban**, dan daftar sumber) beserta informasi navigasi bab sebelum dan sesudahnya. Dipakai pada **Halaman Materi (`/bab/:slug`)** dan **Halaman Latihan (`/bab/:slug/latihan`)**.
 
 - **Path Parameter:**
-  - `slug` (`string`, wajib) — salah satu dari 17 slug valid:
-    `alphabet-greetings`, `numbers`, `pronouns`, `to-be`, `articles`, `singular-plural`, `demonstratives`, `simple-present`, `present-continuous`, `simple-past`, `simple-future`, `prepositions`, `wh-questions`, `there-is-are`, `basic-modals`, `time-dates`, `adjectives-comparatives`.
+  - `slug` (`string`, wajib) — salah satu dari 21 slug valid (terurut sesuai alur belajar CEFR A0–A2):
+    `alphabet-greetings`, `numbers`, `time-dates`, `pronouns`, `to-be`, `articles`, `singular-plural`, `possessive-imperatives`, `demonstratives`, `there-is-are`, `prepositions`, `simple-present`, `present-continuous`, `simple-past`, `wh-questions`, `simple-future`, `present-perfect`, `basic-modals`, `adjectives-comparatives`, `conjunctions`, `daily-expressions`.
 
 - **Response `200 OK`:**
   ```json

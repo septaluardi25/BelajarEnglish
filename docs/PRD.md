@@ -39,32 +39,36 @@ Membangun website pembelajaran Bahasa Inggris tingkat dasar untuk **remaja dan d
 1. Pengguna membuka **Beranda (`/`)**, melihat pengantar singkat, ringkasan progres (jika sudah pernah belajar), dan tombol **"Mulai Belajar"** atau **"Lanjutkan Bab X"**.
 2. Pengguna membuka **Daftar Bab (`/bab`)**, melihat 11 bab berurutan beserta status (`Belum dimulai`, `Sedang dipelajari`, `Lulus` jika nilai kuis ≥ 70%), lalu memilih bab.
 3. Di **Halaman Materi (`/bab/:slug`)**, pengguna membaca sub-materi (misal Materi 3.1, Materi 3.2), memutar suara contoh kalimat/tabel/kosakata dengan pilihan kecepatan `Normal (1.0x)` atau `Pelan (0.75x)`, dan menandai materi selesai.
-4. Di **Halaman Latihan (`/bab/:slug/latihan`)**, pengguna menjawab **6 soal Pilihan Ganda** + **4 soal Essay singkat** lalu klik **"Periksa Jawaban"**.
+4. Di **Halaman Latihan (`/bab/:slug/latihan`)**, pengguna menjawab **10 soal Pilihan Ganda** (seluruh soal latihan menggunakan format Pilihan Ganda `A/B/C/D` untuk pengalaman belajar yang cepat & ramah pemula) lalu klik **"Periksa Jawaban"**.
 5. Frontend mengirim jawaban ke Express (`POST /api/chapters/:slug/check`). Server menilai dan mengembalikan skor, status lulus/belum, jawaban benar/contoh jawaban, serta pembahasan tiap soal.
 6. Frontend menampilkan skor, menyorot benar/salah tiap soal, menyimpan skor terbaik ke `localStorage` (Zustand), dan menampilkan toast notifikasi (`react-hot-toast`).
 7. Pengguna juga dapat membuka **Kamus Verb 1, 2, 3 (`/kamus-verb`)** untuk mencari, memfilter (`Irregular` dengan pola `AAA/ABB/ABC/ABA` dan `Regular`), serta mendengarkan pelafalan `en-US` untuk 61 kata kerja dasar beserta contoh kalimatnya.
 
-### 2.3 Daftar 17 Bab (Kurikulum Versi 1.1 — CEFR A0–A1)
+### 2.3 Daftar 21 Bab (Kurikulum Versi 1.3 — Urutan Runtut CEFR A0–A2 Bridge)
 
-| No | `id` & `slug` | Judul Bab | Judul Inggris | Estimasi | File Sumber Konten |
+| No | `id` & `slug` | Judul Bab | Judul Inggris | Estimasi | Fase Belajar |
 |---:|---|---|---|---:|---|
-| 1 | `alphabet-greetings` | Alfabet & Salam | Alphabet & Greetings | 20 mnt | `docs/content/bab-01-alphabet-greetings.md` |
-| 2 | `numbers` | Angka | Numbers | 20 mnt | `docs/content/bab-02-numbers.md` |
-| 3 | `pronouns` | Kata Ganti | Pronouns | 25 mnt | `docs/content/bab-03-pronouns.md` |
-| 4 | `to-be` | To Be | To Be: am, is, are, was, were | 25 mnt | `docs/content/bab-04-to-be.md` |
-| 5 | `articles` | Kata Sandang | Articles: a, an, the | 25 mnt | `docs/content/bab-05-articles.md` |
-| 6 | `singular-plural` | Kata Benda Tunggal & Jamak | Singular & Plural Nouns | 25 mnt | `docs/content/bab-06-singular-plural.md` |
-| 7 | `demonstratives` | Kata Tunjuk | This, That, These, Those | 15 mnt | `docs/content/bab-07-demonstratives.md` |
-| 8 | `simple-present` | Simple Present Tense | Simple Present Tense | 30 mnt | `docs/content/bab-08-simple-present.md` |
-| 9 | `present-continuous` | Present Continuous Tense | Present Continuous Tense | 25 mnt | `docs/content/bab-09-present-continuous.md` |
-| 10 | `simple-past` | Simple Past Tense | Simple Past Tense | 30 mnt | `docs/content/bab-10-simple-past.md` |
-| 11 | `simple-future` | Simple Future Tense | Simple Future Tense | 25 mnt | `docs/content/bab-11-simple-future.md` |
-| 12 | `prepositions` | Kata Depan Waktu & Tempat | Prepositions: in, on, at | 25 mnt | `server/data/chapters/bab-12-prepositions.ts` |
-| 13 | `wh-questions` | Kata Tanya (WH-Questions) | WH-Questions: What, Where, When, Who, Why, How | 25 mnt | `server/data/chapters/bab-13-wh-questions.ts` |
-| 14 | `there-is-are` | There is / There are & Some / Any | There is / There are & Some / Any | 20 mnt | `server/data/chapters/bab-14-there-is-are.ts` |
-| 15 | `basic-modals` | Kata Kerja Bantu Dasar | Basic Modals: can, must, should | 20 mnt | `server/data/chapters/bab-15-basic-modals.ts` |
-| 16 | `time-dates` | Waktu, Hari, Bulan & Tanggal | Telling Time, Days, Months & Dates | 25 mnt | `server/data/chapters/bab-16-time-dates.ts` |
-| 17 | `adjectives-comparatives` | Kata Sifat & Perbandingan | Adjectives, Comparatives & Adverbs of Frequency | 25 mnt | `server/data/chapters/bab-17-adjectives-comparatives.ts` |
+| 1 | `alphabet-greetings` | Alfabet & Salam | Alphabet & Greetings | 20 mnt | Fase 1: Fondasi Dasar |
+| 2 | `numbers` | Angka | Numbers | 20 mnt | Fase 1: Fondasi Dasar |
+| 3 | `time-dates` | Waktu, Hari, Bulan & Tanggal | Telling Time, Days, Months & Dates | 25 mnt | Fase 1: Fondasi Dasar |
+| 4 | `pronouns` | Kata Ganti | Pronouns | 25 mnt | Fase 1: Fondasi Dasar |
+| 5 | `to-be` | To Be | To Be: am, is, are, was, were | 25 mnt | Fase 2: Kalimat Dasar, Benda & Kepemilikan |
+| 6 | `articles` | Kata Sandang | Articles: a, an, the | 25 mnt | Fase 2: Kalimat Dasar, Benda & Kepemilikan |
+| 7 | `singular-plural` | Kata Benda Tunggal & Jamak | Singular & Plural Nouns | 25 mnt | Fase 2: Kalimat Dasar, Benda & Kepemilikan |
+| 8 | `possessive-imperatives` | Kepemilikan ’s & Kalimat Perintah | Possessive ’s & Imperatives | 20 mnt | Fase 2: Kalimat Dasar, Benda & Kepemilikan |
+| 9 | `demonstratives` | Kata Tunjuk | This, That, These, Those | 15 mnt | Fase 2: Kalimat Dasar, Benda & Kepemilikan |
+| 10 | `there-is-are` | There is / There are & Some / Any | There is / There are & Some / Any | 20 mnt | Fase 2: Kalimat Dasar, Benda & Kepemilikan |
+| 11 | `prepositions` | Kata Depan Waktu & Tempat | Prepositions: in, on, at | 25 mnt | Fase 2: Kalimat Dasar, Benda & Kepemilikan |
+| 12 | `simple-present` | Simple Present Tense | Simple Present Tense | 30 mnt | Fase 3: 5 Tenses Inti & Bertanya |
+| 13 | `present-continuous` | Present Continuous Tense | Present Continuous Tense | 25 mnt | Fase 3: 5 Tenses Inti & Bertanya |
+| 14 | `simple-past` | Simple Past Tense | Simple Past Tense | 30 mnt | Fase 3: 5 Tenses Inti & Bertanya |
+| 15 | `wh-questions` | Kata Tanya (WH-Questions) | WH-Questions: What, Where, When, Who, Why, How | 25 mnt | Fase 3: 5 Tenses Inti & Bertanya |
+| 16 | `simple-future` | Simple Future Tense | Simple Future Tense | 25 mnt | Fase 3: 5 Tenses Inti & Bertanya |
+| 17 | `present-perfect` | Present Perfect Tense | Present Perfect Tense (have / has + V3) | 30 mnt | Fase 3: 5 Tenses Inti & Bertanya |
+| 18 | `basic-modals` | Kata Kerja Bantu Dasar | Basic Modals: can, must, should | 20 mnt | Fase 4: Ekspresi, Majemuk & Percakapan Nyata |
+| 19 | `adjectives-comparatives` | Kata Sifat & Perbandingan | Adjectives, Comparatives & Adverbs of Frequency | 25 mnt | Fase 4: Ekspresi, Majemuk & Percakapan Nyata |
+| 20 | `conjunctions` | Kata Penghubung Dasar | Conjunctions: and, but, or, because, so | 20 mnt | Fase 4: Ekspresi, Majemuk & Percakapan Nyata |
+| 21 | `daily-expressions` | Percakapan Sehari-hari | Daily Phrases: Shopping, Directions & Polite Requests | 25 mnt | Fase 4: Ekspresi, Majemuk & Percakapan Nyata |
 
 ### 2.4 Catatan Sumber Materi, Hak Cipta & Koreksi Akurasi
 Materi mengacu pada cakupan topik *Basic English for Young Learners* (Mujahidah dkk., IAIN Parepare, 2020), namun **tidak disalin kata per kata** karena dua alasan:
@@ -856,7 +860,7 @@ Kerjakan fase secara berurutan. Jangan melompat ke fase berikutnya sebelum **Def
 - [x] Hanya menggunakan library dari daftar resmi (Bagian 3); tidak ada paket tambahan tanpa izin user.
 - [x] Tidak ada database; progres belajar tersimpan rapi di `localStorage` lewat Zustand dan bertahan saat refresh.
 - [x] Fitur suara Web Speech API berjalan di contoh kalimat, rumus, tabel berbahasa Inggris, dan kosakata, dengan opsi kecepatan Normal (1.0x) dan Pelan (0.75x) serta fallback aman.
-- [x] Setiap bab punya 6 soal Pilihan Ganda dan 4 soal Essay yang divalidasi `react-hook-form` + `zodResolver` dan dinilai oleh Express API.
+- [x] Setiap bab punya 10 soal Pilihan Ganda (`A/B/C/D`) yang divalidasi `react-hook-form` + `zodResolver` dan dinilai oleh Express API.
 - [x] Kunci jawaban tidak pernah muncul di response `GET /api/chapters/:slug` (verifikasi lewat tab Network DevTools).
 - [x] Tema modern putih & pink konsisten dengan `docs/DESIGN.md` dan Google Stitch Project `10679428808495692988` (Design System `node_7532509022675231269`).
 - [x] Tampilan rapi di layar HP (`375px`) dan komputer (`1440px`) tanpa overflow horizontal.

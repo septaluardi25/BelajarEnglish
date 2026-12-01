@@ -1,4 +1,4 @@
-import { useSpeech } from '../../hooks/useSpeech.js';
+import { useSpeechButton } from '../../hooks/useSpeech.js';
 import { Icon } from './Icon.js';
 
 interface AudioButtonProps {
@@ -16,8 +16,7 @@ export function AudioButton({
   label,
   className = '',
 }: AudioButtonProps) {
-  const { isSupported, speakingId, speak } = useSpeech();
-  const isPlaying = speakingId === speechId;
+  const { isSupported, isPlaying, speak } = useSpeechButton(speechId);
 
   const sizeClasses =
     size === 'compact'
@@ -44,7 +43,7 @@ export function AudioButton({
   return (
     <button
       type="button"
-      onClick={() => speak(text, speechId)}
+      onClick={() => speak(text)}
       aria-label={ariaLabel}
       aria-pressed={isPlaying}
       title={

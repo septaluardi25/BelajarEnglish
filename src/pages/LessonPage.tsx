@@ -232,7 +232,7 @@ export function LessonPage() {
               })}
             </nav>
 
-            <div className="border-t border-border pt-4">
+            <div className="flex flex-col gap-2 border-t border-border pt-4">
               <Link
                 to={`/bab/${chapter.slug}/latihan`}
                 className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-pink-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-pink-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600"
@@ -240,6 +240,16 @@ export function LessonPage() {
                 <Icon name="quiz" className="text-[18px]" />
                 <span>Mulai Latihan Bab {chapter.order}</span>
               </Link>
+              {chapter.slug === 'simple-past' ||
+              chapter.slug === 'present-perfect' ? (
+                <Link
+                  to="/kamus-verb"
+                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-pink-200 bg-pink-50 px-4 py-2 text-xs font-semibold text-pink-700 transition-colors hover:border-pink-600 hover:bg-pink-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600"
+                >
+                  <Icon name="translate" className="text-[16px]" />
+                  <span>Buka Kamus Verb 1–2–3</span>
+                </Link>
+              ) : null}
             </div>
           </div>
         </aside>

@@ -250,8 +250,10 @@ export const VerbEntrySchema = z.object({
   pattern: VerbPatternSchema,
   exampleEn: z.string().min(1),
   exampleId: z.string().min(1),
+  v1AudioText: z.string().min(1).optional(),
   v2AudioText: z.string().min(1).optional(),
   v3AudioText: z.string().min(1).optional(),
+  exampleAudioText: z.string().min(1).optional(),
 });
 
 export const VerbsListResponseSchema = z.object({

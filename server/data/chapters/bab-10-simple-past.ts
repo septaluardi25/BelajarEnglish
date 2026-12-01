@@ -3,7 +3,7 @@ import type { ServerChapter } from '../../../shared/schemas.js';
 export const bab10SimplePast: ServerChapter = {
   id: 'simple-past',
   slug: 'simple-past',
-  order: 10,
+  order: 14,
   title: 'Simple Past Tense',
   titleEn: 'Simple Past Tense',
   estimatedMinutes: 30,
@@ -269,39 +269,57 @@ export const bab10SimplePast: ServerChapter = {
     },
     {
       id: 'simple-past-q7',
-      type: 'essay',
-      prompt: 'Tulis bentuk lampau (V2) dari kata kerja: study',
-      acceptedAnswers: ['studied'],
-      sampleAnswer: 'studied',
+      type: 'multiple_choice',
+      prompt: 'Bentuk lampau (V2) yang benar dari kata kerja "study" adalah ...',
+      options: [
+        { id: 'A', text: 'studyed' },
+        { id: 'B', text: 'studied' },
+        { id: 'C', text: 'studying' },
+        { id: 'D', text: 'studies' },
+      ],
+      correctOptionId: 'B',
       explanation:
         '"study" berakhiran konsonan + y, sehingga berubah menjadi **studied**.',
     },
     {
       id: 'simple-past-q8',
-      type: 'essay',
-      prompt: 'Tulis bentuk lampau (V2) dari kata kerja: buy',
-      acceptedAnswers: ['bought'],
-      sampleAnswer: 'bought',
+      type: 'multiple_choice',
+      prompt: 'Bentuk lampau (V2) yang benar dari kata kerja "buy" adalah ...',
+      options: [
+        { id: 'A', text: 'buyed' },
+        { id: 'B', text: 'buys' },
+        { id: 'C', text: 'bought' },
+        { id: 'D', text: 'buying' },
+      ],
+      correctOptionId: 'C',
       explanation:
         '"buy" adalah kata kerja tak beraturan; bentuk V2-nya adalah **bought**.',
     },
     {
       id: 'simple-past-q9',
-      type: 'essay',
-      prompt:
-        'Ubah menjadi kalimat negatif (tulis kalimat lengkap): He went to Jakarta.',
-      acceptedAnswers: ['he did not go to jakarta', "he didn't go to jakarta"],
-      sampleAnswer: "He didn't go to Jakarta.",
+      type: 'multiple_choice',
+      prompt: 'Bentuk negatif yang benar dari "He went to Jakarta." adalah ...',
+      options: [
+        { id: 'A', text: "He didn't went to Jakarta." },
+        { id: 'B', text: "He doesn't go to Jakarta." },
+        { id: 'C', text: 'He was not go to Jakarta.' },
+        { id: 'D', text: "He didn't go to Jakarta." },
+      ],
+      correctOptionId: 'D',
       explanation:
         'Tambahkan **did not / didn\'t** dan kembalikan "went" ke bentuk dasar **go**.',
     },
     {
       id: 'simple-past-q10',
-      type: 'essay',
-      prompt:
-        'Ubah menjadi kalimat tanya (tulis kalimat lengkap): You finished the homework.',
-      acceptedAnswers: ['did you finish the homework'],
-      sampleAnswer: 'Did you finish the homework?',
+      type: 'multiple_choice',
+      prompt: 'Bentuk kalimat tanya yang benar dari "You finished the homework." adalah ...',
+      options: [
+        { id: 'A', text: 'Did you finish the homework?' },
+        { id: 'B', text: 'Did you finished the homework?' },
+        { id: 'C', text: 'Do you finished the homework?' },
+        { id: 'D', text: 'Were you finish the homework?' },
+      ],
+      correctOptionId: 'A',
       explanation:
         'Awali dengan **Did** dan kembalikan "finished" ke bentuk dasar **finish**.',
     },
