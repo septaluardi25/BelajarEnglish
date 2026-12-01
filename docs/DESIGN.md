@@ -1,6 +1,6 @@
 ---
-name: "DasarEnglish — All-Pink Pastel & Rose with Crisp White Design System"
-description: "Design tokens, layout rules, component specs, and linked Google Stitch screen references for DasarEnglish (Project ID: 10679428808495692988)."
+name: "Polkadot — All-Pink Pastel & Rose with Crisp White Design System"
+description: "Design tokens, layout rules, component specs, and linked Google Stitch screen references for Polkadot (formerly DasarEnglish, Project ID: 10679428808495692988)."
 platform: "responsive-web"
 theme: "all-pink-pastel-and-rose-with-crisp-white"
 stitchProjectId: "10679428808495692988"

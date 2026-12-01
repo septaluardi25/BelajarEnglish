@@ -119,7 +119,7 @@ export const bab03Pronouns: ServerChapter = {
         {
           type: 'tip',
           variant: 'warning',
-          text: '**its** (miliknya, untuk benda/hewan) berbeda dengan **it\'s** (singkatan dari "it is"). Contoh: The cat is eating **its** food. **It\'s** a cute cat.',
+          text: '**its** (miliknya, untuk benda/hewan) berbeda dengan **it\'s** (singkatan dari "it is"), dan **your** (milikmu) berbeda dengan **you\'re** (singkatan dari "you are"). Contoh: The cat is eating **its** food. **It\'s** a cute cat. Is this **your** bag? **You\'re** very kind.',
         },
       ],
     },
@@ -212,7 +212,7 @@ export const bab03Pronouns: ServerChapter = {
       type: 'essay',
       prompt:
         'Tulis satu kata ganti untuk menggantikan kata dalam kurung: (Rina and I) are friends.',
-      acceptedAnswers: ['we'],
+      acceptedAnswers: ['we', 'we are friends'],
       sampleAnswer: 'We are friends.',
       explanation: '"Rina and I" = kami, dalam bahasa Inggris **we**.',
     },
@@ -221,7 +221,7 @@ export const bab03Pronouns: ServerChapter = {
       type: 'essay',
       prompt:
         'Tulis satu kata ganti untuk menggantikan kata dalam kurung: Andi calls (Sinta) every day.',
-      acceptedAnswers: ['her'],
+      acceptedAnswers: ['her', 'andi calls her every day'],
       sampleAnswer: 'Andi calls her every day.',
       explanation:
         'Sinta adalah perempuan dan berada setelah kata kerja, jadi memakai kata ganti objek **her**.',
@@ -231,7 +231,7 @@ export const bab03Pronouns: ServerChapter = {
       type: 'essay',
       prompt:
         'Isi bagian kosong dengan satu kata: This book belongs to me. This book is ___.',
-      acceptedAnswers: ['mine'],
+      acceptedAnswers: ['mine', 'this book is mine'],
       sampleAnswer: 'This book is mine.',
       explanation:
         'Kepemilikan yang berdiri sendiri (tanpa kata benda setelahnya) untuk "I" adalah **mine**.',

@@ -1,5 +1,5 @@
 # Dokumentasi REST API
-# DasarEnglish — Backend Express API
+# Polkadot — Backend Express API
 
 | Atribut | Detail |
 |---|---|
@@ -22,12 +22,13 @@
 2. **Batas Ukuran Request Body:** `express.json({ limit: '50kb' })`. Payload melebihi 50 KB ditolak dengan `413 Payload Too Large`.
 3. **Middleware Wajib pada `server/app.ts` (berurutan):**
    - `app.disable('x-powered-by')` (tidak mengekspos header Express).
+   - Security headers middleware (`X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`).
    - `app.use(express.json({ limit: '50kb' }))`.
-   - Route `/api/health` dan `/api/chapters*`.
+   - Route `/api/health`, `/api/chapters*`, dan `/api/verbs`.
    - 404 fallback khusus API: `app.use('/api', ...)` (**JANGAN** memakai wildcard `app.get('/api/*', ...)` agar aman untuk Express v4 & v5).
    - Global error handler `(err, req, res, next)` untuk menangkap malformed JSON (`400 INVALID_JSON`), payload terlalu besar (`413 PAYLOAD_TOO_LARGE`), dan error tak terduga (`500 INTERNAL_SERVER_ERROR`) tanpa pernah mengirim stack trace ke client.
 4. **Kebijakan Cache HTTP:**
-   - `GET /api/chapters` dan `GET /api/chapters/:slug`: `Cache-Control: public, max-age=300, stale-while-revalidate=3600` (data kurikulum statis).
+   - `GET /api/chapters`, `GET /api/chapters/:slug`, dan `GET /api/verbs`: `Cache-Control: public, max-age=300, stale-while-revalidate=3600` (data kurikulum & kamus statis).
    - `GET /api/health` dan `POST /api/chapters/:slug/check`: `Cache-Control: no-store`.
 
 ---
@@ -63,6 +64,7 @@ Setiap response error (`4xx` / `5xx`) wajib mengembalikan struktur JSON yang kon
 | Method | Endpoint | Tujuan | Cache |
 |---|---|---|---|
 | `GET` | `/api/health` | Cek status kesehatan backend & jumlah bab termuat | `no-store` |
+| `GET` | `/api/verbs` | Ambil daftar 61 kata kerja Kamus Verb 1, 2, 3 (`VerbEntry[]`) | `max-age=300` |
 | `GET` | `/api/chapters` | Ambil daftar ringkasan seluruh 11 bab terurut (`order` 1..11) | `public, max-age=300` |
 | `GET` | `/api/chapters/:slug` | Ambil detail materi bab + 10 soal **tanpa kunci jawaban** + navigasi prev/next | `public, max-age=300` |
 | `POST` | `/api/chapters/:slug/check` | Nilai 10 jawaban (PG & Essay) di server dan kembalikan skor + pembahasan | `no-store` |

@@ -84,9 +84,14 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 const FORBIDDEN_SLUGS = new Set(['__proto__', 'constructor', 'prototype']);
 const VALID_SLUG_PATTERN = /^[a-z0-9-]+$/;
+const VALID_LESSON_ID_PATTERN = /^[a-z0-9-]+-m\d+$/;
 
 function isSafeSlug(slug: string): boolean {
   return !FORBIDDEN_SLUGS.has(slug) && VALID_SLUG_PATTERN.test(slug);
+}
+
+function isSafeLessonId(lessonId: string): boolean {
+  return VALID_LESSON_ID_PATTERN.test(lessonId);
 }
 
 function sanitizePersistedProgress(persisted: unknown): ProgressData {
@@ -171,7 +176,10 @@ export const useProgressStore = create<ProgressState>()(
 
       markLessonComplete: (lessonId: string) =>
         set((state) => {
-          if (!lessonId || state.completedLessonIds.includes(lessonId)) {
+          if (
+            !isSafeLessonId(lessonId) ||
+            state.completedLessonIds.includes(lessonId)
+          ) {
             return state;
           }
           return {
@@ -185,6 +193,9 @@ export const useProgressStore = create<ProgressState>()(
         totalQuestions: number
       ) =>
         set((state) => {
+          if (!isSafeSlug(slug)) {
+            return state;
+          }
           const safeTotal = totalQuestions > 0 ? totalQuestions : 10;
           const clampedScore = Math.max(0, Math.min(score, safeTotal));
           const newPercentage = Math.round((clampedScore / safeTotal) * 100);
@@ -213,7 +224,8 @@ export const useProgressStore = create<ProgressState>()(
 
       setSpeechRate: (rate: SpeechRate) => set({ speechRate: rate }),
 
-      setLastVisitedSlug: (slug: string) => set({ lastVisitedSlug: slug }),
+      setLastVisitedSlug: (slug: string) =>
+        set((state) => (isSafeSlug(slug) ? { lastVisitedSlug: slug } : state)),
 
       resetProgress: () => set({ ...INITIAL_PROGRESS_DATA }),
     }),

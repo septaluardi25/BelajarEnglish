@@ -196,7 +196,7 @@ export const bab07Demonstratives: ServerChapter = {
       type: 'essay',
       prompt:
         'Isi bagian kosong dengan satu kata (benda jauh, jumlahnya banyak): ___ houses are big.',
-      acceptedAnswers: ['those'],
+      acceptedAnswers: ['those', 'those houses are big'],
       sampleAnswer: 'Those houses are big.',
       explanation: 'Banyak benda yang jauh memakai **those**.',
     },

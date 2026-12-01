@@ -4,9 +4,11 @@ import {
   ChapterDetailResponseSchema,
   ChaptersListResponseSchema,
   CheckQuizResponseSchema,
+  VerbsListResponseSchema,
   type ChapterDetailResponse,
   type ChapterSummary,
   type CheckQuizResponse,
+  type VerbEntry,
 } from '../../shared/schemas.js';
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL || '/api').replace(
@@ -119,4 +121,11 @@ export async function checkChapterQuiz(
       body: JSON.stringify({ answers }),
     }
   );
+}
+
+export async function getVerbs(signal?: AbortSignal): Promise<VerbEntry[]> {
+  const data = await requestJson('/verbs', VerbsListResponseSchema, {
+    signal,
+  });
+  return data.verbs;
 }

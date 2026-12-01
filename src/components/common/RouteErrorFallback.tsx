@@ -1,4 +1,3 @@
-import { Link } from 'react-router';
 import { Icon } from './Icon.js';
 
 export function RouteErrorFallback() {
@@ -24,13 +23,13 @@ export function RouteErrorFallback() {
             <Icon name="refresh" className="text-[18px]" />
             <span>Muat Ulang</span>
           </button>
-          <Link
-            to="/"
+          <a
+            href="/"
             className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-pink-200 bg-surface px-5 py-2.5 text-sm font-semibold text-ink-900 transition-colors hover:border-pink-600 hover:bg-pink-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600"
           >
             <Icon name="home" className="text-[18px]" />
             <span>Kembali ke Beranda</span>
-          </Link>
+          </a>
         </div>
       </div>
     </div>

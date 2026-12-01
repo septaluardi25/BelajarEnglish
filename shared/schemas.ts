@@ -190,14 +190,16 @@ export const HealthResponseSchema = z.object({
   chapterCount: z.number().int().nonnegative(),
 });
 
-export const CheckQuizRequestSchema = z.object({
-  answers: z
-    .record(z.string().min(1).max(64), z.string().max(300))
-    .refine(
-      (obj) => Object.keys(obj).length <= 20,
-      'Jumlah jawaban melebihi batas maksimal (20).'
-    ),
-});
+export const CheckQuizRequestSchema = z
+  .object({
+    answers: z
+      .record(z.string().min(1).max(64), z.string().max(300))
+      .refine(
+        (obj) => Object.keys(obj).length <= 20,
+        'Jumlah jawaban melebihi batas maksimal (20).'
+      ),
+  })
+  .strict();
 
 export const GradedQuestionResultSchema = z.object({
   questionId: z.string().min(1),
@@ -229,6 +231,31 @@ export const ApiErrorResponseSchema = z.object({
     message: z.string().min(1),
     details: z.array(ApiErrorDetailSchema).optional(),
   }),
+});
+
+// ============================================================================
+// 5b. Kamus Kata Kerja (Verb 1, 2, 3)
+// ============================================================================
+
+export const VerbTypeSchema = z.enum(['irregular', 'regular']);
+export const VerbPatternSchema = z.enum(['AAA', 'ABB', 'ABC', 'ABA', 'REGULAR']);
+
+export const VerbEntrySchema = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  v1: z.string().min(1),
+  v2: z.string().min(1),
+  v3: z.string().min(1),
+  meaningId: z.string().min(1),
+  type: VerbTypeSchema,
+  pattern: VerbPatternSchema,
+  exampleEn: z.string().min(1),
+  exampleId: z.string().min(1),
+  v2AudioText: z.string().min(1).optional(),
+  v3AudioText: z.string().min(1).optional(),
+});
+
+export const VerbsListResponseSchema = z.object({
+  verbs: z.array(VerbEntrySchema).min(1),
 });
 
 // ============================================================================
@@ -272,3 +299,8 @@ export type GradedQuestionResult = z.infer<typeof GradedQuestionResultSchema>;
 export type CheckQuizResponse = z.infer<typeof CheckQuizResponseSchema>;
 export type ApiErrorDetail = z.infer<typeof ApiErrorDetailSchema>;
 export type ApiErrorResponse = z.infer<typeof ApiErrorResponseSchema>;
+
+export type VerbType = z.infer<typeof VerbTypeSchema>;
+export type VerbPattern = z.infer<typeof VerbPatternSchema>;
+export type VerbEntry = z.infer<typeof VerbEntrySchema>;
+export type VerbsListResponse = z.infer<typeof VerbsListResponseSchema>;

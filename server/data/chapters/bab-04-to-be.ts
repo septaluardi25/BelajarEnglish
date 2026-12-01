@@ -207,7 +207,7 @@ export const bab04ToBe: ServerChapter = {
       type: 'essay',
       prompt:
         'Isi bagian kosong dengan satu kata (masa sekarang): My parents ___ teachers.',
-      acceptedAnswers: ['are'],
+      acceptedAnswers: ['are', 'my parents are teachers'],
       sampleAnswer: 'My parents are teachers.',
       explanation: '"My parents" = they (jamak), jadi memakai **are**.',
     },

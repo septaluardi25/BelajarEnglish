@@ -263,7 +263,7 @@ export const bab09PresentContinuous: ServerChapter = {
       type: 'essay',
       prompt:
         'Isi bagian kosong dengan dua kata (to be + V-ing dari kata "read"): He ___ a book now.',
-      acceptedAnswers: ['is reading'],
+      acceptedAnswers: ['is reading', 'he is reading a book now'],
       sampleAnswer: 'He is reading a book now.',
       explanation:
         'Subjek "he" memakai **is**, dan "read" + ing = **reading**.',

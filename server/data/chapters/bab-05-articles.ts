@@ -207,7 +207,7 @@ export const bab05Articles: ServerChapter = {
       id: 'articles-q7',
       type: 'essay',
       prompt: 'Tulis "a" atau "an": ___ egg',
-      acceptedAnswers: ['an'],
+      acceptedAnswers: ['an', 'an egg'],
       sampleAnswer: 'an egg',
       explanation: '"egg" diawali bunyi vokal, jadi **an egg**.',
     },
@@ -215,7 +215,7 @@ export const bab05Articles: ServerChapter = {
       id: 'articles-q8',
       type: 'essay',
       prompt: 'Tulis "a" atau "an": ___ uniform',
-      acceptedAnswers: ['a'],
+      acceptedAnswers: ['a', 'a uniform'],
       sampleAnswer: 'a uniform',
       explanation:
         '"uniform" dibaca "yuniform" (bunyi konsonan), jadi **a uniform**.',
@@ -225,7 +225,7 @@ export const bab05Articles: ServerChapter = {
       type: 'essay',
       prompt:
         'Isi bagian kosong dengan satu kata: There is a cat in the garden. ___ cat is sleeping.',
-      acceptedAnswers: ['the'],
+      acceptedAnswers: ['the', 'the cat is sleeping'],
       sampleAnswer: 'The cat is sleeping.',
       explanation:
         'Kucingnya sudah disebut di kalimat pertama, jadi memakai **the**.',

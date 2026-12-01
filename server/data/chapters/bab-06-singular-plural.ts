@@ -222,7 +222,7 @@ export const bab06SingularPlural: ServerChapter = {
       id: 'singular-plural-q10',
       type: 'essay',
       prompt: 'Isi bagian kosong dengan satu kata: How ___ books do you have?',
-      acceptedAnswers: ['many'],
+      acceptedAnswers: ['many', 'how many books do you have'],
       sampleAnswer: 'How many books do you have?',
       explanation:
         '"books" adalah kata benda jamak yang bisa dihitung, jadi memakai **many**.',

@@ -1,5 +1,7 @@
 # Product Requirements Document (PRD)
-# DasarEnglish — Website Belajar Bahasa Inggris dari Dasar
+# Polkadot — Website Belajar Bahasa Inggris dari Dasar
+
+> **Catatan Rebrand:** Nama tampilan produk diperbarui dari `DasarEnglish` menjadi **Polkadot**. Kunci `localStorage` (`dasarenglish-progress-v1`) tetap dipertahankan demi kompatibilitas progres pengguna lama.
 
 | Atribut | Detail |
 |---|---|
@@ -40,6 +42,7 @@ Membangun website pembelajaran Bahasa Inggris tingkat dasar untuk **remaja dan d
 4. Di **Halaman Latihan (`/bab/:slug/latihan`)**, pengguna menjawab **6 soal Pilihan Ganda** + **4 soal Essay singkat** lalu klik **"Periksa Jawaban"**.
 5. Frontend mengirim jawaban ke Express (`POST /api/chapters/:slug/check`). Server menilai dan mengembalikan skor, status lulus/belum, jawaban benar/contoh jawaban, serta pembahasan tiap soal.
 6. Frontend menampilkan skor, menyorot benar/salah tiap soal, menyimpan skor terbaik ke `localStorage` (Zustand), dan menampilkan toast notifikasi (`react-hot-toast`).
+7. Pengguna juga dapat membuka **Kamus Verb 1, 2, 3 (`/kamus-verb`)** untuk mencari, memfilter (`Irregular` dengan pola `AAA/ABB/ABC/ABA` dan `Regular`), serta mendengarkan pelafalan `en-US` untuk 61 kata kerja dasar beserta contoh kalimatnya.
 
 ### 2.3 Daftar 11 Bab (Kurikulum Versi 1)
 

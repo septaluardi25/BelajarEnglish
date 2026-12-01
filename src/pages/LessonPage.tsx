@@ -47,6 +47,18 @@ export function LessonPage() {
     stopAllSpeech();
   }, [chapterSlug, requestedLessonId]);
 
+  const hasInvalidLessonParam = Boolean(
+    data &&
+      requestedLessonId &&
+      !data.chapter.lessons.some((lesson) => lesson.id === requestedLessonId)
+  );
+
+  useEffect(() => {
+    if (hasInvalidLessonParam) {
+      setSearchParams({}, { replace: true });
+    }
+  }, [hasInvalidLessonParam, setSearchParams]);
+
   if (isLoading) {
     return <LoadingState message="Memuat materi bab..." cards={2} />;
   }
@@ -90,7 +102,7 @@ export function LessonPage() {
     }
     stopAllSpeech();
     setSearchParams({ materi: lessonId });
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    window.scrollTo(0, 0);
   };
 
   const handleMarkDone = () => {

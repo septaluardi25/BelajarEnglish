@@ -255,7 +255,7 @@ export const bab11SimpleFuture: ServerChapter = {
       type: 'essay',
       prompt:
         'Isi bagian kosong dengan satu kata (singkatan dari "will not"): I ___ forget your birthday.',
-      acceptedAnswers: ["won't"],
+      acceptedAnswers: ["won't", "i won't forget your birthday"],
       sampleAnswer: "I won't forget your birthday.",
       explanation: 'Singkatan dari "will not" adalah **won\'t**.',
     },
@@ -264,7 +264,10 @@ export const bab11SimpleFuture: ServerChapter = {
       type: 'essay',
       prompt:
         'Isi bagian kosong dengan tiga kata memakai "going to": She ___ buy a new phone next month.',
-      acceptedAnswers: ['is going to'],
+      acceptedAnswers: [
+        'is going to',
+        'she is going to buy a new phone next month',
+      ],
       sampleAnswer: 'She is going to buy a new phone next month.',
       explanation: 'Subjek "she" memakai to be **is**, diikuti **going to**.',
     },

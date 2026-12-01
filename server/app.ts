@@ -5,6 +5,7 @@ import express, {
 } from 'express';
 import { ALL_CHAPTERS } from './data/chapters/index.js';
 import { chaptersRouter } from './routes/chapters.js';
+import { verbsRouter } from './routes/verbs.js';
 
 interface ExpressBodyParserError extends Error {
   status?: number;
@@ -35,6 +36,7 @@ app.get('/api/health', (_req, res) => {
 });
 
 app.use('/api/chapters', chaptersRouter);
+app.use('/api/verbs', verbsRouter);
 
 app.use('/api', (_req, res) => {
   res.status(404).json({

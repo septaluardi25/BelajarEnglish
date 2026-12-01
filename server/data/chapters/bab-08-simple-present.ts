@@ -253,7 +253,7 @@ export const bab08SimplePresent: ServerChapter = {
       type: 'essay',
       prompt:
         'Isi bagian kosong dengan bentuk yang benar dari kata kerja "watch": He ___ TV every night.',
-      acceptedAnswers: ['watches'],
+      acceptedAnswers: ['watches', 'he watches tv every night'],
       sampleAnswer: 'He watches TV every night.',
       explanation: '"watch" berakhiran ch, jadi ditambah es: **watches**.',
     },
@@ -281,7 +281,7 @@ export const bab08SimplePresent: ServerChapter = {
       type: 'essay',
       prompt:
         'Isi bagian kosong dengan bentuk yang benar dari kata kerja "have": My sister ___ a new bag.',
-      acceptedAnswers: ['has'],
+      acceptedAnswers: ['has', 'my sister has a new bag'],
       sampleAnswer: 'My sister has a new bag.',
       explanation: 'Untuk he/she/it, "have" berubah menjadi **has**.',
     },

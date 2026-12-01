@@ -25,6 +25,11 @@ const NotFoundPage = lazy(() =>
     default: mod.NotFoundPage,
   }))
 );
+const VerbDictionaryPage = lazy(() =>
+  import('./pages/VerbDictionaryPage.js').then((mod) => ({
+    default: mod.VerbDictionaryPage,
+  }))
+);
 
 function withSuspense(node: ReactNode, message: string) {
   return <Suspense fallback={<LoadingState message={message} />}>{node}</Suspense>;
@@ -48,6 +53,13 @@ export const router = createBrowserRouter([
       {
         path: 'bab/:slug/latihan',
         element: withSuspense(<QuizPage />, 'Memuat latihan soal...'),
+      },
+      {
+        path: 'kamus-verb',
+        element: withSuspense(
+          <VerbDictionaryPage />,
+          'Memuat kamus kata kerja...'
+        ),
       },
       {
         path: '*',

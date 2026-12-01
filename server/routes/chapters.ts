@@ -55,6 +55,21 @@ chaptersRouter.post('/:slug/check', (req, res) => {
     return;
   }
 
+  if (
+    req.body &&
+    typeof req.body === 'object' &&
+    !Array.isArray(req.body) &&
+    Object.keys(req.body as Record<string, unknown>).length > 5
+  ) {
+    res.status(400).json({
+      error: {
+        code: 'VALIDATION_ERROR',
+        message: 'Format payload tidak valid.',
+      },
+    });
+    return;
+  }
+
   const rawAnswers =
     req.body && typeof req.body === 'object' && !Array.isArray(req.body)
       ? (req.body as { answers?: unknown }).answers

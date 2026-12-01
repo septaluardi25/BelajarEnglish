@@ -55,6 +55,18 @@ export function Navbar() {
           >
             Daftar Bab
           </NavLink>
+          <NavLink
+            to="/kamus-verb"
+            className={({ isActive }) =>
+              `inline-flex min-h-[40px] items-center rounded-full px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600 ${
+                isActive
+                  ? 'bg-pink-600 text-white'
+                  : 'text-ink-900 hover:bg-surface/70'
+              }`
+            }
+          >
+            Kamus Verb
+          </NavLink>
         </nav>
 
         <div

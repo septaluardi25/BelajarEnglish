@@ -1,12 +1,12 @@
 # Desain Penyimpanan Data (Zero-Database Architecture)
-# DasarEnglish — Website Belajar Bahasa Inggris dari Dasar
+# Polkadot — Website Belajar Bahasa Inggris dari Dasar
 
 | Atribut | Detail |
 |---|---|
-| **Versi Dokumen** | 1.0 |
+| **Versi Dokumen** | 1.1 |
 | **Status Arsitektur** | **Tanpa Database (Zero-DB)** sesuai `docs/PRD.md` Guardrail #2 |
-| **Lapis 1 (Server)** | Modul TypeScript statis read-only di `server/data/chapters/` + indeks `Map` di memori |
-| **Lapis 2 (Client)** | Browser `localStorage` melalui Zustand `persist` (kunci: `dasarenglish-progress-v1`) |
+| **Lapis 1 (Server)** | Modul TypeScript statis read-only di `server/data/chapters/` (11 bab) & `server/data/verbs.ts` (Kamus Verb 1–2–3) + indeks `Map` di memori |
+| **Lapis 2 (Client)** | Browser `localStorage` melalui Zustand `persist` (kunci: `dasarenglish-progress-v1` — dipertahankan demi backward compatibility) |
 | **Validasi Skema** | `zod` (`shared/schemas.ts`) + script verifikasi otomatis (`scripts/validate-content.ts`) |
 
 ---

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm, type FieldErrors } from 'react-hook-form';
+import { useForm, useWatch, type FieldErrors } from 'react-hook-form';
 import toast from 'react-hot-toast';
 import { Link, useParams } from 'react-router';
 import { z } from 'zod';
@@ -55,9 +55,9 @@ function QuizForm({ chapter, navigation }: QuizFormProps) {
   }, [chapter.exercises]);
 
   const {
+    control,
     register,
     handleSubmit,
-    watch,
     setValue,
     reset,
     formState: { errors },
@@ -66,14 +66,33 @@ function QuizForm({ chapter, navigation }: QuizFormProps) {
     defaultValues: emptyDefaults,
   });
 
-  const watchedValues = watch();
+  const multipleChoiceQuestions = useMemo(
+    () =>
+      chapter.exercises.filter(
+        (q): q is PublicMultipleChoiceQuestion => q.type === 'multiple_choice'
+      ),
+    [chapter.exercises]
+  );
+  const essayQuestions = useMemo(
+    () =>
+      chapter.exercises.filter(
+        (q): q is PublicEssayQuestion => q.type === 'essay'
+      ),
+    [chapter.exercises]
+  );
 
-  const multipleChoiceQuestions = chapter.exercises.filter(
-    (q): q is PublicMultipleChoiceQuestion => q.type === 'multiple_choice'
+  const mcIds = useMemo(
+    () => multipleChoiceQuestions.map((q) => q.id),
+    [multipleChoiceQuestions]
   );
-  const essayQuestions = chapter.exercises.filter(
-    (q): q is PublicEssayQuestion => q.type === 'essay'
-  );
+  const watchedMcArray = useWatch({ control, name: mcIds });
+  const watchedMcById = useMemo(() => {
+    const map: Record<string, string> = {};
+    mcIds.forEach((id, idx) => {
+      map[id] = watchedMcArray[idx] ?? '';
+    });
+    return map;
+  }, [mcIds, watchedMcArray]);
 
   const resultByQuestionId = useMemo(() => {
     const map = new Map<string, GradedQuestionResult>();
@@ -91,7 +110,7 @@ function QuizForm({ chapter, navigation }: QuizFormProps) {
     checkQuizMutation.mutate(values, {
       onSuccess: (response) => {
         setGradedResponse(response);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo(0, 0);
       },
     });
   };
@@ -113,7 +132,7 @@ function QuizForm({ chapter, navigation }: QuizFormProps) {
     reset(emptyDefaults);
     setGradedResponse(null);
     checkQuizMutation.reset();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo(0, 0);
   };
 
   return (
@@ -177,7 +196,7 @@ function QuizForm({ chapter, navigation }: QuizFormProps) {
               key={question.id}
               question={question}
               number={idx + 1}
-              selectedValue={watchedValues[question.id] ?? ''}
+              selectedValue={watchedMcById[question.id] ?? ''}
               onSelect={(val) =>
                 setValue(question.id, val, {
                   shouldValidate: true,

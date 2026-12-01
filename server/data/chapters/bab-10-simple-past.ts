@@ -85,6 +85,11 @@ export const bab10SimplePast: ServerChapter = {
           note: 'Kata "read" di sini bentuk lampau (V2), dibaca "red".',
           audioText: 'I red that book yesterday.',
         },
+        {
+          type: 'tip',
+          variant: 'info',
+          text: 'Trik menghafal Irregular Verbs: kelompokkan jadi 3 pola utama — **AAA** (tetap sama: cut–cut–cut, put–put–put), **ABB** (V2 & V3 sama: buy–bought–bought, make–made–made), dan **ABC** (semua beda: go–went–gone, eat–ate–eaten). Kamu juga bisa berlatih lengkap di halaman **Kamus Verb**.',
+        },
       ],
     },
     {

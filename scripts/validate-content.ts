@@ -4,6 +4,8 @@ import {
   CheckQuizResponseSchema,
   PublicChapterDetailSchema,
   ServerChapterSchema,
+  VerbEntrySchema,
+  VerbsListResponseSchema,
 } from '../shared/schemas.js';
 import {
   ALL_CHAPTERS,
@@ -11,6 +13,7 @@ import {
   getChapterNavigation,
   getServerChapterBySlug,
 } from '../server/data/chapters/index.js';
+import { ALL_VERBS } from '../server/data/verbs.js';
 import {
   gradeChapterQuiz,
   normalizeEssayAnswer,
@@ -142,6 +145,15 @@ function validateAllChapters(): void {
           question.acceptedAnswers.length >= 1,
           `Soal ${question.id} harus memiliki minimal 1 acceptedAnswers.`
         );
+        // Invariant 11: sampleAnswer essay wajib diterima oleh acceptedAnswers setelah normalisasi
+        const normalizedSample = normalizeEssayAnswer(question.sampleAnswer);
+        const normalizedAccepted = question.acceptedAnswers.map(
+          normalizeEssayAnswer
+        );
+        assert.ok(
+          normalizedAccepted.includes(normalizedSample),
+          `Soal ${question.id}: sampleAnswer "${question.sampleAnswer}" tidak cocok dengan acceptedAnswers.`
+        );
       }
     });
 
@@ -268,11 +280,43 @@ function runGradingUnitTests(): void {
   assert.ok(emptyResult.results.every((r) => !r.isCorrect && r.userAnswer === ''));
 }
 
+function validateVerbsDictionary(): void {
+  VerbsListResponseSchema.parse({ verbs: ALL_VERBS });
+  assert.ok(
+    ALL_VERBS.length >= 50,
+    `Kamus Verb harus memiliki minimal 50 kata kerja, ditemukan ${ALL_VERBS.length}.`
+  );
+
+  const seenVerbIds = new Set<string>();
+  for (const entry of ALL_VERBS) {
+    const parsed = VerbEntrySchema.parse(entry);
+    assert.ok(
+      !seenVerbIds.has(parsed.id),
+      `Duplikat id kamus verb ditemukan: ${parsed.id}.`
+    );
+    seenVerbIds.add(parsed.id);
+
+    if (parsed.type === 'regular') {
+      assert.equal(
+        parsed.pattern,
+        'REGULAR',
+        `Verb regular "${parsed.id}" harus memiliki pattern REGULAR.`
+      );
+    } else {
+      assert.ok(
+        parsed.pattern !== 'REGULAR',
+        `Verb irregular "${parsed.id}" tidak boleh memiliki pattern REGULAR.`
+      );
+    }
+  }
+}
+
 try {
   validateAllChapters();
+  validateVerbsDictionary();
   runGradingUnitTests();
   console.log(
-    '[OK] Seluruh 10 invariant data (11 bab, 22 materi, 110 soal) dan 11 unit test grading LULUS 100%.'
+    `[OK] Seluruh 11 invariant data (11 bab, 22 materi, 110 soal), kamus verb (${ALL_VERBS.length} kata kerja), dan 11 unit test grading LULUS 100%.`
   );
 } catch (error) {
   console.error('[GAGAL] Validasi konten/grading gagal:', error);

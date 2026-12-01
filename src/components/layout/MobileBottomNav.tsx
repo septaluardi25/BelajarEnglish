@@ -25,7 +25,7 @@ export function MobileBottomNav() {
       aria-label="Navigasi mobile"
       className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface shadow-[0_-4px_16px_rgba(131,24,67,0.08)] md:hidden"
     >
-      <div className="grid h-16 grid-cols-3">
+      <div className="grid h-16 grid-cols-4">
         <NavLink
           to="/"
           end
@@ -68,6 +68,28 @@ export function MobileBottomNav() {
                 <Icon name="menu_book" className="text-[22px]" />
               </span>
               <span>Bab</span>
+            </>
+          )}
+        </NavLink>
+
+        <NavLink
+          to="/kamus-verb"
+          className={({ isActive }) =>
+            `flex flex-col items-center justify-center gap-0.5 text-xs font-semibold transition-colors ${
+              isActive ? 'text-pink-600' : 'text-ink-500'
+            }`
+          }
+        >
+          {({ isActive }) => (
+            <>
+              <span
+                className={`flex h-7 w-12 items-center justify-center rounded-full ${
+                  isActive ? 'bg-pink-50' : ''
+                }`}
+              >
+                <Icon name="translate" className="text-[22px]" />
+              </span>
+              <span>Verb</span>
             </>
           )}
         </NavLink>
