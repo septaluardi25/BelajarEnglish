@@ -3,7 +3,7 @@ import type { ServerChapter } from '../../../shared/schemas.js';
 export const babGerundInfinitive: ServerChapter = {
   id: 'gerund-infinitive',
   slug: 'gerund-infinitive',
-  order: 22,
+  order: 26,
   title: 'Gerund & To-Infinitive Dasar',
   titleEn: 'Gerund (V-ing) vs To-Infinitive (to + V1)',
   description:

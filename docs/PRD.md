@@ -5,14 +5,14 @@
 
 | Atribut | Detail |
 |---|---|
-| **Versi Dokumen** | 1.4 |
+| **Versi Dokumen** | 1.5 |
 | **Target Pembaca** | Junior Frontend/Backend Engineer & AI Coding Assistant |
 | **Platform** | Web Desktop & Mobile (Responsive SPA — **tidak ada** aplikasi native) |
 | **Bahasa Pengantar** | Bahasa Indonesia (penjelasan & UI), Bahasa Inggris `en-US` (contoh & audio) |
 | **Tech Stack** | React (Vite) + TypeScript + Express + Tailwind CSS v4 |
 | **Deployment** | Vercel (Static SPA + 1 Express Serverless Function) |
 | **Desain UI** | Google Stitch Project [`10679428808495692988`](https://stitch.google.com/projects/10679428808495692988) — tema modern putih & pink (Design System `node_7532509022675231269`, lihat [DESIGN.md](./DESIGN.md)) |
-| **Sumber Materi** | 24 file bab TypeScript di `server/data/chapters/<slug>.ts` (format di [docs/content/_FORMAT.md](./content/_FORMAT.md)) & 85 kata kerja di `server/data/verbs.ts` |
+| **Sumber Materi** | 30 file bab TypeScript di `server/data/chapters/<slug>.ts` (format di [docs/content/_FORMAT.md](./content/_FORMAT.md)) & 85 kata kerja di `server/data/verbs.ts` |
 
 ---
 
@@ -44,7 +44,7 @@ Membangun website pembelajaran Bahasa Inggris tingkat dasar untuk **remaja dan d
 6. Frontend menampilkan skor, menyorot benar/salah tiap soal, menyimpan skor terbaik ke `localStorage` (Zustand), dan menampilkan toast notifikasi (`react-hot-toast`).
 7. Pengguna juga dapat membuka **Kamus Verb 1, 2, 3 (`/kamus-verb`)** untuk mencari, memfilter (`Irregular` dengan pola `AAA/ABB/ABC/ABA` dan `Regular`), dengan progressive loading (`20` kata kerja awal + `"Tampilkan 20 Berikutnya"` / `"Tampilkan Semua"`), serta mendengarkan pelafalan `en-US` untuk **85 kata kerja dasar** beserta contoh kalimatnya.
 
-### 2.3 Daftar 24 Bab (Kurikulum Versi 1.4 — Urutan Runtut CEFR A0 → A1 → A2)
+### 2.3 Daftar 30 Bab (Kurikulum Versi 1.5 — Urutan Runtut CEFR A0 → A1 → A2 → B1 Bridge)
 
 | No | `id` & `slug` | Judul Bab | Judul Inggris | Estimasi | Fase Belajar |
 |---:|---|---|---|---:|---|
@@ -66,12 +66,18 @@ Membangun website pembelajaran Bahasa Inggris tingkat dasar untuk **remaja dan d
 | 16 | `wh-questions` | Kata Tanya (WH-Questions) | WH-Questions: What, Where, When, Who, Why, How | 25 mnt | Fase 3: 6 Tenses Inti & Bertanya |
 | 17 | `simple-future` | Simple Future Tense | Simple Future Tense | 25 mnt | Fase 3: 6 Tenses Inti & Bertanya |
 | 18 | `present-perfect` | Present Perfect Tense | Present Perfect Tense (have / has + V3) | 30 mnt | Fase 3: 6 Tenses Inti & Bertanya |
-| 19 | `basic-modals` | Kata Kerja Bantu Dasar | Basic Modals: can, must, should | 20 mnt | Fase 4: Ekspresi, Kalimat Kompleks A2 & Percakapan Nyata |
-| 20 | `adjectives-comparatives` | Kata Sifat & Perbandingan | Adjectives, Comparatives & Adverbs of Frequency | 25 mnt | Fase 4: Ekspresi, Kalimat Kompleks A2 & Percakapan Nyata |
-| 21 | `conjunctions` | Kata Penghubung Dasar | Conjunctions: and, but, or, because, so | 20 mnt | Fase 4: Ekspresi, Kalimat Kompleks A2 & Percakapan Nyata |
-| 22 | `gerund-infinitive` | Gerund & To-Infinitive Dasar | Basic Gerund (V-ing) vs To-Infinitive (to + V1) | 25 mnt | Fase 4: Ekspresi, Kalimat Kompleks A2 & Percakapan Nyata |
-| 23 | `conditionals-basic` | Kalimat Pengandaian Dasar | Basic Conditionals (Zero & First Conditional) | 25 mnt | Fase 4: Ekspresi, Kalimat Kompleks A2 & Percakapan Nyata |
-| 24 | `daily-expressions` | Percakapan Sehari-hari | Daily Phrases: Shopping, Directions & Polite Requests | 25 mnt | Fase 4: Ekspresi, Kalimat Kompleks A2 & Percakapan Nyata |
+| 19 | `basic-modals` | Kata Kerja Bantu Dasar | Basic Modals: can, must, should | 20 mnt | Fase 4: Modals, Perbandingan, Preferensi & Penghubung |
+| 20 | `used-to-modals` | Kebiasaan Lampau & Modal Lanjutan | Used to, may, might, have to & had better | 25 mnt | Fase 4: Modals, Perbandingan, Preferensi & Penghubung |
+| 21 | `adjectives-comparatives` | Kata Sifat & Perbandingan | Adjectives, Comparatives & Adverbs of Frequency | 25 mnt | Fase 4: Modals, Perbandingan, Preferensi & Penghubung |
+| 22 | `quantifiers-intensifiers` | Jumlah & Tingkat (Quantifiers) | Quantifiers & Intensifiers: a lot of, a few, a little, too, enough | 25 mnt | Fase 4: Modals, Perbandingan, Preferensi & Penghubung |
+| 23 | `preferences-rather` | Preferensi & Pilihan (Rather Than) | Preferences: prefer, would rather, rather than & instead of | 25 mnt | Fase 4: Modals, Perbandingan, Preferensi & Penghubung |
+| 24 | `conjunctions` | Kata Penghubung Dasar | Conjunctions: and, but, or, because, so | 20 mnt | Fase 4: Modals, Perbandingan, Preferensi & Penghubung |
+| 25 | `contrast-conjunctions` | Penghubung Kontras & Waktu | Linking Words: although, however, while, during & unless | 25 mnt | Fase 4: Modals, Perbandingan, Preferensi & Penghubung |
+| 26 | `gerund-infinitive` | Gerund & To-Infinitive Dasar | Basic Gerund (V-ing) vs To-Infinitive (to + V1) | 25 mnt | Fase 5: Struktur Menengah (A2+/B1) & Percakapan Nyata |
+| 27 | `conditionals-basic` | Kalimat Pengandaian Dasar | Basic Conditionals (Zero & First Conditional) | 25 mnt | Fase 5: Struktur Menengah (A2+/B1) & Percakapan Nyata |
+| 28 | `relative-clauses` | Klausa Relatif (who, which, that) | Relative Clauses: who, which, that, where & whose | 25 mnt | Fase 5: Struktur Menengah (A2+/B1) & Percakapan Nyata |
+| 29 | `passive-voice` | Kalimat Pasif Dasar (Passive Voice) | Basic Passive Voice (am/is/are + V3 & was/were + V3) | 25 mnt | Fase 5: Struktur Menengah (A2+/B1) & Percakapan Nyata |
+| 30 | `daily-expressions` | Percakapan Sehari-hari | Daily Phrases: Shopping, Directions & Polite Requests | 25 mnt | Fase 5: Struktur Menengah (A2+/B1) & Percakapan Nyata |
 
 ### 2.4 Catatan Sumber Materi, Hak Cipta & Koreksi Akurasi
 Materi mengacu pada cakupan topik *Basic English for Young Learners* (Mujahidah dkk., IAIN Parepare, 2020), namun **tidak disalin kata per kata** karena dua alasan:
@@ -543,11 +549,11 @@ Semua endpoint berada di bawah prefix `/api` dan mengembalikan `Content-Type: ap
 Cek status backend.
 - **Response `200 OK`:**
   ```json
-  { "status": "ok", "chapterCount": 24 }
+  { "status": "ok", "chapterCount": 30 }
   ```
 
 ### 6.2 `GET /api/chapters`
-Mengambil daftar ringkasan seluruh 24 bab (terurut dari `order: 1` sampai `order: 24`).
+Mengambil daftar ringkasan seluruh 30 bab (terurut dari `order: 1` sampai `order: 30`).
 - **Response `200 OK`:**
   ```json
   {

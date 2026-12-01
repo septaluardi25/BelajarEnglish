@@ -21,8 +21,8 @@ import {
 } from '../server/utils/grading.js';
 
 function validateAllChapters(): void {
-  // Invariant 2: Tepat 24 bab dengan order 1..24 berurutan
-  assert.equal(ALL_CHAPTERS.length, 24, 'Harus ada tepat 24 bab.');
+  // Invariant 2: Tepat 30 bab dengan order 1..30 berurutan
+  assert.equal(ALL_CHAPTERS.length, 30, 'Harus ada tepat 30 bab.');
 
   const seenSlugs = new Set<string>();
   const seenLessonIds = new Set<string>();
@@ -151,7 +151,7 @@ function validateAllChapters(): void {
 
   // Validasi repository summaries & navigasi
   const summaries = getAllChapterSummaries();
-  assert.equal(summaries.length, 24);
+  assert.equal(summaries.length, 30);
   summaries.forEach((summary) => ChapterSummarySchema.parse(summary));
 
   assert.equal(getChapterNavigation('alphabet-greetings').previous, null);
@@ -164,10 +164,16 @@ function validateAllChapters(): void {
   assert.equal(getChapterNavigation('past-continuous').next?.slug, 'wh-questions');
   assert.equal(getChapterNavigation('simple-future').next?.slug, 'present-perfect');
   assert.equal(getChapterNavigation('present-perfect').next?.slug, 'basic-modals');
-  assert.equal(getChapterNavigation('conjunctions').next?.slug, 'gerund-infinitive');
-  assert.equal(getChapterNavigation('gerund-infinitive').next?.slug, 'conditionals-basic');
-  assert.equal(getChapterNavigation('conditionals-basic').next?.slug, 'daily-expressions');
-  assert.equal(getChapterNavigation('daily-expressions').previous?.slug, 'conditionals-basic');
+  assert.equal(getChapterNavigation('basic-modals').next?.slug, 'used-to-modals');
+  assert.equal(getChapterNavigation('adjectives-comparatives').next?.slug, 'quantifiers-intensifiers');
+  assert.equal(getChapterNavigation('quantifiers-intensifiers').next?.slug, 'preferences-rather');
+  assert.equal(getChapterNavigation('preferences-rather').next?.slug, 'conjunctions');
+  assert.equal(getChapterNavigation('conjunctions').next?.slug, 'contrast-conjunctions');
+  assert.equal(getChapterNavigation('contrast-conjunctions').next?.slug, 'gerund-infinitive');
+  assert.equal(getChapterNavigation('conditionals-basic').next?.slug, 'relative-clauses');
+  assert.equal(getChapterNavigation('relative-clauses').next?.slug, 'passive-voice');
+  assert.equal(getChapterNavigation('passive-voice').next?.slug, 'daily-expressions');
+  assert.equal(getChapterNavigation('daily-expressions').previous?.slug, 'passive-voice');
   assert.equal(getChapterNavigation('daily-expressions').next, null);
 }
 

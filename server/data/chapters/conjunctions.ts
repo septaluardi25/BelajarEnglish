@@ -3,7 +3,7 @@ import type { ServerChapter } from '../../../shared/schemas.js';
 export const bab20Conjunctions: ServerChapter = {
   id: 'conjunctions',
   slug: 'conjunctions',
-  order: 21,
+  order: 24,
   title: 'Kata Penghubung Dasar',
   titleEn: 'Conjunctions: and, but, or, because, so',
   description:

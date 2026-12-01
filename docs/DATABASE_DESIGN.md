@@ -3,9 +3,9 @@
 
 | Atribut | Detail |
 |---|---|
-| **Versi Dokumen** | 1.5 |
+| **Versi Dokumen** | 1.6 |
 | **Status Arsitektur** | **Tanpa Database (Zero-DB)** sesuai `docs/PRD.md` Guardrail #2 |
-| **Lapis 1 (Server)** | Modul TypeScript statis read-only di `server/data/chapters/<slug>.ts` (24 bab terurut CEFR A0 → A1 → A2, 48 materi, 240 soal Pilihan Ganda) & `server/data/verbs.ts` (Kamus Verb 1–2–3, 85 kata kerja) + indeks `Map` di memori |
+| **Lapis 1 (Server)** | Modul TypeScript statis read-only di `server/data/chapters/<slug>.ts` (30 bab terurut CEFR A0 → A1 → A2 → B1 Bridge, 60 materi, 300 soal Pilihan Ganda) & `server/data/verbs.ts` (Kamus Verb 1–2–3, 85 kata kerja) + indeks `Map` di memori |
 | **Lapis 2 (Client)** | Browser `localStorage` melalui Zustand `persist` (kunci: `dasarenglish-progress-v1` — dipertahankan demi backward compatibility) |
 | **Validasi Skema** | `zod` (`shared/schemas.ts`) + script verifikasi otomatis (`scripts/validate-content.ts`) |
 
@@ -175,11 +175,17 @@ server/data/chapters/
 ├── simple-future.ts             # order 17
 ├── present-perfect.ts           # order 18
 ├── basic-modals.ts              # order 19
-├── adjectives-comparatives.ts   # order 20
-├── conjunctions.ts              # order 21
-├── gerund-infinitive.ts         # order 22 (Track A2)
-├── conditionals-basic.ts        # order 23 (Track A2)
-└── daily-expressions.ts         # order 24
+├── used-to-modals.ts            # order 20 (Paket A2+/B1)
+├── adjectives-comparatives.ts   # order 21
+├── quantifiers-intensifiers.ts  # order 22 (Paket A2+/B1)
+├── preferences-rather.ts        # order 23 (Paket A2+/B1 — rather than)
+├── conjunctions.ts              # order 24
+├── contrast-conjunctions.ts     # order 25 (Paket A2+/B1)
+├── gerund-infinitive.ts         # order 26
+├── conditionals-basic.ts        # order 27
+├── relative-clauses.ts          # order 28 (Paket A2+/B1)
+├── passive-voice.ts             # order 29 (Paket A2+/B1)
+└── daily-expressions.ts         # order 30
 ```
 
 ### 4.2 Indeks Memori & Fungsi Repository (`server/data/chapters/index.ts`)
@@ -188,13 +194,13 @@ Agar performa pencarian selalu $O(1)$ dan kode route tetap bersih:
 
 | Simbol / Fungsi | Tipe / Return | Kompleksitas | Kegunaan |
 |---|---|---|---|
-| `ALL_CHAPTERS` | `readonly ServerChapter[]` | $O(1)$ akses | Daftar 24 bab terurut permanen (`order: 1..24`) |
+| `ALL_CHAPTERS` | `readonly ServerChapter[]` | $O(1)$ akses | Daftar 30 bab terurut permanen (`order: 1..30`) |
 | `CHAPTER_BY_SLUG` | `ReadonlyMap<string, ServerChapter>` | $O(1)$ lookup | Peta indeks `slug -> ServerChapter` dibangun sekali saat modul dimuat |
-| `getAllChapterSummaries()` | `ChapterSummary[]` | $O(N)$ ($N=24$) | Proyeksi ringan untuk `GET /api/chapters` (menyertakan `lessonIds`) |
+| `getAllChapterSummaries()` | `ChapterSummary[]` | $O(N)$ ($N=30$) | Proyeksi ringan untuk `GET /api/chapters` (menyertakan `lessonIds`) |
 | `getServerChapterBySlug(slug)` | `ServerChapter \| undefined` | $O(1)$ | Mengambil data lengkap bab di server (untuk serialisasi publik & grading) |
 | `getChapterNavigation(slug)` | `{ previous: ChapterNavRef \| null; next: ChapterNavRef \| null }` | $O(1)$ via index | Menghasilkan tautan bab sebelum & sesudah untuk `GET /api/chapters/:slug` |
 
-> **Catatan `ChapterNavRef`:** `{ slug: string; order: number; title: string }`. Untuk Bab 1 (`alphabet-greetings`), `previous: null`. Untuk Bab 24 (`daily-expressions`), `next: null`.
+> **Catatan `ChapterNavRef`:** `{ slug: string; order: number; title: string }`. Untuk Bab 1 (`alphabet-greetings`), `previous: null`. Untuk Bab 30 (`daily-expressions`), `next: null`.
 
 ### 4.3 Kamus Data Entitas Server
 

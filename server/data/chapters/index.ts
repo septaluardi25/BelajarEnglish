@@ -22,10 +22,16 @@ import { bab13WhQuestions } from './wh-questions.js';
 import { bab11SimpleFuture } from './simple-future.js';
 import { bab18PresentPerfect } from './present-perfect.js';
 import { bab15BasicModals } from './basic-modals.js';
+import { babUsedToModals } from './used-to-modals.js';
 import { bab17AdjectivesComparatives } from './adjectives-comparatives.js';
+import { babQuantifiersIntensifiers } from './quantifiers-intensifiers.js';
+import { babPreferencesRather } from './preferences-rather.js';
 import { bab20Conjunctions } from './conjunctions.js';
+import { babContrastConjunctions } from './contrast-conjunctions.js';
 import { babGerundInfinitive } from './gerund-infinitive.js';
 import { babConditionalsBasic } from './conditionals-basic.js';
+import { babRelativeClauses } from './relative-clauses.js';
+import { babPassiveVoice } from './passive-voice.js';
 import { bab21DailyExpressions } from './daily-expressions.js';
 
 export const ALL_CHAPTERS: readonly ServerChapter[] = [
@@ -50,12 +56,19 @@ export const ALL_CHAPTERS: readonly ServerChapter[] = [
   bab13WhQuestions,
   bab11SimpleFuture,
   bab18PresentPerfect,
-  // Fase 4: Ekspresi, Kalimat Kompleks & Percakapan Nyata (19 - 24)
+  // Fase 4: Modals, Perbandingan, Preferensi & Penghubung (19 - 25)
   bab15BasicModals,
+  babUsedToModals,
   bab17AdjectivesComparatives,
+  babQuantifiersIntensifiers,
+  babPreferencesRather,
   bab20Conjunctions,
+  babContrastConjunctions,
+  // Fase 5: Struktur Menengah (A2+/B1) & Percakapan Nyata (26 - 30)
   babGerundInfinitive,
   babConditionalsBasic,
+  babRelativeClauses,
+  babPassiveVoice,
   bab21DailyExpressions,
 ];
 

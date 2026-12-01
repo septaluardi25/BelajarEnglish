@@ -3,7 +3,7 @@ import type { ServerChapter } from '../../../shared/schemas.js';
 export const bab21DailyExpressions: ServerChapter = {
   id: 'daily-expressions',
   slug: 'daily-expressions',
-  order: 24,
+  order: 30,
   title: 'Percakapan Sehari-hari',
   titleEn: 'Daily Phrases: Shopping, Directions & Polite Requests',
   description:

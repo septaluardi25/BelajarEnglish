@@ -52,7 +52,7 @@ Setiap response error (`4xx` / `5xx`) wajib mengembalikan struktur JSON yang kon
 |---:|---|---|---|
 | `400` | `VALIDATION_ERROR` | Body `POST /check` tidak lolos `CheckQuizRequestSchema` | Tampilkan `toast.error(err.message)` |
 | `400` | `INVALID_JSON` | Body request bukan JSON valid (syntax error saat parsing) | Tampilkan `toast.error('Format data tidak valid.')` |
-| `404` | `CHAPTER_NOT_FOUND` | Parameter `:slug` tidak cocok dengan salah satu dari 24 bab | Tampilkan halaman/komponen `NotFound` dengan tombol ke `/bab` |
+| `404` | `CHAPTER_NOT_FOUND` | Parameter `:slug` tidak cocok dengan salah satu dari 30 bab | Tampilkan halaman/komponen `NotFound` dengan tombol ke `/bab` |
 | `404` | `NOT_FOUND` | Path `/api/...` tidak terdaftar | Log di dev / tampilkan `ErrorState` |
 | `413` | `PAYLOAD_TOO_LARGE` | Request body melebihi batas `50kb` | Tampilkan `toast.error('Data yang dikirim terlalu besar.')` |
 | `500` | `INTERNAL_SERVER_ERROR` | Kesalahan internal tak terduga di server | Tampilkan `ErrorState` dengan tombol "Coba Lagi" atau `toast.error` |
@@ -63,9 +63,9 @@ Setiap response error (`4xx` / `5xx`) wajib mengembalikan struktur JSON yang kon
 
 | Method | Endpoint | Tujuan | Cache |
 |---|---|---|---|
-| `GET` | `/api/health` | Cek status kesehatan backend & jumlah bab termuat (`24`) | `no-store` |
+| `GET` | `/api/health` | Cek status kesehatan backend & jumlah bab termuat (`30`) | `no-store` |
 | `GET` | `/api/verbs` | Ambil daftar 85 kata kerja Kamus Verb 1, 2, 3 (`VerbEntry[]`) | `max-age=300` |
-| `GET` | `/api/chapters` | Ambil daftar ringkasan seluruh 24 bab terurut (`order` 1..24) | `public, max-age=300` |
+| `GET` | `/api/chapters` | Ambil daftar ringkasan seluruh 30 bab terurut (`order` 1..30) | `public, max-age=300` |
 | `GET` | `/api/chapters/:slug` | Ambil detail materi bab + 10 soal PG **tanpa kunci jawaban** + navigasi prev/next | `public, max-age=300` |
 | `POST` | `/api/chapters/:slug/check` | Nilai 10 jawaban pilihan ganda di server dan kembalikan skor + pembahasan | `no-store` |
 
@@ -75,14 +75,14 @@ Setiap response error (`4xx` / `5xx`) wajib mengembalikan struktur JSON yang kon
 
 ### 4.1 `GET /api/health`
 
-Memeriksa apakah Express server hidup dan seluruh 24 bab berhasil dimuat.
+Memeriksa apakah Express server hidup dan seluruh 30 bab berhasil dimuat.
 
 - **Parameters:** Tidak ada.
 - **Response `200 OK`:**
   ```json
   {
     "status": "ok",
-    "chapterCount": 24
+    "chapterCount": 30
   }
   ```
 - **Contoh Uji (PowerShell & curl):**
@@ -97,7 +97,7 @@ Memeriksa apakah Express server hidup dan seluruh 24 bab berhasil dimuat.
 
 ### 4.2 `GET /api/chapters`
 
-Mengambil daftar ringkasan seluruh 24 bab yang selalu terurut berdasarkan `order` (`1` sampai `24`). Dipakai pada **Beranda (`/`)** dan **Daftar Bab (`/bab`)**.
+Mengambil daftar ringkasan seluruh 30 bab yang selalu terurut berdasarkan `order` (`1` sampai `30`). Dipakai pada **Beranda (`/`)** dan **Daftar Bab (`/bab`)**.
 
 - **Parameters:** Tidak ada.
 - **Response `200 OK`:**
@@ -145,8 +145,8 @@ Mengambil daftar ringkasan seluruh 24 bab yang selalu terurut berdasarkan `order
 Mengambil konten lengkap satu bab (seluruh sub-materi, blok konten, 10 soal publik **tanpa kunci jawaban**, dan daftar sumber) beserta informasi navigasi bab sebelum dan sesudahnya. Dipakai pada **Halaman Materi (`/bab/:slug`)** dan **Halaman Latihan (`/bab/:slug/latihan`)**.
 
 - **Path Parameter:**
-  - `slug` (`string`, wajib) — salah satu dari 24 slug valid (terurut sesuai alur belajar CEFR A0 → A1 → A2):
-    `alphabet-greetings`, `numbers`, `time-dates`, `pronouns`, `to-be`, `articles`, `singular-plural`, `possessive-imperatives`, `demonstratives`, `there-is-are`, `prepositions`, `simple-present`, `present-continuous`, `simple-past`, `past-continuous`, `wh-questions`, `simple-future`, `present-perfect`, `basic-modals`, `adjectives-comparatives`, `conjunctions`, `gerund-infinitive`, `conditionals-basic`, `daily-expressions`.
+  - `slug` (`string`, wajib) — salah satu dari 30 slug valid (terurut sesuai alur belajar CEFR A0 → A1 → A2 → B1 Bridge):
+    `alphabet-greetings`, `numbers`, `time-dates`, `pronouns`, `to-be`, `articles`, `singular-plural`, `possessive-imperatives`, `demonstratives`, `there-is-are`, `prepositions`, `simple-present`, `present-continuous`, `simple-past`, `past-continuous`, `wh-questions`, `simple-future`, `present-perfect`, `basic-modals`, `used-to-modals`, `adjectives-comparatives`, `quantifiers-intensifiers`, `preferences-rather`, `conjunctions`, `contrast-conjunctions`, `gerund-infinitive`, `conditionals-basic`, `relative-clauses`, `passive-voice`, `daily-expressions`.
 
 - **Response `200 OK`:**
   ```json

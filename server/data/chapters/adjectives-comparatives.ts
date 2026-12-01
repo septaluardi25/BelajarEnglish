@@ -3,7 +3,7 @@ import type { ServerChapter } from '../../../shared/schemas.js';
 export const bab17AdjectivesComparatives: ServerChapter = {
   id: 'adjectives-comparatives',
   slug: 'adjectives-comparatives',
-  order: 20,
+  order: 21,
   title: 'Kata Sifat & Perbandingan',
   titleEn: 'Adjectives, Comparatives & Adverbs of Frequency',
   description:

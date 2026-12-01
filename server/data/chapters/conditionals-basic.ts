@@ -3,7 +3,7 @@ import type { ServerChapter } from '../../../shared/schemas.js';
 export const babConditionalsBasic: ServerChapter = {
   id: 'conditionals-basic',
   slug: 'conditionals-basic',
-  order: 23,
+  order: 27,
   title: 'Kalimat Pengandaian Dasar',
   titleEn: 'Zero & First Conditional (If ...)',
   description:
