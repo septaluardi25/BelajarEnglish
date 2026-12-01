@@ -49,6 +49,18 @@ export const babPreferencesRather: ServerChapter = {
           ],
         },
         {
+          type: 'example',
+          en: "I'd rather not go out tonight.",
+          id: 'Saya lebih memilih tidak keluar malam ini.',
+          note: 'Bentuk negatifnya adalah "would rather not + V1" (bukan "wouldn\'t rather").',
+        },
+        {
+          type: 'example',
+          en: 'Would you rather have tea or coffee?',
+          id: 'Kamu lebih memilih minum teh atau kopi?',
+          note: 'Kalimat tanya pilihan memakai "Would + subjek + rather + V1 ... or ...?".',
+        },
+        {
           type: 'tip',
           variant: 'warning',
           text: 'Kesalahan yang sangat sering terjadi: menulis *"I prefer tea than coffee"* atau *"I would rather to stay"*. Ingat pasangan tetapnya: **prefer A to B** dan **would rather + V1 + than + V1** (tanpa "to").',
@@ -94,6 +106,11 @@ export const babPreferencesRather: ServerChapter = {
           type: 'tip',
           variant: 'info',
           text: 'Ringkasan cepat: jika diikuti **kata kerja**, **instead of** wajib memakai **V-ing** (*instead of driving*), sedangkan **rather than** fleksibel mengikuti pola paralel bagian depannya (*to walk rather than drive* atau *walking rather than driving*).',
+        },
+        {
+          type: 'tip',
+          variant: 'warning',
+          text: 'Bedakan **instead of** (harus diikuti benda/V-ing: *I drank water instead of soda.*) dengan **instead** tanpa *of* (berdiri sendiri di akhir kalimat: *I didn\'t drink soda; I drank water instead.*).',
         },
       ],
     },

@@ -44,6 +44,11 @@ export const babRelativeClauses: ServerChapter = {
           variant: 'warning',
           text: 'Jangan mengulang kata ganti subjek (*he/she/it*) setelah **who/which/that**! Salah: *"The man who **he** helped me..."* Benar: **The man who helped me...**.',
         },
+        {
+          type: 'tip',
+          variant: 'info',
+          text: 'Dalam percakapan sehari-hari, **who / which / that** boleh dihilangkan jika berfungsi sebagai **objek** (diikuti subjek baru): *The book (that) I bought yesterday*. Namun **tidak boleh** dihilangkan jika langsung diikuti kata kerja: *The man **who** called me*.',
+        },
       ],
     },
     {

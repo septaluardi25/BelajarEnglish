@@ -53,6 +53,11 @@ export const babUsedToModals: ServerChapter = {
           variant: 'warning',
           text: 'Perhatikan ejaan setelah **did / didn\'t**: huruf **-d** pada *used* dihilangkan menjadi **use to**! Salah: *"I didn\'t used to like tea."* Benar: **I didn\'t use to like tea.**',
         },
+        {
+          type: 'tip',
+          variant: 'info',
+          text: 'Jangan tertukar: **used to + V1** berarti *"dulu biasa (sekarang tidak)"* (**I used to wake up late**), sedangkan **be used to + V-ing / benda** berarti *"sudah terbiasa sekarang"* (**I am used to waking up early**).',
+        },
       ],
     },
     {

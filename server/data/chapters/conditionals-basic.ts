@@ -42,7 +42,7 @@ export const babConditionalsBasic: ServerChapter = {
         {
           type: 'tip',
           variant: 'info',
-          text: 'Aturan tanda koma: **If di depan → pakai koma** (*If it rains, ...*). **If di tengah → tanpa koma** (*... if it rains.*).',
+          text: 'Aturan tanda koma: **If di depan → pakai koma** (*If it rains, ...*). **If di tengah → tanpa koma** (*... if it rains.*). Khusus pada Zero Conditional, kata **if** sering bisa diganti **when** (*When you heat ice, it melts.*).',
         },
       ],
     },
@@ -87,6 +87,11 @@ export const babConditionalsBasic: ServerChapter = {
           type: 'tip',
           variant: 'warning',
           text: 'Jangan pernah memakai **will** tepat setelah **if**! Salah: *"If it will rain tomorrow, I will stay home."* Benar: **If it rains tomorrow, I will stay home.**',
+        },
+        {
+          type: 'tip',
+          variant: 'info',
+          text: 'Selain *will*, klausa hasil pada First Conditional juga bisa memakai modal (**can, may, should**) atau kalimat perintah (**V1**). Contoh: **If you are tired, you should rest.** atau **If you need help, call me.**',
         },
       ],
     },

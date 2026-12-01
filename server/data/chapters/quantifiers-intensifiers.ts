@@ -35,7 +35,13 @@ export const babQuantifiersIntensifiers: ServerChapter = {
           type: 'example',
           en: 'There is a lot of water in the bottle.',
           id: 'Ada banyak air di dalam botol itu.',
-          note: '"a lot of" aman dipakai di kalimat positif untuk benda bisa dihitung maupun tidak.',
+          note: 'Di kalimat positif, "a lot of" terdengar lebih natural daripada "much" atau "many".',
+        },
+        {
+          type: 'example',
+          en: 'I have a little money, so I can buy lunch.',
+          id: 'Saya punya sedikit uang, jadi saya bisa membeli makan siang.',
+          note: '"a little" berarti sedikit tetapi masih cukup.',
         },
         {
           type: 'tip',
@@ -86,6 +92,11 @@ export const babQuantifiersIntensifiers: ServerChapter = {
           type: 'tip',
           variant: 'warning',
           text: 'Jangan menulis *"enough big"* atau *"money enough"*! Ingat rumusnya: **big enough** (sifat + enough) dan **enough money** (enough + benda).',
+        },
+        {
+          type: 'tip',
+          variant: 'info',
+          text: 'Bedakan **too** (*terlalu* — bermakna berlebihan/masalah) dengan **very** (*sangat* — netral/positif). Katakan **Thank you very much** dan **This cake is very delicious**, bukan *"too much"* atau *"too delicious"*.',
         },
       ],
     },

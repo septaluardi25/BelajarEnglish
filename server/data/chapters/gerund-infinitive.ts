@@ -44,9 +44,15 @@ export const babGerundInfinitive: ServerChapter = {
           note: 'Setelah kata depan "for", kata kerja selalu memakai V-ing (helping).',
         },
         {
+          type: 'example',
+          en: 'Before going to bed, I always brush my teeth.',
+          id: 'Sebelum tidur, saya selalu menggosok gigi.',
+          note: 'Setelah semua kata depan (before, after, without, about, in, of), selalu pakai V-ing.',
+        },
+        {
           type: 'tip',
           variant: 'warning',
-          text: 'Jangan menulis *"I enjoy to swim"* atau *"Thank you for help me"*. Yang benar adalah **I enjoy swimming** dan **Thank you for helping me**.',
+          text: 'Jangan menulis *"I enjoy to swim"* atau *"Thank you for help me"*. Yang benar adalah **I enjoy swimming** dan **Thank you for helping me**. Untuk bentuk negatif gerund, letakkan **not** di depan V-ing (*not eating*).',
         },
       ],
     },
@@ -76,6 +82,18 @@ export const babGerundInfinitive: ServerChapter = {
           en: 'I study every day to improve my English.',
           id: 'Saya belajar setiap hari untuk meningkatkan bahasa Inggris saya.',
           note: '"to + V1" di sini menyatakan tujuan ("untuk ...").',
+        },
+        {
+          type: 'example',
+          en: 'It is easy to learn English when you practice every day.',
+          id: 'Mudah untuk belajar bahasa Inggris jika kamu berlatih setiap hari.',
+          note: 'Setelah kata sifat (easy, hard, happy, nice), kita memakai to + V1.',
+        },
+        {
+          type: 'example',
+          en: 'She decided not to buy that expensive bag.',
+          id: 'Dia (perempuan) memutuskan untuk tidak membeli tas mahal itu.',
+          note: 'Bentuk negatif to-infinitive adalah "not to + V1" (bukan "to not").',
         },
         {
           type: 'tip',

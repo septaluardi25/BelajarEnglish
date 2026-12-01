@@ -98,6 +98,11 @@ export const babPassiveVoice: ServerChapter = {
           variant: 'warning',
           text: 'Selalu pakai **V3** (bukan V1 atau V2) setelah *to be*! Salah: *"The cake was ate"* atau *"The cake was eat"*. Benar: **The cake was eaten**.',
         },
+        {
+          type: 'tip',
+          variant: 'info',
+          text: 'Kapan **tidak perlu** menulis **by ...**? Lewati *by* jika pelakunya tidak diketahui, tidak penting, atau terlalu umum (*someone, people, they*). Contoh: **My bicycle was stolen yesterday.** (tidak perlu *"by someone"*).',
+        },
       ],
     },
   ],

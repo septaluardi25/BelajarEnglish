@@ -59,6 +59,11 @@ export const babPastContinuous: ServerChapter = {
           variant: 'warning',
           text: 'Ingat pasangan subjeknya: **I / he / she / it → was**, sedangkan **you / we / they → were**. Jangan menulis *"I were studying"*!',
         },
+        {
+          type: 'tip',
+          variant: 'info',
+          text: 'Sama seperti Present Continuous, kata kerja keadaan/perasaan (*know, want, like, understand*) tidak memakai bentuk *-ing*. Contoh: **I knew the answer** (bukan *"I was knowing"*).',
+        },
       ],
     },
     {
@@ -93,7 +98,7 @@ export const babPastContinuous: ServerChapter = {
         {
           type: 'tip',
           variant: 'info',
-          text: 'Aturan cepat: **when** + aksi pendek (**V2**), sedangkan **while** + aksi panjang (**was/were + V-ing**).',
+          text: 'Aturan cepat: **when** + aksi pendek (**V2**), sedangkan **while** + aksi panjang (**was/were + V-ing**). Jika *when/while* diletakkan di awal kalimat, beri **koma** di tengah (*While I was cooking, you called.*); jika di tengah, tanpa koma.',
         },
       ],
     },

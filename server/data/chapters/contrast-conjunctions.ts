@@ -40,6 +40,11 @@ export const babContrastConjunctions: ServerChapter = {
           variant: 'warning',
           text: 'Sama seperti *because + so*, **jangan menggabungkan "although" dan "but" dalam satu kalimat!** Salah: *"Although he is rich, but he is humble."* Benar: **Although he is rich, he is humble.**',
         },
+        {
+          type: 'tip',
+          variant: 'info',
+          text: 'Bonus A2+: jika setelah "meskipun" kamu hanya memakai **kata benda atau V-ing** (tanpa subjek + kata kerja), gunakan **despite** atau **in spite of**. Contoh: **Despite the rain, we went out.** (= *Although it rained, we went out.*).',
+        },
       ],
     },
     {

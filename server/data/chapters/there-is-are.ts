@@ -99,7 +99,7 @@ export const bab14ThereIsAre: ServerChapter = {
         {
           type: 'tip',
           variant: 'info',
-          text: 'Ringkasnya: **some** untuk kalimat **positif (+)**, sedangkan **any** untuk kalimat **negatif (-)** dan **tanya (?)**.',
+          text: 'Ringkasnya: **some** untuk kalimat **positif (+)**, sedangkan **any** untuk kalimat **negatif (-)** dan **tanya (?)**. Pengecualian: untuk **menawarkan** atau **meminta dengan sopan** (*Would you like some tea?*, *Can I have some water?*), tetap gunakan **some** meski berbentuk kalimat tanya.',
         },
       ],
     },
