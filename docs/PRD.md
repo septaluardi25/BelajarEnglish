@@ -866,13 +866,13 @@ Kerjakan fase secara berurutan. Jangan melompat ke fase berikutnya sebelum **Def
 
 ## 13. Kriteria Penerimaan Akhir (Acceptance Checklist)
 
-- [x] Seluruh 11 bab tersedia, berurutan, dan 100% sesuai `docs/content/bab-01-*.md` s.d. `bab-11-*.md`.
-- [x] Hanya menggunakan library dari daftar resmi (Bagian 3); tidak ada paket tambahan tanpa izin user.
+- [x] Seluruh 30 bab tersedia, berurutan (`order: 1..30`), lengkap dengan 60 sub-materi, 300 soal Pilihan Ganda, dan 85 Kamus Verb 1–2–3.
+- [x] Hanya menggunakan library dari daftar resmi (Bagian 3); tidak ada paket tambahan tanpa izin user (`npm audit` = 0 vulnerabilities).
 - [x] Tidak ada database; progres belajar tersimpan rapi di `localStorage` lewat Zustand dan bertahan saat refresh.
 - [x] Fitur suara Web Speech API berjalan di contoh kalimat, rumus, tabel berbahasa Inggris, dan kosakata, dengan opsi kecepatan Normal (1.0x) dan Pelan (0.75x) serta fallback aman.
 - [x] Setiap bab punya 10 soal Pilihan Ganda (`A/B/C/D`) yang divalidasi `react-hook-form` + `zodResolver` dan dinilai oleh Express API.
-- [x] Kunci jawaban tidak pernah muncul di response `GET /api/chapters/:slug` (verifikasi lewat tab Network DevTools).
+- [x] Kunci jawaban tidak pernah muncul di response `GET /api/chapters/:slug` (verifikasi lewat tab Network DevTools & live smoke test).
 - [x] Tema modern putih & pink konsisten dengan `docs/DESIGN.md` dan Google Stitch Project `10679428808495692988` (Design System `node_7532509022675231269`).
 - [x] Tampilan rapi di layar HP (`375px`) dan komputer (`1440px`) tanpa overflow horizontal.
-- [x] `npm run validate:content`, `npm run lint`, dan `npm run build` semuanya lulus tanpa error.
+- [x] `npm run validate:content`, `npm run lint`, `npm run build`, serta smoke test live produksi (`https://plkdtenglish.vercel.app/`) semuanya lulus tanpa error.
 - [ ] Nol credential yang ter-commit; deploy Vercel berhasil baik untuk SPA routing maupun Express `/api/*`.

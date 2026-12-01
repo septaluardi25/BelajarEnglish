@@ -9,7 +9,7 @@
 | **Target Pelaksana** | Junior Engineer & AI Coding Assistant |
 | **Pola Eksekusi** | **Ketat Berurutan (`Step 01` → `Step 18`)** dibagi menjadi **6 Kriteria Tahap (Stage Gates)** |
 | **Aturan Emas** | **DILARANG melompat ke `Step N+1` sebelum 100% Exit Criteria pada `Step N` lulus.** |
-| **Status Saat Ini** | **Implementasi V1.5 Aktif (`Step 01`–`Step 17` Lulus)** — Kurikulum telah diperluas menjadi **30 bab · 60 materi · 300 soal PG · 85 Kamus Verb**; tersisa `Step 18` smoke test live Vercel. |
+| **Status Saat Ini** | **100% Rilis Produksi Live (`Step 01`–`Step 18` Lulus)** — Kurikulum **30 bab · 60 materi · 300 soal PG · 85 Kamus Verb** terverifikasi live di `https://plkdtenglish.vercel.app/` (`npm audit` = 0 vulnerabilities). |
 
 ---
 
@@ -36,7 +36,7 @@ Gunakan tabel ini sebagai pelacak progres utama. Kerjakan **persis dari atas ke 
 | | `Step 15` | Implementasi 7 Komponen Blok Materi (`src/components/lesson/*`) | `Step 14` | `npx tsc --noEmit` | [x] |
 | | `Step 16` | Implementasi Halaman Materi Bab (`/bab/:slug`) + Audio & Navigasi | `Step 15` | Uji semua 11 bab, tabel & suara | [x] |
 | | `Step 17` | Implementasi Halaman Latihan Kuis (`/bab/:slug/latihan`) + Review | `Step 16` | Uji RHF+Zod, grading server & toast | [x] |
-| **Tahap 6: Lulus QA, Audit Keamanan & Live Vercel** | `Step 18` | QA Responsif, Audit Nol Kredensial, Build & Deploy Vercel | `Step 17` | `validate` + `lint` + `build` + Vercel live | [ ] |
+| **Tahap 6: Lulus QA, Audit Keamanan & Live Vercel** | `Step 18` | QA Responsif, Audit Nol Kredensial, Build & Deploy Vercel | `Step 17` | `validate` + `lint` + `build` + Vercel live (`https://plkdtenglish.vercel.app/`) | [x] |
 
 ```mermaid
 flowchart LR

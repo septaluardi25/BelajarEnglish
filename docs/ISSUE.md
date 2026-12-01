@@ -4,7 +4,7 @@
 **Auditor:** Senior Engineering Review  
 **Acuan Dokumen:** `docs/PRD.md`, `docs/DESIGN.md`, `docs/DATABASE_DESIGN.md`, `docs/API_DOCUMENTATION.md`, `docs/DEVELOPMENT_PLAN.md`  
 **Target Eksekutor:** Programmer Junior / AI Model Hemat  
-**Status Eksekusi:** **SELESAI DIIMPLEMENTASIKAN** (`ISS-33`–`ISS-39` selesai; hanya `ISS-40` smoke test live Vercel yang tersisa)
+**Status Eksekusi:** **100% SELESAI** (`ISS-33`–`ISS-40` & upgrade `zod@4.6.7` + `@hookform/resolvers@5.9.2` terverifikasi live di `https://plkdtenglish.vercel.app/`)
 
 ---
 
@@ -43,7 +43,7 @@ Sebelum menyentuh kode apa pun, patuhi 6 guardrail proyek ini:
 | `ISS-37` | **P1 — Medium** | UX / Skalabilitas | Halaman `/bab` menampilkan **30 kartu datar** tanpa kolom pencarian & tanpa pengelompokan/filter 5 Fase Belajar (A0 → B1 Bridge) | `src/pages/ChaptersPage.tsx` | [x] |
 | `ISS-38` | **P1 — Medium** | Code Hygiene | Hapus dead code yatim: `src/components/quiz/EssayItem.tsx` (0 import) & hook `useSpeech()` (0 import) yang digantikan `useSpeechButton()` | `src/components/quiz/EssayItem.tsx`, `src/hooks/useSpeech.ts` | [x] |
 | `ISS-39` | **P1 — Medium** | Dokumentasi | Sinkronisasi sisa teks usang (`11 bab`, `24 bab`, `DasarEnglish`, `6 PG & 4 Essay`) di `PRD.md`, `DESIGN.md`, `DEVELOPMENT_PLAN.md`, `API_DOCUMENTATION.md`, & komentar kode | `docs/*.md`, `src/lib/progress.ts`, `src/pages/ChaptersPage.tsx` | [x] |
-| `ISS-40` *(carry-over `ISS-10`)* | **P2 — Low** | Ops / Deployment | Verifikasi smoke test pada URL produksi live Vercel (`chapterCount: 30`, hard-refresh SPA, header keamanan) dan centang `Step 18` | `docs/DEVELOPMENT_PLAN.md`, `docs/PRD.md` | [ ] |
+| `ISS-40` *(carry-over `ISS-10`)* | **P2 — Low** | Ops / Deployment | Verifikasi smoke test pada URL produksi live Vercel (`https://plkdtenglish.vercel.app/` — `chapterCount: 30`, hard-refresh SPA, header keamanan) dan centang `Step 18` | `docs/DEVELOPMENT_PLAN.md`, `docs/PRD.md` | [x] |
 
 ---
 
@@ -181,5 +181,5 @@ Sebelum menyentuh kode apa pun, patuhi 6 guardrail proyek ini:
 - [x] `ISS-37` — Tambah pencarian & pengelompokan/filter Fase 1–5 pada `/bab` (30 bab).
 - [x] `ISS-38` — Hapus dead code `src/components/quiz/EssayItem.tsx` dan `useSpeech()` yang tidak terpakai.
 - [x] `ISS-39` — Sinkronisasi sisa teks usang di `docs/` dan komentar kode ke **Polkadot (30 Bab · 300 Soal PG)**.
-- [ ] `ISS-40` — Smoke test live Vercel pasca deploy *(menunggu URL produksi live Vercel dari user)*.
+- [x] `ISS-40` — Smoke test live Vercel pasca deploy (`https://plkdtenglish.vercel.app/` — 9/9 uji produksi lulus: `chapterCount: 30`, `verbs: 85`, SPA hard-refresh `200`, `CSP`/`HSTS`/`CORP` aktif, `400 VALIDATION_ERROR` untuk key `__proto__`, grading `10/10`).
 - [x] *(Disetujui User)* Upgrade `zod` ke `^4.6.7` + `@hookform/resolvers` ke `^5.9.2` untuk menutup `GHSA-mrhx-c7xc-m3w5` (`npm audit` = **0 vulnerabilities**).
