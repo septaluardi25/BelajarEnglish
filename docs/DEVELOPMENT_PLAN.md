@@ -172,7 +172,7 @@ belajar-inggris/
 > **DILARANG** memasang paket npm di luar daftar berikut tanpa persetujuan tertulis dari user.
 
 - **Runtime `dependencies` (12 paket):**
-  `react@^19.0.0`, `react-dom@^19.0.0`, `react-router@^7.1.5`, `zod@^3.24.2`, `dotenv@^16.4.7`, `react-hook-form@^7.54.2`, `@hookform/resolvers@^3.10.0`, `@tanstack/react-query@^5.66.0`, `zustand@^5.0.3`, `react-hot-toast@^2.5.2`, `tailwindcss@^4.0.0`, `express@^4.21.2`
+  `react@^19.0.0`, `react-dom@^19.0.0`, `react-router@^7.1.5`, `zod@^4.6.7`, `dotenv@^16.4.7`, `react-hook-form@^7.54.2`, `@hookform/resolvers@^5.9.2`, `@tanstack/react-query@^5.66.0`, `zustand@^5.0.3`, `react-hot-toast@^2.5.2`, `tailwindcss@^4.0.0`, `express@^4.21.2`
 - **`devDependencies` (16 paket):**
   `typescript@^5.7.2`, `vite@^6.1.0`, `@vitejs/plugin-react@^4.3.4`, `@tailwindcss/vite@^4.0.0`, `@types/react@^19.0.0`, `@types/react-dom@^19.0.0`, `@types/express@^4.17.21`, `@types/node@^22.10.0`, `tsx@^4.19.2`, `concurrently@^9.1.2`, `eslint@^9.19.0`, `@eslint/js@^9.19.0`, `globals@^15.14.0`, `typescript-eslint@^8.22.0`, `eslint-plugin-react-hooks@^5.1.0`, `eslint-plugin-react-refresh@^0.4.18`
 

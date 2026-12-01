@@ -100,10 +100,10 @@ Materi mengacu pada cakupan topik *Basic English for Young Learners* (Mujahidah 
 | `react` | `^19.0.0` | Library UI frontend |
 | `react-dom` | `^19.0.0` | Renderer DOM React |
 | `react-router` | `^7.0.0` | Routing SPA (Data Mode: `createBrowserRouter` & `RouterProvider`) |
-| `zod` | `^3.24.0` | Skema validasi bersama (client form + backend request + validasi konten) |
-| `dotenv` | `^16.4.0` | Memuat `.env` saat menjalankan Express secara lokal (`server/local.ts`) |
-| `react-hook-form` | `^7.54.0` | Manajemen state & submit form kuis latihan |
-| `@hookform/resolvers` | `^3.9.0` atau `^5.0.0` (cocokkan dengan versi `zod`) | Penghubung `zodResolver` ke `react-hook-form` |
+| `zod` | `^4.6.7` | Skema validasi bersama (client form + backend request + validasi konten) |
+| `dotenv` | `^16.4.7` | Memuat `.env` saat menjalankan Express secara lokal (`server/local.ts`) |
+| `react-hook-form` | `^7.54.2` | Manajemen state & submit form kuis latihan |
+| `@hookform/resolvers` | `^5.9.2` | Penghubung `zodResolver` ke `react-hook-form` (kompatibel `zod` v4) |
 | `@tanstack/react-query` | `^5.66.0` | Fetching, caching, loading/error state, dan mutasi cek jawaban ke Express API |
 | `zustand` | `^5.0.0` | State progres belajar & preferensi kecepatan suara + `persist` ke `localStorage` |
 | `react-hot-toast` | `^2.5.0` | Notifikasi toast (hasil kuis, audio tidak didukung, error API, reset progres) |

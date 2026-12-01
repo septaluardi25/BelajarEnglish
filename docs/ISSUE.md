@@ -181,5 +181,5 @@ Sebelum menyentuh kode apa pun, patuhi 6 guardrail proyek ini:
 - [x] `ISS-37` — Tambah pencarian & pengelompokan/filter Fase 1–5 pada `/bab` (30 bab).
 - [x] `ISS-38` — Hapus dead code `src/components/quiz/EssayItem.tsx` dan `useSpeech()` yang tidak terpakai.
 - [x] `ISS-39` — Sinkronisasi sisa teks usang di `docs/` dan komentar kode ke **Polkadot (30 Bab · 300 Soal PG)**.
-- [ ] `ISS-40` — Smoke test live Vercel pasca deploy.
-- [ ] *(Opsional — Butuh Persetujuan User)* Upgrade `zod` ke v4 + `@hookform/resolvers` ke v5 untuk menutup `GHSA-mrhx-c7xc-m3w5` di `npm audit`.
+- [ ] `ISS-40` — Smoke test live Vercel pasca deploy *(menunggu URL produksi live Vercel dari user)*.
+- [x] *(Disetujui User)* Upgrade `zod` ke `^4.6.7` + `@hookform/resolvers` ke `^5.9.2` untuk menutup `GHSA-mrhx-c7xc-m3w5` (`npm audit` = **0 vulnerabilities**).

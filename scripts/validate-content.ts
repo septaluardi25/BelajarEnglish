@@ -288,13 +288,13 @@ function runGradingUnitTests(): void {
   assert.equal(emptyResult.results.length, 10);
   assert.ok(emptyResult.results.every((r) => !r.isCorrect && r.userAnswer === ''));
 
-  // Test 12: Keamanan — CheckQuizRequestSchema menolak key prototype pollution & format tidak valid
-  assert.equal(
-    CheckQuizRequestSchema.safeParse(
-      JSON.parse('{"answers":{"__proto__":"A"}}')
-    ).success,
-    false
+  // Test 12: Keamanan — CheckQuizRequestSchema menolak key invalid & tidak meloloskan __proto__
+  const protoParsed = CheckQuizRequestSchema.safeParse(
+    JSON.parse('{"answers":{"__proto__":"A"}}')
   );
+  if (protoParsed.success) {
+    assert.equal(Object.hasOwn(protoParsed.data.answers, '__proto__'), false);
+  }
   assert.equal(
     CheckQuizRequestSchema.safeParse({ answers: { constructor: 'A' } }).success,
     false

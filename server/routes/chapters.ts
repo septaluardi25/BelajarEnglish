@@ -78,22 +78,40 @@ chaptersRouter.post('/:slug/check', (req, res) => {
   if (
     rawAnswers &&
     typeof rawAnswers === 'object' &&
-    !Array.isArray(rawAnswers) &&
-    Object.keys(rawAnswers).length > 20
+    !Array.isArray(rawAnswers)
   ) {
-    res.status(400).json({
-      error: {
-        code: 'VALIDATION_ERROR',
-        message: 'Jumlah jawaban melebihi batas maksimal.',
-        details: [
-          {
-            path: 'answers',
-            message: 'Jumlah jawaban melebihi batas maksimal (20).',
-          },
-        ],
-      },
-    });
-    return;
+    const answerKeys = Object.keys(rawAnswers);
+    if (answerKeys.length > 20) {
+      res.status(400).json({
+        error: {
+          code: 'VALIDATION_ERROR',
+          message: 'Jumlah jawaban melebihi batas maksimal.',
+          details: [
+            {
+              path: 'answers',
+              message: 'Jumlah jawaban melebihi batas maksimal (20).',
+            },
+          ],
+        },
+      });
+      return;
+    }
+
+    if (answerKeys.some((key) => !/^[a-z0-9-]+-q\d+$/.test(key))) {
+      res.status(400).json({
+        error: {
+          code: 'VALIDATION_ERROR',
+          message: 'Format ID soal tidak valid.',
+          details: [
+            {
+              path: 'answers',
+              message: 'Terdapat ID soal dengan format tidak valid.',
+            },
+          ],
+        },
+      });
+      return;
+    }
   }
 
   const parsed = CheckQuizRequestSchema.safeParse(req.body);
