@@ -1,0 +1,77 @@
+import express, {
+  type NextFunction,
+  type Request,
+  type Response,
+} from 'express';
+import { ALL_CHAPTERS } from './data/chapters/index.js';
+import { chaptersRouter } from './routes/chapters.js';
+
+interface ExpressBodyParserError extends Error {
+  status?: number;
+  type?: string;
+}
+
+const app = express();
+
+app.disable('x-powered-by');
+app.use(express.json({ limit: '50kb' }));
+
+app.get('/api/health', (_req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  res.status(200).json({
+    status: 'ok',
+    chapterCount: ALL_CHAPTERS.length,
+  });
+});
+
+app.use('/api/chapters', chaptersRouter);
+
+app.use('/api', (_req, res) => {
+  res.status(404).json({
+    error: {
+      code: 'NOT_FOUND',
+      message: 'Endpoint API tidak ditemukan.',
+    },
+  });
+});
+
+app.use(
+  (
+    err: ExpressBodyParserError,
+    _req: Request,
+    res: Response,
+    _next: NextFunction
+  ) => {
+    if (err.type === 'entity.too.large' || err.status === 413) {
+      res.status(413).json({
+        error: {
+          code: 'PAYLOAD_TOO_LARGE',
+          message: 'Data yang dikirim terlalu besar.',
+        },
+      });
+      return;
+    }
+
+    if (
+      err.type === 'entity.parse.failed' ||
+      (err instanceof SyntaxError && err.status === 400)
+    ) {
+      res.status(400).json({
+        error: {
+          code: 'INVALID_JSON',
+          message: 'Body request bukan JSON yang valid.',
+        },
+      });
+      return;
+    }
+
+    res.status(500).json({
+      error: {
+        code: 'INTERNAL_SERVER_ERROR',
+        message: 'Terjadi kesalahan pada server. Silakan coba lagi.',
+      },
+    });
+  }
+);
+
+export default app;

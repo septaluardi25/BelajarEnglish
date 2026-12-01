@@ -1,0 +1,236 @@
+import type { ServerChapter } from '../../../shared/schemas.js';
+
+export const bab06SingularPlural: ServerChapter = {
+  id: 'singular-plural',
+  slug: 'singular-plural',
+  order: 6,
+  title: 'Kata Benda Tunggal & Jamak',
+  titleEn: 'Singular & Plural Nouns',
+  estimatedMinutes: 25,
+  description:
+    'Cara membentuk kata benda jamak, bentuk tidak beraturan, dan kata benda tak terhitung.',
+  lessons: [
+    {
+      id: 'singular-plural-m1',
+      title: 'Jamak Beraturan (Regular Plurals)',
+      blocks: [
+        {
+          type: 'paragraph',
+          text: '**Singular** berarti satu, **plural** berarti lebih dari satu. Berbeda dengan bahasa Indonesia yang mengulang kata (buku-buku), bahasa Inggris biasanya **menambah akhiran**.',
+        },
+        {
+          type: 'table',
+          caption: 'Aturan jamak beraturan',
+          headers: ['Aturan', 'Tunggal', 'Jamak'],
+          rows: [
+            ['Umumnya + s', 'book', 'books'],
+            ['Umumnya + s', 'car', 'cars'],
+            ['Berakhiran s, ss, sh, ch, x + es', 'bus', 'buses'],
+            ['Berakhiran s, ss, sh, ch, x + es', 'box', 'boxes'],
+            ['Berakhiran s, ss, sh, ch, x + es', 'watch', 'watches'],
+            ['Konsonan + y → ies', 'baby', 'babies'],
+            ['Konsonan + y → ies', 'city', 'cities'],
+            ['Vokal + y → + s', 'boy', 'boys'],
+            ['Vokal + y → + s', 'day', 'days'],
+            ['Beberapa kata berakhiran f/fe → ves', 'knife', 'knives'],
+            ['Beberapa kata berakhiran f/fe → ves', 'leaf', 'leaves'],
+          ],
+          audioColumns: [1, 2],
+        },
+        {
+          type: 'tip',
+          variant: 'warning',
+          text: 'Tidak semua kata berakhiran f berubah menjadi ves. Contoh: roof → **roofs**, chef → **chefs**.',
+        },
+        {
+          type: 'tip',
+          variant: 'info',
+          text: 'Beberapa kata berakhiran o memakai **es**: potato → potatoes, tomato → tomatoes. Ada juga yang cukup **s**: photo → photos, piano → pianos.',
+        },
+      ],
+    },
+    {
+      id: 'singular-plural-m2',
+      title: 'Jamak Tak Beraturan & Kata Benda Tak Terhitung',
+      blocks: [
+        {
+          type: 'paragraph',
+          text: 'Beberapa kata benda punya bentuk jamak **tidak beraturan**. Bentuk ini harus dihafal.',
+        },
+        {
+          type: 'table',
+          caption: 'Jamak tak beraturan',
+          headers: ['Tunggal', 'Jamak', 'Arti'],
+          rows: [
+            ['man', 'men', 'laki-laki'],
+            ['woman', 'women', 'perempuan'],
+            ['child', 'children', 'anak'],
+            ['person', 'people', 'orang'],
+            ['foot', 'feet', 'kaki (telapak)'],
+            ['tooth', 'teeth', 'gigi'],
+            ['mouse', 'mice', 'tikus'],
+            ['sheep', 'sheep', 'domba'],
+            ['fish', 'fish', 'ikan'],
+          ],
+          audioColumns: [0, 1],
+        },
+        {
+          type: 'heading',
+          text: 'Kata benda tak terhitung (uncountable nouns)',
+        },
+        {
+          type: 'paragraph',
+          text: 'Ada kata benda yang **tidak bisa dihitung satu per satu**, misalnya water (air), rice (nasi/beras), sugar (gula), milk (susu), dan money (uang). Kata benda ini **tidak punya bentuk jamak** dan **tidak memakai a/an**.',
+        },
+        {
+          type: 'example',
+          en: 'I need some water.',
+          id: 'Saya butuh sedikit air.',
+          note: 'Salah: "a water" atau "waters".',
+        },
+        {
+          type: 'heading',
+          text: 'many dan much',
+        },
+        {
+          type: 'table',
+          headers: ['Contoh', 'Aturan'],
+          rows: [
+            [
+              'How many books do you have?',
+              '**many** untuk kata benda jamak yang bisa dihitung',
+            ],
+            [
+              'How much water do you drink?',
+              '**much** untuk kata benda tak terhitung',
+            ],
+          ],
+          audioColumns: [0],
+        },
+        {
+          type: 'tip',
+          variant: 'info',
+          text: "**Much** biasanya dipakai dalam kalimat tanya dan negatif (I don't have much money). Dalam kalimat positif lebih umum memakai **a lot of** (I have a lot of money).",
+        },
+      ],
+    },
+  ],
+  exercises: [
+    {
+      id: 'singular-plural-q1',
+      type: 'multiple_choice',
+      prompt: 'Bentuk jamak dari "box" adalah ...',
+      options: [
+        { id: 'A', text: 'boxs' },
+        { id: 'B', text: 'boxes' },
+        { id: 'C', text: 'boxies' },
+        { id: 'D', text: 'boxen' },
+      ],
+      correctOptionId: 'B',
+      explanation: 'Kata berakhiran x ditambah **es**: boxes.',
+    },
+    {
+      id: 'singular-plural-q2',
+      type: 'multiple_choice',
+      prompt: 'Bentuk jamak dari "baby" adalah ...',
+      options: [
+        { id: 'A', text: 'babys' },
+        { id: 'B', text: 'babyes' },
+        { id: 'C', text: 'babies' },
+        { id: 'D', text: 'baby' },
+      ],
+      correctOptionId: 'C',
+      explanation: 'Konsonan + y berubah menjadi **ies**: babies.',
+    },
+    {
+      id: 'singular-plural-q3',
+      type: 'multiple_choice',
+      prompt: 'Bentuk jamak dari "child" adalah ...',
+      options: [
+        { id: 'A', text: 'children' },
+        { id: 'B', text: 'childs' },
+        { id: 'C', text: 'childes' },
+        { id: 'D', text: 'childrens' },
+      ],
+      correctOptionId: 'A',
+      explanation: '"child" adalah jamak tak beraturan: **children**.',
+    },
+    {
+      id: 'singular-plural-q4',
+      type: 'multiple_choice',
+      prompt: 'I have two ___.',
+      options: [
+        { id: 'A', text: 'foot' },
+        { id: 'B', text: 'foots' },
+        { id: 'C', text: 'feets' },
+        { id: 'D', text: 'feet' },
+      ],
+      correctOptionId: 'D',
+      explanation: 'Jamak dari "foot" adalah **feet**.',
+    },
+    {
+      id: 'singular-plural-q5',
+      type: 'multiple_choice',
+      prompt: 'How ___ water do you drink every day?',
+      options: [
+        { id: 'A', text: 'many' },
+        { id: 'B', text: 'much' },
+        { id: 'C', text: 'a' },
+        { id: 'D', text: 'an' },
+      ],
+      correctOptionId: 'B',
+      explanation: '"water" tidak bisa dihitung, jadi memakai **much**.',
+    },
+    {
+      id: 'singular-plural-q6',
+      type: 'multiple_choice',
+      prompt: 'There are three ___ in the room.',
+      options: [
+        { id: 'A', text: 'man' },
+        { id: 'B', text: 'mans' },
+        { id: 'C', text: 'men' },
+        { id: 'D', text: 'mens' },
+      ],
+      correctOptionId: 'C',
+      explanation: 'Jamak dari "man" adalah **men**.',
+    },
+    {
+      id: 'singular-plural-q7',
+      type: 'essay',
+      prompt: 'Tulis bentuk jamak dari kata: city',
+      acceptedAnswers: ['cities'],
+      sampleAnswer: 'cities',
+      explanation: 'Konsonan + y berubah menjadi **ies**: cities.',
+    },
+    {
+      id: 'singular-plural-q8',
+      type: 'essay',
+      prompt: 'Tulis bentuk jamak dari kata: knife',
+      acceptedAnswers: ['knives'],
+      sampleAnswer: 'knives',
+      explanation: '"knife" berubah menjadi **knives**.',
+    },
+    {
+      id: 'singular-plural-q9',
+      type: 'essay',
+      prompt: 'Tulis bentuk jamak dari kata: tooth',
+      acceptedAnswers: ['teeth'],
+      sampleAnswer: 'teeth',
+      explanation: '"tooth" adalah jamak tak beraturan: **teeth**.',
+    },
+    {
+      id: 'singular-plural-q10',
+      type: 'essay',
+      prompt: 'Isi bagian kosong dengan satu kata: How ___ books do you have?',
+      acceptedAnswers: ['many'],
+      sampleAnswer: 'How many books do you have?',
+      explanation:
+        '"books" adalah kata benda jamak yang bisa dihitung, jadi memakai **many**.',
+    },
+  ],
+  sources: [
+    'Basic English for Young Learners (Mujahidah dkk., IAIN Parepare, 2020), Bab II Nouns — acuan topik, ditulis ulang dan dikoreksi.',
+    'Cambridge Dictionary, English Grammar Today: Nouns: singular and plural; Nouns: countable and uncountable.',
+    'British Council LearnEnglish: Count nouns and uncount nouns.',
+  ],
+};

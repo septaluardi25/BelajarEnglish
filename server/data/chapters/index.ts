@@ -1,0 +1,76 @@
+import type {
+  ChapterNavigation,
+  ChapterSummary,
+  ServerChapter,
+} from '../../../shared/schemas.js';
+import { bab01AlphabetGreetings } from './bab-01-alphabet-greetings.js';
+import { bab02Numbers } from './bab-02-numbers.js';
+import { bab03Pronouns } from './bab-03-pronouns.js';
+import { bab04ToBe } from './bab-04-to-be.js';
+import { bab05Articles } from './bab-05-articles.js';
+import { bab06SingularPlural } from './bab-06-singular-plural.js';
+import { bab07Demonstratives } from './bab-07-demonstratives.js';
+import { bab08SimplePresent } from './bab-08-simple-present.js';
+import { bab09PresentContinuous } from './bab-09-present-continuous.js';
+import { bab10SimplePast } from './bab-10-simple-past.js';
+import { bab11SimpleFuture } from './bab-11-simple-future.js';
+
+export const ALL_CHAPTERS: readonly ServerChapter[] = [
+  bab01AlphabetGreetings,
+  bab02Numbers,
+  bab03Pronouns,
+  bab04ToBe,
+  bab05Articles,
+  bab06SingularPlural,
+  bab07Demonstratives,
+  bab08SimplePresent,
+  bab09PresentContinuous,
+  bab10SimplePast,
+  bab11SimpleFuture,
+];
+
+export const CHAPTER_BY_SLUG: ReadonlyMap<string, ServerChapter> = new Map(
+  ALL_CHAPTERS.map((chapter) => [chapter.slug, chapter])
+);
+
+const CHAPTER_INDEX_BY_SLUG: ReadonlyMap<string, number> = new Map(
+  ALL_CHAPTERS.map((chapter, index) => [chapter.slug, index])
+);
+
+export function getAllChapterSummaries(): ChapterSummary[] {
+  return ALL_CHAPTERS.map((chapter) => ({
+    id: chapter.id,
+    slug: chapter.slug,
+    order: chapter.order,
+    title: chapter.title,
+    titleEn: chapter.titleEn,
+    description: chapter.description,
+    estimatedMinutes: chapter.estimatedMinutes,
+    lessonCount: chapter.lessons.length,
+    lessonIds: chapter.lessons.map((lesson) => lesson.id),
+    questionCount: chapter.exercises.length,
+  }));
+}
+
+export function getServerChapterBySlug(slug: string): ServerChapter | undefined {
+  return CHAPTER_BY_SLUG.get(slug);
+}
+
+export function getChapterNavigation(slug: string): ChapterNavigation {
+  const index = CHAPTER_INDEX_BY_SLUG.get(slug);
+  if (index === undefined) {
+    return { previous: null, next: null };
+  }
+
+  const prev = index > 0 ? ALL_CHAPTERS[index - 1] : undefined;
+  const next = index < ALL_CHAPTERS.length - 1 ? ALL_CHAPTERS[index + 1] : undefined;
+
+  return {
+    previous: prev
+      ? { slug: prev.slug, order: prev.order, title: prev.title }
+      : null,
+    next: next
+      ? { slug: next.slug, order: next.order, title: next.title }
+      : null,
+  };
+}

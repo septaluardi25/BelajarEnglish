@@ -1,0 +1,209 @@
+import type { ServerChapter } from '../../../shared/schemas.js';
+
+export const bab07Demonstratives: ServerChapter = {
+  id: 'demonstratives',
+  slug: 'demonstratives',
+  order: 7,
+  title: 'Kata Tunjuk',
+  titleEn: 'This, That, These, Those',
+  estimatedMinutes: 15,
+  description:
+    'Menunjuk benda dekat atau jauh, tunggal atau jamak, dengan this, that, these, those.',
+  lessons: [
+    {
+      id: 'demonstratives-m1',
+      title: 'this, that, these, those',
+      blocks: [
+        {
+          type: 'paragraph',
+          text: 'Kata tunjuk dipilih berdasarkan dua hal: **jarak** (dekat atau jauh) dan **jumlah** (satu atau banyak).',
+        },
+        {
+          type: 'table',
+          caption: 'Empat kata tunjuk',
+          headers: ['Kata', 'Jarak', 'Jumlah', 'Contoh'],
+          rows: [
+            ['this', 'dekat (ini)', 'satu', 'This is my pen.'],
+            ['that', 'jauh (itu)', 'satu', 'That is a bird.'],
+            ['these', 'dekat (ini)', 'banyak', 'These are my pens.'],
+            ['those', 'jauh (itu)', 'banyak', 'Those are birds.'],
+          ],
+          audioColumns: [0, 3],
+        },
+        {
+          type: 'tip',
+          variant: 'warning',
+          text: 'Pasangan to be harus sesuai: **this/that + is**, **these/those + are**. Salah: "These is my pens."',
+        },
+        {
+          type: 'paragraph',
+          text: 'Kata tunjuk juga bisa diletakkan **langsung sebelum kata benda**. Kata bendanya harus sesuai jumlah.',
+        },
+        {
+          type: 'example',
+          en: 'This book is interesting.',
+          id: 'Buku ini menarik.',
+        },
+        {
+          type: 'example',
+          en: 'Those shoes are expensive.',
+          id: 'Sepatu-sepatu itu mahal.',
+        },
+      ],
+    },
+    {
+      id: 'demonstratives-m2',
+      title: 'Bertanya dan Memperkenalkan',
+      blocks: [
+        {
+          type: 'example',
+          en: "What is this? It's a pen.",
+          id: 'Apa ini? Ini sebuah pulpen.',
+          note: 'Saat menjawab, "this/that" diganti dengan "it".',
+        },
+        {
+          type: 'example',
+          en: "What are those? They're birds.",
+          id: 'Apa itu? Itu burung-burung.',
+          note: 'Saat menjawab, "these/those" diganti dengan "they".',
+        },
+        {
+          type: 'example',
+          en: 'This is my friend, Dina.',
+          id: 'Ini temanku, Dina.',
+          note: '"This is ..." dipakai untuk memperkenalkan orang yang ada di dekat kita.',
+        },
+        {
+          type: 'example',
+          en: 'Hello, this is Budi.',
+          id: 'Halo, ini Budi (yang berbicara).',
+          note: 'Di telepon, kita memperkenalkan diri dengan "This is ...".',
+        },
+      ],
+    },
+  ],
+  exercises: [
+    {
+      id: 'demonstratives-q1',
+      type: 'multiple_choice',
+      prompt: '(Kamu memegang sebuah buku.) ___ is my book.',
+      options: [
+        { id: 'A', text: 'This' },
+        { id: 'B', text: 'These' },
+        { id: 'C', text: 'Those' },
+        { id: 'D', text: 'They' },
+      ],
+      correctOptionId: 'A',
+      explanation: 'Satu benda yang dekat memakai **This**.',
+    },
+    {
+      id: 'demonstratives-q2',
+      type: 'multiple_choice',
+      prompt: '(Kamu menunjuk beberapa burung di pohon yang jauh.) ___ are birds.',
+      options: [
+        { id: 'A', text: 'This' },
+        { id: 'B', text: 'That' },
+        { id: 'C', text: 'Those' },
+        { id: 'D', text: 'These' },
+      ],
+      correctOptionId: 'C',
+      explanation: 'Banyak benda yang jauh memakai **Those**.',
+    },
+    {
+      id: 'demonstratives-q3',
+      type: 'multiple_choice',
+      prompt: 'These ___ my shoes.',
+      options: [
+        { id: 'A', text: 'is' },
+        { id: 'B', text: 'am' },
+        { id: 'C', text: 'be' },
+        { id: 'D', text: 'are' },
+      ],
+      correctOptionId: 'D',
+      explanation: '"These" (jamak) berpasangan dengan **are**.',
+    },
+    {
+      id: 'demonstratives-q4',
+      type: 'multiple_choice',
+      prompt: 'Look at ___ car over there!',
+      options: [
+        { id: 'A', text: 'these' },
+        { id: 'B', text: 'that' },
+        { id: 'C', text: 'those' },
+        { id: 'D', text: 'this' },
+      ],
+      correctOptionId: 'B',
+      explanation:
+        '"car" tunggal dan "over there" berarti jauh, jadi memakai **that**.',
+    },
+    {
+      id: 'demonstratives-q5',
+      type: 'multiple_choice',
+      prompt: 'A: What is this? B: ...',
+      options: [
+        { id: 'A', text: 'This is pens.' },
+        { id: 'B', text: 'These is a pen.' },
+        { id: 'C', text: "It's a pen." },
+        { id: 'D', text: "They're a pen." },
+      ],
+      correctOptionId: 'C',
+      explanation:
+        'Jawaban untuk "What is this?" memakai "it": **It\'s a pen.**',
+    },
+    {
+      id: 'demonstratives-q6',
+      type: 'multiple_choice',
+      prompt:
+        '(Dina berdiri di sampingmu. Kamu memperkenalkannya kepada guru.) ___ is my friend, Dina.',
+      options: [
+        { id: 'A', text: 'These' },
+        { id: 'B', text: 'This' },
+        { id: 'C', text: 'Those' },
+        { id: 'D', text: 'They' },
+      ],
+      correctOptionId: 'B',
+      explanation:
+        'Memperkenalkan satu orang yang ada di dekat kita memakai **This is ...**.',
+    },
+    {
+      id: 'demonstratives-q7',
+      type: 'essay',
+      prompt: 'Ubah ke bentuk jamak (tulis kalimat lengkap): This is a pencil.',
+      acceptedAnswers: ['these are pencils'],
+      sampleAnswer: 'These are pencils.',
+      explanation:
+        'this → **these**, is → **are**, a pencil → **pencils** (a dihapus).',
+    },
+    {
+      id: 'demonstratives-q8',
+      type: 'essay',
+      prompt: 'Ubah ke bentuk jamak (tulis kalimat lengkap): That is a cat.',
+      acceptedAnswers: ['those are cats'],
+      sampleAnswer: 'Those are cats.',
+      explanation: 'that → **those**, is → **are**, a cat → **cats**.',
+    },
+    {
+      id: 'demonstratives-q9',
+      type: 'essay',
+      prompt: 'Ubah ke bentuk tunggal (tulis kalimat lengkap): These are apples.',
+      acceptedAnswers: ['this is an apple'],
+      sampleAnswer: 'This is an apple.',
+      explanation:
+        'these → **this**, are → **is**, apples → **an apple** (apple diawali bunyi vokal, jadi memakai an).',
+    },
+    {
+      id: 'demonstratives-q10',
+      type: 'essay',
+      prompt:
+        'Isi bagian kosong dengan satu kata (benda jauh, jumlahnya banyak): ___ houses are big.',
+      acceptedAnswers: ['those'],
+      sampleAnswer: 'Those houses are big.',
+      explanation: 'Banyak benda yang jauh memakai **those**.',
+    },
+  ],
+  sources: [
+    'Basic English for Young Learners (Mujahidah dkk., IAIN Parepare, 2020), Bab III Pronouns (Demonstrative Pronoun) — acuan topik, ditulis ulang dan dikoreksi.',
+    'Cambridge Dictionary, English Grammar Today: This, that, these, those.',
+    'British Council LearnEnglish: Demonstratives.',
+  ],
+};
