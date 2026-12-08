@@ -1,27 +1,27 @@
 ---
-name: "Polkadot — All-Pink Pastel & Rose with Crisp White Design System"
-description: "Design tokens, layout rules, component specs, and linked Google Stitch screen references for Polkadot (formerly DasarEnglish, Project ID: 10679428808495692988)."
+name: "Learn English — Soft Pastel Blue & Crisp White Design System"
+description: "Design tokens, layout rules, component specs, and linked Google Stitch layout structure for Learn English (formerly Polkadot / DasarEnglish, re-themed to Soft Blue)."
 platform: "responsive-web"
-theme: "all-pink-pastel-and-rose-with-crisp-white"
+theme: "soft-pastel-blue-with-crisp-white"
 stitchProjectId: "10679428808495692988"
 stitchProjectUrl: "https://stitch.google.com/projects/10679428808495692988"
 stitchDesignSystemNode: "node_7532509022675231269"
 colors:
-  primary: "#DB2777"
-  primaryHover: "#BE185D"
-  primaryDeep: "#9D174D"
-  roseDeep: "#831843"
-  roseDeepest: "#500724"
-  pinkAccent: "#F472B6"
-  pastelAnchor: "#FBCFE8"
-  subtlePink: "#FCE7F3"
-  blushTint: "#FDF2F8"
-  background: "#FFF5F8"
+  primary: "#2563EB"
+  primaryHover: "#1D4ED8"
+  primaryDeep: "#1E40AF"
+  navyDeep: "#1E3A5F"
+  navyDeepest: "#0F294A"
+  blueAccent: "#60A5FA"
+  pastelAnchor: "#BFDBFE"
+  subtleBlue: "#DBEAFE"
+  iceTint: "#EFF6FF"
+  background: "#F5F9FF"
   surface: "#FFFFFF"
-  border: "#FBCFE8"
-  textPrimary: "#500724"
-  textSecondary: "#831843"
-  textMuted: "#9D174D"
+  border: "#BFDBFE"
+  textPrimary: "#0F294A"
+  textSecondary: "#1E3A5F"
+  textMuted: "#3B5B84"
   textOnPrimary: "#FFFFFF"
   success: "#047857"
   successSoft: "#ECFDF5"
@@ -74,10 +74,10 @@ borderRadius:
 
 # 1. Overview & Theme
 
-**Polkadot** *(sebelumnya DasarEnglish)* is a modern, high-contrast, distraction-free web application for Indonesian teenagers and adult beginners learning English from scratch (30 structured chapters from CEFR A0 to B1 Bridge with interactive pronunciation audio, Verb 1–2–3 dictionary, and multiple-choice quizzes).
+**Learn English** *(sebelumnya Polkadot / DasarEnglish)* is a modern, high-contrast, distraction-free web application for Indonesian teenagers and adult beginners learning English from scratch (30 structured chapters from CEFR A0 to B1 Bridge with interactive pronunciation audio, Verb 1–2–3 dictionary, and multiple-choice quizzes).
 
-- **Aesthetic Direction:** Modern editorial EdTech — **Soft Pastel Pink (`#FBCFE8`)** structural anchors (navbar, hero & formula cards), **Vibrant Pink (`#DB2777`)** CTAs, crisp **Pure White (`#FFFFFF`)** reading cards on a **Soft Blush (`#FFF5F8`)** canvas, and **Deep Rose-Pink (`#500724` / `#831843`)** typography for sharp legibility with **zero black**.
-- **Personality:** Chic, modern, confident, crisp, and approachable — never childish, neon-heavy, or visually noisy.
+- **Aesthetic Direction:** Modern editorial EdTech — **Soft Pastel Blue (`#BFDBFE`)** structural anchors (navbar, hero gradient & pastel secondary buttons), **Vibrant Cobalt Blue (`#2563EB`)** CTAs, crisp **Pure White (`#FFFFFF`)** reading cards on a **Soft Ice Blue (`#F5F9FF`)** canvas, and **Deep Navy-Slate (`#0F294A` / `#1E3A5F`)** typography for sharp legibility with **zero black**.
+- **Personality:** Calm, trustworthy, crisp, modern, and welcoming — high clarity for focused study.
 - **Target Surfaces:** Responsive Web only — **Desktop (`1280px–1440px`)**, **Tablet (`768px`)**, and **Mobile (`375px–390px`)**. No native mobile OS chrome.
 - **Language Context:** UI labels and grammar explanations are in **Bahasa Indonesia**; English sentences, vocabulary, formulas, and audio playback examples are in **American English (`en-US`)**.
 
@@ -85,28 +85,28 @@ borderRadius:
 
 # 2. Colors & Roles
 
-Seluruh token warna berikut disinkronkan 1-ke-1 dengan Stitch Design System `node_7532509022675231269`:
+Seluruh token warna berikut mengadopsi tata letak Stitch Design System `node_7532509022675231269` yang diperbarui ke palet **Biru Soft (Soft Pastel Blue & Crisp White)**:
 
 ```yaml
 colors:
   brand:
-    rose-950:  "#500724"     # Deepest rose-pink ink (primary heading & body text)
-    rose-900:  "#831843"     # Deep rose-pink structural accent & secondary text
-    pink-800:  "#9D174D"     # Rich rose-pink captions, metadata & formula text
-    pink-700:  "#BE185D"     # Pink hover, secondary rose CTA, accessible small text
-    pink-600:  "#DB2777"     # Primary interactive pink: main CTA, progress bar, active audio, links, focus ring
-    pink-400:  "#F472B6"     # Luminous soft pink borders & decorative accents
-    pink-200:  "#FBCFE8"     # Soft pastel pink anchor: navbar, hero banner, formula block, secondary button, borders
-    pink-100:  "#FCE7F3"     # Soft pink subtle surface: table header, inactive badges, progress track, muted pills
-    pink-50:   "#FDF2F8"     # Blush tint: info tip, selected answer, idle audio button, chapter badge
+    navy-950:  "#0F294A"     # Deepest navy ink (primary heading & body text)
+    navy-900:  "#1E3A5F"     # Deep slate-blue structural accent & secondary text
+    blue-800:  "#1E40AF"     # Rich cobalt captions, metadata, table headers & formula text
+    blue-700:  "#1D4ED8"     # Hover state & accessible small text
+    blue-600:  "#2563EB"     # Primary interactive blue: main CTA, progress bar, active audio, links, focus ring
+    blue-400:  "#60A5FA"     # Soft sky-blue borders & decorative accents
+    blue-200:  "#BFDBFE"     # Soft pastel blue anchor: navbar, hero banner, pastel secondary button, borders
+    blue-100:  "#DBEAFE"     # Soft blue subtle surface: table header, inactive badges, progress track
+    blue-50:   "#EFF6FF"     # Ice-blue tint: info tip, selected answer, idle audio button, chapter badge
   neutral:
-    canvas:    "#FFF5F8"     # Soft blush page background
+    canvas:    "#F5F9FF"     # Soft ice-blue page background
     surface:   "#FFFFFF"     # Pure white cards, inputs, modals, mobile bottom nav
-    subtle:    "#FCE7F3"     # Inactive badges, progress track, muted pills
-    border:    "#FBCFE8"     # 1px crisp rose-tinted card borders and dividers
-    ink-900:   "#500724"     # Primary deep rose-pink text on white & pastel-pink surfaces
-    ink-600:   "#831843"     # Secondary rose-pink text / Indonesian translations
-    ink-500:   "#9D174D"     # Captions, metadata, placeholders
+    subtle:    "#DBEAFE"     # Inactive badges, progress track, muted pills
+    border:    "#BFDBFE"     # 1px crisp soft-blue card borders and dividers
+    ink-900:   "#0F294A"     # Primary deep navy text on white & pastel-blue surfaces
+    ink-600:   "#1E3A5F"     # Secondary slate-blue text / Indonesian translations
+    ink-500:   "#3B5B84"     # Captions, metadata, placeholders
   semantic:
     success-text:   "#047857"
     success-bg:     "#ECFDF5"
@@ -120,9 +120,9 @@ colors:
 ```
 
 ### Contrast & Pairing Rules (WCAG AA/AAA)
-- On `#FFFFFF` / `#FFF5F8` / `#FBCFE8`: use `#500724` (`ink-900`, contrast `> 12:1` on white) for primary headings & body, `#831843` (`ink-600`, contrast `> 8:1`) for secondary text/translations, and `#9D174D` (`ink-500`) for metadata.
-- On `#DB2777` (primary pink buttons/badges): always use pure `#FFFFFF` text (contrast `5.1:1`). **Never** place light pink (`#F472B6` / `#FBCFE8`) text on white or blush backgrounds.
-- **Distinguishing Brand Pink from Error Red:** Never rely on color alone for quiz wrong states or validation errors. Always pair `#B91C1C` / `#FEF2F2` with a clear `cancel` or `error` Material icon and explicit label (`"Salah"` / `"Wajib diisi"`), so users immediately tell semantic error red apart from brand pink (`#DB2777`).
+- On `#FFFFFF` / `#F5F9FF` / `#BFDBFE`: use `#0F294A` (`ink-900`, contrast `> 12:1` on white) for primary headings & body, `#1E3A5F` (`ink-600`, contrast `> 9:1`) for secondary text/translations, and `#3B5B84` (`ink-500`) for metadata.
+- On `#2563EB` (primary blue buttons/badges): always use pure `#FFFFFF` text (contrast `5.17:1`). **Never** place light blue (`#60A5FA` / `#BFDBFE`) text on white or ice-blue backgrounds.
+- **Semantic Clarity:** Always pair `#B91C1C` / `#FEF2F2` with a clear `cancel` or `error` Material icon and explicit label (`"Salah"` / `"Wajib diisi"`).
 
 ---
 
@@ -154,20 +154,20 @@ colors:
 - **Max Content Width:** `1152px` (`max-w-6xl`) centered with horizontal padding `16px` mobile (`px-4`), `24px` tablet (`sm:px-6`), `32px` desktop (`lg:px-8`).
 - **Reading Column Width:** Maximum `768px` (`max-w-3xl`) for lesson reading and quiz screens.
 - **Global Shell:**
-  - **Desktop (`≥ 768px`):** Sticky **Soft Pastel Pink (`#FBCFE8`)** / **Crisp White (`#FFFFFF`)** top navbar (`height: 64px`, `border-b border-[#FBCFE8]`) with `DasarEnglish` brand logo (`#500724` + `#DB2777` accent), nav links (`Beranda`, `Daftar Bab`), and audio speed toggle pill (`1.0x` / `0.75x`).
-  - **Mobile (`< 768px`):** Compact sticky top bar (`height: 56px`) + fixed **Pure White (`#FFFFFF`) Bottom Navigation Bar** (`height: 64px`, top border `#FBCFE8`, active tab `#DB2777`, inactive `#9D174D`) with 3 tabs (`Beranda`, `Bab`, `Lanjut`), plus `pb-20` on `<main>`.
+  - **Desktop (`≥ 768px`):** Sticky **Soft Pastel Blue (`#BFDBFE`)** / **Crisp White** top navbar (`height: 64px`, `border-b border-[#BFDBFE]`) with `Learn English` brand logo (`#0F294A` + `#2563EB` accent), nav links (`Beranda`, `Daftar Bab`, `Kamus Verb`), and audio speed toggle pill (`1.0x` / `0.75x`).
+  - **Mobile (`< 768px`):** Compact sticky top bar (`height: 56px`) + fixed **Pure White (`#FFFFFF`) Bottom Navigation Bar** (`height: 64px`, top border `#BFDBFE`, active tab `#2563EB`, inactive `#3B5B84`) with 4 tabs (`Beranda`, `Bab`, `Verb`, `Lanjut`), plus `pb-20` on `<main>`.
 - **Chapters Grid (`/bab`):** Mobile 1 col (`gap-4`), Tablet 2 cols (`gap-5`), Desktop 3 cols (`gap-6`).
 - **Lesson Reader (`/bab/:slug`):** Desktop (`≥ 1024px`) 2 columns (sticky left sidebar `280px` + `max-w-3xl` reading column); Mobile horizontal scrollable sub-lesson pills at top.
-- **Tables:** Always wrapped in `overflow-x-auto` rounded container (`border #FBCFE8`).
+- **Tables:** Always wrapped in `overflow-x-auto` rounded container (`border #BFDBFE`).
 
 ---
 
 # 5. Elevation, Shapes & Motion
 
-- **Level 0 (Flat):** Canvas `#FFF5F8`, embedded blush panels (`#FDF2F8` / `#FCE7F3`).
-- **Level 1 (Card):** `#FFFFFF` surface + `1px solid #FBCFE8` + `0 2px 6px rgba(219, 39, 119, 0.05)`.
-- **Level 2 (Hover / Hero Floating Card):** `#FFFFFF` surface + `1px solid #F472B6` + `0 10px 24px -6px rgba(219, 39, 119, 0.14)`.
-- **Level 3 (Sticky Header / Bottom Bar / Toast):** `0 4px 16px rgba(131, 24, 67, 0.10)`.
+- **Level 0 (Flat):** Canvas `#F5F9FF`, embedded ice-blue panels (`#EFF6FF` / `#DBEAFE`).
+- **Level 1 (Card):** `#FFFFFF` surface + `1px solid #BFDBFE` + `0 2px 6px rgba(37, 99, 235, 0.05)`.
+- **Level 2 (Hover / Hero Floating Card):** `#FFFFFF` surface + `1px solid #60A5FA` + `0 10px 24px -6px rgba(37, 99, 235, 0.14)`.
+- **Level 3 (Sticky Header / Bottom Bar / Toast):** `0 4px 16px rgba(30, 58, 95, 0.10)`.
 - **Corners:** `rounded-xl` (`12px`) for buttons/inputs, `rounded-2xl` (`16px`) for cards/formula blocks, `rounded-3xl` (`24px`) for hero panels, `rounded-full` for pills/badges/audio buttons.
 - **Motion:** State change `150ms ease-out`, surface enter `250ms cubic-bezier(0.2, 0, 0, 1)`.
 
@@ -175,55 +175,55 @@ colors:
 
 # 6. Component Guidelines
 
-- **Primary Button:** `#DB2777` bg, `#FFFFFF` text, hover `#BE185D`, `min-h-[44px]`, `rounded-xl`.
-- **Pastel Secondary Button:** `#FBCFE8` or `#FDF2F8` bg, `#500724` / `#831843` text, border `#F472B6` / `#FBCFE8`, hover `#FCE7F3`.
-- **White Outline Button:** `#FFFFFF` bg, `#831843` text, border `1.5px solid #FBCFE8`, hover `#FDF2F8` + border `#DB2777`.
-- **AudioButton:** Idle `#FDF2F8` bg + `#DB2777` `volume_up` (`border #FBCFE8`); Active playing `#DB2777` bg + `#FFFFFF` `stop_circle` (`ring-4 ring-[#FCE7F3]`); Unsupported `#FCE7F3` bg + `#9D174D` opacity-50 `volume_off`.
-- **ExampleBlock:** `#FFFFFF` card (`border #FBCFE8`, left bar `4px solid #DB2777`), `AudioButton`, `#500724` bold EN, `#831843` ID, `#9D174D` italic note.
-- **FormulaBlock:** Soft pastel pink `#FBCFE8` / `#FDF2F8` card (`border #F472B6`), `#DB2777` pill label (white text), `#FFFFFF` monospace pattern box (`#500724` / `#9D174D` text, `border #FBCFE8`), pure-white example rows with `AudioButton`.
-- **TableBlock:** `#FFFFFF` card, `#FCE7F3` header (`#500724` bold text), hover `#FFF5F8`, inline compact pink `AudioButton` on `audioColumns`.
-- **TipBlock:** `info` (`#FDF2F8` bg, `#FBCFE8` border, `#DB2777` icon, `#500724` text); `warning` (`#FFFBEB` bg, `#FDE68A` border, `#B45309` icon, `#78350F` text).
-- **Quiz Options & Inputs:** MC selected `border-2 #DB2777` + `#FDF2F8`; graded correct emerald + `check_circle` + `"Benar"`; graded wrong red + `cancel` + `"Salah"`; essay input `#FFFFFF`, `h-12`, `text-base` (`16px`), `border #FBCFE8`, focus `#DB2777`.
+- **Primary Button:** `#2563EB` bg, `#FFFFFF` text, hover `#1D4ED8`, `min-h-[44px]`, `rounded-xl`.
+- **Pastel Secondary Button:** `#BFDBFE` or `#EFF6FF` bg, `#0F294A` / `#1E3A5F` text, border `#60A5FA` / `#BFDBFE`, hover `#DBEAFE`.
+- **White Outline Button:** `#FFFFFF` bg, `#1E3A5F` text, border `1.5px solid #BFDBFE`, hover `#EFF6FF` + border `#2563EB`.
+- **AudioButton:** Idle `#EFF6FF` bg + `#2563EB` `volume_up` (`border #BFDBFE`); Active playing `#2563EB` bg + `#FFFFFF` `stop_circle` (`ring-4 ring-[#DBEAFE]`); Unsupported `#DBEAFE` bg + `#1E40AF` opacity-50 `volume_off`.
+- **ExampleBlock:** `#FFFFFF` card (`border #BFDBFE`, left bar `4px solid #2563EB`), `AudioButton`, `#0F294A` bold EN, `#1E3A5F` ID, `#3B5B84` italic note.
+- **FormulaBlock:** Soft pastel blue `#EFF6FF` card (`border #BFDBFE`), `#2563EB` pill label (white text), `#FFFFFF` monospace pattern box (`#1E40AF` text, `border #BFDBFE`), pure-white example rows with `AudioButton`.
+- **TableBlock:** `#FFFFFF` card, `#DBEAFE` header (`#1E40AF` bold text), hover `#F5F9FF`, inline compact blue `AudioButton` on `audioColumns`.
+- **TipBlock:** `info` (`#EFF6FF` bg, `#BFDBFE` border, `#2563EB` icon, `#0F294A` text); `warning` (`#FFFBEB` bg, `#FDE68A` border, `#92400E` icon/text).
+- **Quiz Options & Inputs:** MC selected `border-2 #2563EB` + `#EFF6FF`; graded correct emerald + `check_circle` + `"Benar"`; graded wrong red + `cancel` + `"Salah"`.
 
 ---
 
 # 7. Do's and Don'ts
 
 - **Do:** Ikuti layout dan proporsi visual dari 10 screen resmi di Stitch Project `10679428808495692988`.
-- **Do:** Gunakan `#500724` / `#831843` untuk teks (bukan hitam `#000000` / `#111114`) agar harmonis dengan tema All-Pink & White.
-- **Do:** Selalu pasangkan warna merah error (`#B91C1C`) dengan ikon `cancel`/`error` dan label teks agar jelas berbeda dari pink brand (`#DB2777`).
+- **Do:** Gunakan `#0F294A` / `#1E3A5F` untuk teks (bukan hitam `#000000` / `#111114`) agar harmonis dengan tema **Biru Soft & Putih**.
+- **Do:** Selalu pasangkan warna merah error (`#B91C1C`) dengan ikon `cancel`/`error` dan label teks.
 - **Don't:** Jangan gunakan latar belakang hitam/gelap di halaman mana pun.
-- **Don't:** Jangan implementasikan 2 screen `Katalog Produk` yang ada di canvas Stitch (di luar scope DasarEnglish V1).
+- **Don't:** Jangan implementasikan 2 screen `Katalog Produk` yang ada di canvas Stitch (di luar scope Learn English).
 
 ---
 
 # 8. Tailwind CSS v4 Token Mapping (`src/index.css`)
 
-Salin persis blok ini ke `src/index.css` pada `Step 02`:
+Salin persis blok ini ke `src/index.css`:
 
 ```css
 @import "tailwindcss";
 
 @theme {
-  /* Brand Colors: All-Pink Pastel & Rose (Synced with Stitch node_7532509022675231269) */
-  --color-rose-950: #500724;
-  --color-rose-900: #831843;
-  --color-pink-800: #9D174D;
-  --color-pink-700: #BE185D;
-  --color-pink-600: #DB2777;
-  --color-pink-400: #F472B6;
-  --color-pink-200: #FBCFE8;
-  --color-pink-100: #FCE7F3;
-  --color-pink-50: #FDF2F8;
+  /* Brand Colors: Soft Pastel Blue & Crisp White */
+  --color-navy-950: #0F294A;
+  --color-navy-900: #1E3A5F;
+  --color-blue-800: #1E40AF;
+  --color-blue-700: #1D4ED8;
+  --color-blue-600: #2563EB;
+  --color-blue-400: #60A5FA;
+  --color-blue-200: #BFDBFE;
+  --color-blue-100: #DBEAFE;
+  --color-blue-50: #EFF6FF;
 
-  /* Light Surfaces & Deep Rose Ink */
-  --color-canvas: #FFF5F8;
+  /* Light Surfaces & Deep Navy-Blue Ink */
+  --color-canvas: #F5F9FF;
   --color-surface: #FFFFFF;
-  --color-surface-subtle: #FCE7F3;
-  --color-border: #FBCFE8;
-  --color-ink-900: #500724;
-  --color-ink-600: #831843;
-  --color-ink-500: #9D174D;
+  --color-surface-subtle: #DBEAFE;
+  --color-border: #BFDBFE;
+  --color-ink-900: #0F294A;
+  --color-ink-600: #1E3A5F;
+  --color-ink-500: #3B5B84;
 
   /* Semantic Colors */
   --color-success: #047857;

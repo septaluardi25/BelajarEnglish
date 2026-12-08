@@ -115,12 +115,12 @@ export function VerbDictionaryPage() {
 
   return (
     <div className="overflow-x-clip">
-      {/* Pastel Pink Header */}
-      <section className="bg-gradient-to-b from-pink-200 via-pink-100/70 to-canvas py-8 lg:py-12">
+      {/* Soft Pastel Blue Header */}
+      <section className="bg-gradient-to-b from-blue-200 via-blue-100/70 to-canvas py-8 lg:py-12">
         <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-2">
-            <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-pink-400/50 bg-surface/90 px-3.5 py-1 text-xs font-semibold text-pink-700">
-              <Icon name="translate" className="text-[15px] text-pink-600" />
+            <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-blue-400/50 bg-surface/90 px-3.5 py-1 text-xs font-semibold text-blue-700">
+              <Icon name="translate" className="text-[15px] text-blue-600" />
               Referensi Cepat Kata Kerja
             </span>
             <h1 className="text-[26px] leading-tight font-extrabold text-ink-900 text-balance lg:text-[34px]">
@@ -134,8 +134,8 @@ export function VerbDictionaryPage() {
           </div>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <div className="rounded-2xl border border-border bg-surface p-4 shadow-[0_2px_6px_rgba(219,39,119,0.05)]">
-              <p className="text-xs font-bold uppercase tracking-wider text-pink-600">
+            <div className="rounded-2xl border border-border bg-surface p-4 shadow-[0_2px_6px_rgba(37,99,235,0.05)]">
+              <p className="text-xs font-bold uppercase tracking-wider text-blue-600">
                 Verb 1 (Base)
               </p>
               <p className="mt-1 text-sm text-ink-600">
@@ -146,8 +146,8 @@ export function VerbDictionaryPage() {
                 .
               </p>
             </div>
-            <div className="rounded-2xl border border-border bg-surface p-4 shadow-[0_2px_6px_rgba(219,39,119,0.05)]">
-              <p className="text-xs font-bold uppercase tracking-wider text-pink-600">
+            <div className="rounded-2xl border border-border bg-surface p-4 shadow-[0_2px_6px_rgba(37,99,235,0.05)]">
+              <p className="text-xs font-bold uppercase tracking-wider text-blue-600">
                 Verb 2 (Simple Past)
               </p>
               <p className="mt-1 text-sm text-ink-600">
@@ -158,8 +158,8 @@ export function VerbDictionaryPage() {
                 .
               </p>
             </div>
-            <div className="rounded-2xl border border-border bg-surface p-4 shadow-[0_2px_6px_rgba(219,39,119,0.05)]">
-              <p className="text-xs font-bold uppercase tracking-wider text-pink-600">
+            <div className="rounded-2xl border border-border bg-surface p-4 shadow-[0_2px_6px_rgba(37,99,235,0.05)]">
+              <p className="text-xs font-bold uppercase tracking-wider text-blue-600">
                 Verb 3 (Past Participle)
               </p>
               <p className="mt-1 text-sm text-ink-600">
@@ -177,7 +177,7 @@ export function VerbDictionaryPage() {
       {/* Search, Filters & Verb List */}
       <section className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
         {/* Search Input & Main Type Filters */}
-        <div className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-4 shadow-[0_2px_6px_rgba(219,39,119,0.05)] sm:p-5">
+        <div className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-4 shadow-[0_2px_6px_rgba(37,99,235,0.05)] sm:p-5">
           <div className="relative">
             <Icon
               name="search"
@@ -190,14 +190,14 @@ export function VerbDictionaryPage() {
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Cari verb (mis. go, went, makan, belajar)..."
               aria-label="Cari kata kerja bahasa Inggris atau arti bahasa Indonesia"
-              className="h-12 w-full rounded-xl border border-border bg-canvas/50 pr-11 pl-11 text-base text-ink-900 placeholder:text-ink-500/70 transition-colors focus:border-pink-600 focus:bg-surface focus:ring-2 focus:ring-pink-200 focus:outline-none"
+              className="h-12 w-full rounded-xl border border-border bg-canvas/50 pr-11 pl-11 text-base text-ink-900 placeholder:text-ink-500/70 transition-colors focus:border-blue-600 focus:bg-surface focus:ring-2 focus:ring-blue-200 focus:outline-none"
             />
             {search ? (
               <button
                 type="button"
                 onClick={() => setSearch('')}
                 aria-label="Hapus pencarian"
-                className="absolute top-1/2 right-2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-ink-500 transition-colors hover:bg-pink-50 hover:text-ink-900"
+                className="absolute top-1/2 right-2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-ink-500 transition-colors hover:bg-blue-50 hover:text-ink-900"
               >
                 <Icon name="close" className="text-[20px]" />
               </button>
@@ -228,10 +228,10 @@ export function VerbDictionaryPage() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => handleTypeChange(option.id)}
-                    className={`inline-flex min-h-[44px] items-center rounded-full px-4 py-2 text-sm font-semibold tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600 ${
+                    className={`inline-flex min-h-[44px] items-center rounded-full px-4 py-2 text-sm font-semibold tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${
                       active
-                        ? 'border border-pink-600 bg-pink-600 text-white'
-                        : 'border border-border bg-surface text-ink-600 hover:border-pink-400 hover:bg-pink-50 hover:text-ink-900'
+                        ? 'border border-blue-600 bg-blue-600 text-white'
+                        : 'border border-border bg-surface text-ink-600 hover:border-blue-400 hover:bg-blue-50 hover:text-ink-900'
                     }`}
                   >
                     {option.label}
@@ -269,10 +269,10 @@ export function VerbDictionaryPage() {
                     type="button"
                     aria-pressed={active}
                     onClick={() => handlePatternChange(pat.id)}
-                    className={`inline-flex min-h-[36px] items-center rounded-full px-3 py-1 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600 ${
+                    className={`inline-flex min-h-[36px] items-center rounded-full px-3 py-1 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${
                       active
-                        ? 'border border-pink-600 bg-pink-100 text-pink-800'
-                        : 'border border-border bg-canvas text-ink-600 hover:border-pink-400 hover:bg-pink-50'
+                        ? 'border border-blue-600 bg-blue-100 text-blue-800'
+                        : 'border border-border bg-canvas text-ink-600 hover:border-blue-400 hover:bg-blue-50'
                     }`}
                   >
                     {pat.label}
@@ -286,7 +286,7 @@ export function VerbDictionaryPage() {
         {/* Empty State */}
         {filteredVerbs.length === 0 ? (
           <div className="rounded-2xl border border-border bg-surface p-8 text-center shadow-xs sm:p-12">
-            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-pink-200 bg-pink-50 text-pink-600">
+            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-blue-200 bg-blue-50 text-blue-600">
               <Icon name="search_off" className="text-[28px]" />
             </div>
             <h2 className="mb-2 text-lg font-bold text-ink-900">
@@ -299,7 +299,7 @@ export function VerbDictionaryPage() {
             <button
               type="button"
               onClick={resetFilters}
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-pink-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-pink-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
             >
               Reset Pencarian
             </button>
@@ -310,14 +310,14 @@ export function VerbDictionaryPage() {
             {visibleVerbs.map((verb) => (
               <article
                 key={verb.id}
-                className="flex flex-col gap-3 rounded-2xl border border-border bg-surface p-4 shadow-[0_2px_6px_rgba(219,39,119,0.05)]"
+                className="flex flex-col gap-3 rounded-2xl border border-border bg-surface p-4 shadow-[0_2px_6px_rgba(37,99,235,0.05)]"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0 flex-1">
                     <span
                       className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
                         verb.type === 'irregular'
-                          ? 'border border-pink-200 bg-pink-50 text-pink-700'
+                          ? 'border border-blue-200 bg-blue-50 text-blue-700'
                           : 'border border-success-border bg-success-soft text-success'
                       }`}
                     >
@@ -336,8 +336,8 @@ export function VerbDictionaryPage() {
                 </div>
 
                 <div className="grid grid-cols-3 gap-2">
-                  <div className="flex flex-col items-start gap-1.5 rounded-xl border border-pink-100 bg-canvas p-2.5">
-                    <span className="text-[11px] font-bold text-pink-600">
+                  <div className="flex flex-col items-start gap-1.5 rounded-xl border border-blue-100 bg-canvas p-2.5">
+                    <span className="text-[11px] font-bold text-blue-600">
                       V1
                     </span>
                     <span className="break-words text-sm font-bold text-ink-900">
@@ -350,8 +350,8 @@ export function VerbDictionaryPage() {
                       size="compact"
                     />
                   </div>
-                  <div className="flex flex-col items-start gap-1.5 rounded-xl border border-pink-100 bg-canvas p-2.5">
-                    <span className="text-[11px] font-bold text-pink-600">
+                  <div className="flex flex-col items-start gap-1.5 rounded-xl border border-blue-100 bg-canvas p-2.5">
+                    <span className="text-[11px] font-bold text-blue-600">
                       V2
                     </span>
                     <span className="break-words text-sm font-bold text-ink-900">
@@ -364,8 +364,8 @@ export function VerbDictionaryPage() {
                       size="compact"
                     />
                   </div>
-                  <div className="flex flex-col items-start gap-1.5 rounded-xl border border-pink-100 bg-canvas p-2.5">
-                    <span className="text-[11px] font-bold text-pink-600">
+                  <div className="flex flex-col items-start gap-1.5 rounded-xl border border-blue-100 bg-canvas p-2.5">
+                    <span className="text-[11px] font-bold text-blue-600">
                       V3
                     </span>
                     <span className="break-words text-sm font-bold text-ink-900">
@@ -401,10 +401,10 @@ export function VerbDictionaryPage() {
           </div>
         ) : (
           /* Desktop & Tablet Table Layout (>= 768px) — Mounts only on desktop */
-          <div className="overflow-x-auto rounded-2xl border border-border bg-surface shadow-[0_2px_6px_rgba(219,39,119,0.05)]">
+          <div className="overflow-x-auto rounded-2xl border border-border bg-surface shadow-[0_2px_6px_rgba(37,99,235,0.05)]">
             <table className="w-full border-collapse text-left">
               <thead>
-                <tr className="border-b border-border bg-pink-100 text-pink-800">
+                <tr className="border-b border-border bg-blue-100 text-blue-800">
                   <th
                     scope="col"
                     className="px-4 py-3 text-sm font-semibold whitespace-nowrap"
@@ -504,7 +504,7 @@ export function VerbDictionaryPage() {
                       <span
                         className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold ${
                           verb.type === 'irregular'
-                            ? 'border border-pink-200 bg-pink-50 text-pink-700'
+                            ? 'border border-blue-200 bg-blue-50 text-blue-700'
                             : 'border border-success-border bg-success-soft text-success'
                         }`}
                       >
@@ -523,7 +523,7 @@ export function VerbDictionaryPage() {
             <button
               type="button"
               onClick={() => setVisibleLimit((prev) => prev + PAGE_SIZE)}
-              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-pink-600 px-5 py-2.5 text-sm font-semibold text-white shadow-[0_4px_12px_rgba(219,39,119,0.2)] transition-colors hover:bg-pink-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600 sm:w-auto"
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-[0_4px_12px_rgba(37,99,235,0.2)] transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:w-auto"
             >
               <Icon name="expand_more" className="text-[18px]" />
               <span>
@@ -534,7 +534,7 @@ export function VerbDictionaryPage() {
             <button
               type="button"
               onClick={() => setVisibleLimit(filteredVerbs.length)}
-              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-border bg-surface px-5 py-2.5 text-sm font-semibold text-ink-900 transition-colors hover:border-pink-400 hover:bg-pink-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600 sm:w-auto"
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-border bg-surface px-5 py-2.5 text-sm font-semibold text-ink-900 transition-colors hover:border-blue-400 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:w-auto"
             >
               <span>Tampilkan Semua ({filteredVerbs.length})</span>
             </button>

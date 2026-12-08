@@ -23,7 +23,7 @@ export function QuizResultSummary({
   return (
     <section
       aria-live="polite"
-      className="flex flex-col justify-between gap-5 rounded-2xl border-2 border-pink-200 bg-surface p-5 shadow-[0_8px_20px_-6px_rgba(219,39,119,0.14)] sm:p-6"
+      className="flex flex-col justify-between gap-5 rounded-2xl border-2 border-blue-200 bg-surface p-5 shadow-[0_8px_20px_-6px_rgba(37,99,235,0.14)] sm:p-6"
     >
       <div className="flex flex-col gap-2">
         <div className="flex flex-wrap items-center gap-3">
@@ -55,7 +55,7 @@ export function QuizResultSummary({
         <button
           type="button"
           onClick={onRetry}
-          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-pink-200 bg-surface px-5 py-2.5 text-sm font-semibold text-ink-900 transition-colors hover:border-pink-600 hover:bg-pink-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600"
+          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-blue-200 bg-surface px-5 py-2.5 text-sm font-semibold text-ink-900 transition-colors hover:border-blue-600 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
         >
           <Icon name="replay" className="text-[18px]" />
           <span>Coba Lagi</span>
@@ -63,7 +63,7 @@ export function QuizResultSummary({
 
         <Link
           to={`/bab/${chapterSlug}`}
-          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-pink-400/70 bg-pink-200 px-5 py-2.5 text-sm font-semibold text-ink-900 transition-colors hover:bg-pink-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600"
+          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-blue-400/70 bg-blue-200 px-5 py-2.5 text-sm font-semibold text-ink-900 transition-colors hover:bg-blue-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
         >
           <Icon name="menu_book" className="text-[18px]" />
           <span>Kembali ke Materi</span>
@@ -72,7 +72,7 @@ export function QuizResultSummary({
         {nextChapter ? (
           <Link
             to={`/bab/${nextChapter.slug}`}
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-pink-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-pink-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
           >
             <span>
               Lanjut ke Bab {nextChapter.order}: {nextChapter.title}
@@ -82,7 +82,7 @@ export function QuizResultSummary({
         ) : (
           <Link
             to="/bab"
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-pink-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-pink-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
           >
             <span>Lihat Semua Bab</span>
             <Icon name="arrow_forward" className="text-[18px]" />

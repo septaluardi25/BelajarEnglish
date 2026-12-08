@@ -128,14 +128,14 @@ export function LessonPage() {
       {/* Mobile Horizontal Sub-Lesson Pills (< 1024px) */}
       <div className="mb-6 flex flex-col gap-3 lg:hidden">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="inline-flex items-center rounded-full border border-pink-200 bg-pink-50 px-3 py-1 text-xs font-semibold text-pink-700 tabular-nums">
+          <span className="inline-flex items-center rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700 tabular-nums">
             Bab {formattedOrder} · {chapter.estimatedMinutes} mnt
           </span>
           <div className="flex items-center gap-2">
             {showVerbDictionaryShortcut ? (
               <Link
                 to="/kamus-verb"
-                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-pink-200 bg-pink-50 px-3 py-1.5 text-xs font-semibold text-pink-700 transition-colors hover:border-pink-600 hover:bg-pink-100"
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 transition-colors hover:border-blue-600 hover:bg-blue-100"
               >
                 <Icon name="translate" className="text-[15px]" />
                 <span>Kamus Verb</span>
@@ -143,7 +143,7 @@ export function LessonPage() {
             ) : null}
             <Link
               to={`/bab/${chapter.slug}/latihan`}
-              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-pink-600 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-pink-700"
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-blue-600 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-blue-700"
             >
               <Icon name="quiz" className="text-[16px]" />
               <span>Latihan</span>
@@ -164,10 +164,10 @@ export function LessonPage() {
                 key={lesson.id}
                 type="button"
                 onClick={() => handleSelectLesson(lesson.id)}
-                className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600 ${
+                className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${
                   isActive
-                    ? 'border border-pink-600 bg-pink-600 text-white'
-                    : 'border border-border bg-surface text-ink-600 hover:border-pink-400 hover:bg-pink-50'
+                    ? 'border border-blue-600 bg-blue-600 text-white'
+                    : 'border border-border bg-surface text-ink-600 hover:border-blue-400 hover:bg-blue-50'
                 }`}
               >
                 {isDone ? (
@@ -191,9 +191,9 @@ export function LessonPage() {
       <div className="flex flex-col items-start gap-8 lg:flex-row">
         {/* Sticky Left Sidebar (Desktop >= 1024px) */}
         <aside className="hidden w-72 shrink-0 lg:sticky lg:top-24 lg:block">
-          <div className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-5 shadow-[0_2px_6px_rgba(219,39,119,0.05)]">
+          <div className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-5 shadow-[0_2px_6px_rgba(37,99,235,0.05)]">
             <div>
-              <span className="inline-flex items-center rounded-full border border-pink-200 bg-pink-50 px-3 py-1 text-xs font-semibold text-pink-700 tabular-nums">
+              <span className="inline-flex items-center rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700 tabular-nums">
                 Bab {formattedOrder} · {chapter.estimatedMinutes} mnt
               </span>
               <h2 className="mt-2.5 text-lg font-bold text-ink-900">
@@ -214,10 +214,10 @@ export function LessonPage() {
                     key={lesson.id}
                     type="button"
                     onClick={() => handleSelectLesson(lesson.id)}
-                    className={`flex w-full items-start gap-2.5 rounded-xl border p-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600 ${
+                    className={`flex w-full items-start gap-2.5 rounded-xl border p-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${
                       isActive
-                        ? 'border-pink-400 border-l-4 border-l-pink-600 bg-pink-50 text-ink-900'
-                        : 'border-border bg-surface text-ink-600 hover:border-pink-400 hover:bg-canvas hover:text-ink-900'
+                        ? 'border-blue-400 border-l-4 border-l-blue-600 bg-blue-50 text-ink-900'
+                        : 'border-border bg-surface text-ink-600 hover:border-blue-400 hover:bg-canvas hover:text-ink-900'
                     }`}
                   >
                     <Icon
@@ -226,7 +226,7 @@ export function LessonPage() {
                         isDone
                           ? 'text-success'
                           : isActive
-                            ? 'text-pink-600'
+                            ? 'text-blue-600'
                             : 'text-ink-500'
                       }`}
                     />
@@ -246,7 +246,7 @@ export function LessonPage() {
             <div className="flex flex-col gap-2 border-t border-border pt-4">
               <Link
                 to={`/bab/${chapter.slug}/latihan`}
-                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-pink-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-pink-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
               >
                 <Icon name="quiz" className="text-[18px]" />
                 <span>Mulai Latihan Bab {chapter.order}</span>
@@ -254,7 +254,7 @@ export function LessonPage() {
               {showVerbDictionaryShortcut ? (
                 <Link
                   to="/kamus-verb"
-                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-pink-200 bg-pink-50 px-4 py-2 text-xs font-semibold text-pink-700 transition-colors hover:border-pink-600 hover:bg-pink-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600"
+                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-blue-200 bg-blue-50 px-4 py-2 text-xs font-semibold text-blue-700 transition-colors hover:border-blue-600 hover:bg-blue-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
                 >
                   <Icon name="translate" className="text-[16px]" />
                   <span>Buka Kamus Verb 1–2–3</span>
@@ -280,14 +280,14 @@ export function LessonPage() {
                 Daftar Bab
               </Link>
               <span aria-hidden="true">/</span>
-              <span className="text-pink-700">
+              <span className="text-blue-700">
                 Bab {chapter.order}: {chapter.title}
               </span>
             </nav>
 
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <p className="text-sm font-semibold text-pink-600">
+                <p className="text-sm font-semibold text-blue-600">
                   {chapter.titleEn}
                 </p>
                 <h1 className="mt-1 text-2xl leading-tight font-extrabold text-ink-900 text-balance sm:text-[30px]">
@@ -297,7 +297,7 @@ export function LessonPage() {
               </div>
 
               <div
-                className="inline-flex items-center gap-1 rounded-full border border-pink-200 bg-surface p-1"
+                className="inline-flex items-center gap-1 rounded-full border border-blue-200 bg-surface p-1"
                 role="group"
                 aria-label="Kecepatan suara materi"
               >
@@ -309,10 +309,10 @@ export function LessonPage() {
                       type="button"
                       onClick={() => setSpeechRate(opt.rate)}
                       aria-pressed={active}
-                      className={`min-h-[34px] rounded-full px-3 py-1 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-pink-600 ${
+                      className={`min-h-[34px] rounded-full px-3 py-1 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-600 ${
                         active
-                          ? 'bg-pink-600 text-white'
-                          : 'text-ink-600 hover:bg-pink-50'
+                          ? 'bg-blue-600 text-white'
+                          : 'text-ink-600 hover:bg-blue-50'
                       }`}
                     >
                       {opt.label}
@@ -340,10 +340,10 @@ export function LessonPage() {
               type="button"
               onClick={handleMarkDone}
               disabled={isActiveLessonDone}
-              className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600 ${
+              className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${
                 isActiveLessonDone
                   ? 'border-success-border bg-success-soft text-success cursor-default'
-                  : 'border-pink-400/70 bg-pink-200 text-ink-900 hover:bg-pink-100'
+                  : 'border-blue-400/70 bg-blue-200 text-ink-900 hover:bg-blue-100'
               }`}
             >
               <Icon name="check_circle" className="text-[20px]" />
@@ -358,7 +358,7 @@ export function LessonPage() {
               <button
                 type="button"
                 onClick={handleContinueNextLesson}
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-pink-600 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-pink-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
               >
                 <span>
                   Lanjut ke Materi {chapter.order}.{activeIndex + 2}
@@ -373,7 +373,7 @@ export function LessonPage() {
                     markLessonComplete(activeLesson.id);
                   }
                 }}
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-pink-600 px-6 py-2.5 text-sm font-semibold text-white shadow-[0_4px_12px_rgba(219,39,119,0.22)] transition-colors hover:bg-pink-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-2.5 text-sm font-semibold text-white shadow-[0_4px_12px_rgba(37,99,235,0.22)] transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
               >
                 <Icon name="quiz" className="text-[18px]" />
                 <span>Mulai Latihan Bab {chapter.order}</span>
@@ -386,7 +386,7 @@ export function LessonPage() {
           <details className="rounded-2xl border border-border bg-surface p-4 text-sm text-ink-600">
             <summary className="flex cursor-pointer list-none items-center justify-between font-semibold text-ink-900">
               <span className="inline-flex items-center gap-2">
-                <Icon name="library_books" className="text-[18px] text-pink-600" />
+                <Icon name="library_books" className="text-[18px] text-blue-600" />
                 Sumber Referensi Bab {chapter.order}
               </span>
               <Icon name="expand_more" className="text-[20px] text-ink-500" />
@@ -406,11 +406,11 @@ export function LessonPage() {
             {navigation.previous ? (
               <Link
                 to={`/bab/${navigation.previous.slug}`}
-                className="flex min-h-[56px] items-center gap-3 rounded-2xl border border-border bg-surface p-4 transition-colors hover:border-pink-400 hover:bg-pink-50/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600"
+                className="flex min-h-[56px] items-center gap-3 rounded-2xl border border-border bg-surface p-4 transition-colors hover:border-blue-400 hover:bg-blue-50/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
               >
                 <Icon
                   name="arrow_back"
-                  className="shrink-0 text-[20px] text-pink-600"
+                  className="shrink-0 text-[20px] text-blue-600"
                 />
                 <div className="min-w-0">
                   <p className="text-xs font-semibold text-ink-500">
@@ -428,7 +428,7 @@ export function LessonPage() {
             {navigation.next ? (
               <Link
                 to={`/bab/${navigation.next.slug}`}
-                className="flex min-h-[56px] items-center justify-end gap-3 rounded-2xl border border-border bg-surface p-4 text-right transition-colors hover:border-pink-400 hover:bg-pink-50/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600"
+                className="flex min-h-[56px] items-center justify-end gap-3 rounded-2xl border border-border bg-surface p-4 text-right transition-colors hover:border-blue-400 hover:bg-blue-50/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
               >
                 <div className="min-w-0">
                   <p className="text-xs font-semibold text-ink-500">
@@ -440,7 +440,7 @@ export function LessonPage() {
                 </div>
                 <Icon
                   name="arrow_forward"
-                  className="shrink-0 text-[20px] text-pink-600"
+                  className="shrink-0 text-[20px] text-blue-600"
                 />
               </Link>
             ) : null}

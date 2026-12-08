@@ -1,10 +1,10 @@
-# ISSUE.md — Audit Putaran 5: Code Review, Debugging & Keamanan (Polkadot — 30 Bab)
+# ISSUE.md — Audit Putaran 5–6: Code Review, Debugging, Keamanan & Rebrand Tema (Learn English — 30 Bab)
 
-**Tanggal Audit:** 2026-12-01 (Putaran 5 — Pasca Commit `d0c0dd5`, 30 Bab · 60 Sub-Materi · 300 Soal PG · 85 Verb)  
+**Tanggal Audit & Update:** 2026-12-08 (Pasca Commit `a057810`, 30 Bab · 60 Sub-Materi · 300 Soal PG · 85 Verb)  
 **Auditor:** Senior Engineering Review  
 **Acuan Dokumen:** `docs/PRD.md`, `docs/DESIGN.md`, `docs/DATABASE_DESIGN.md`, `docs/API_DOCUMENTATION.md`, `docs/DEVELOPMENT_PLAN.md`  
 **Target Eksekutor:** Programmer Junior / AI Model Hemat  
-**Status Eksekusi:** **100% SELESAI** (`ISS-33`–`ISS-40` & upgrade `zod@4.6.7` + `@hookform/resolvers@5.9.2` terverifikasi live di `https://plkdtenglish.vercel.app/`)
+**Status Eksekusi:** **100% SELESAI** (`ISS-33`–`ISS-43`, upgrade `zod@4.6.7` + `@hookform/resolvers@5.9.2`, rebrand **Learn English** + tema **Biru Soft**, serta code-splitting & API `no-store` error headers selesai diterapkan)
 
 ---
 
@@ -182,4 +182,7 @@ Sebelum menyentuh kode apa pun, patuhi 6 guardrail proyek ini:
 - [x] `ISS-38` — Hapus dead code `src/components/quiz/EssayItem.tsx` dan `useSpeech()` yang tidak terpakai.
 - [x] `ISS-39` — Sinkronisasi sisa teks usang di `docs/` dan komentar kode ke **Polkadot (30 Bab · 300 Soal PG)**.
 - [x] `ISS-40` — Smoke test live Vercel pasca deploy (`https://plkdtenglish.vercel.app/` — 9/9 uji produksi lulus: `chapterCount: 30`, `verbs: 85`, SPA hard-refresh `200`, `CSP`/`HSTS`/`CORP` aktif, `400 VALIDATION_ERROR` untuk key `__proto__`, grading `10/10`).
-- [x] *(Disetujui User)* Upgrade `zod` ke `^4.6.7` + `@hookform/resolvers` ke `^5.9.2` untuk menutup `GHSA-mrhx-c7xc-m3w5` (`npm audit` = **0 vulnerabilities**).
+- [x] *(Disetujui User)* Upgrade `zod` ke `^4.6.7` + `@hookform/resolvers` ke `^5.9.2` untuk menutup `GHSA-mrhx-c7xc-m3w5` (`npm audit --omit=dev` = **0 vulnerabilities**).
+- [x] `ISS-41` — Rebrand judul & identitas UI menjadi **Learn English** (`index.html`, `Navbar`, `HomePage`, `AppLayout`, SVG monogram `LE` di `public/favicon.svg`) dengan tetap mempertahankan key `localStorage` (`dasarenglish-progress-v1`).
+- [x] `ISS-42` — Ubah seluruh sistem warna & komponen dari Pink/Rose menjadi **Biru Soft Pastel & Putih Bersih** (`#F5F9FF` canvas, `#FFFFFF` surface, `#BFDBFE` soft blue anchor, `#DBEAFE`/`#EFF6FF`, `#2563EB` primary cobalt blue, `#0F294A`/`#1E3A5F`/`#3B5B84` deep navy ink) + sinkronisasi `docs/DESIGN.md`.
+- [x] `ISS-43` — Code review & debugging tambahan: tambah `manualChunks` di `vite.config.ts` (hapus warning chunk >500 kB), pasang `Cache-Control: no-store` pada respons error `400`/`404` API (`server/app.ts` & `server/routes/chapters.ts`), perluas validasi `validate-content.ts` (cek balanced `**`/`*` pada tabel & soal + keunikan 4 opsi PG), dan sinkronkan sisa angka lama di `docs/DATABASE_DESIGN.md`.

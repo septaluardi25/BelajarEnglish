@@ -24,14 +24,14 @@ export function AudioButton({
       : 'min-h-[44px] min-w-[44px] h-11 w-11 text-[20px]';
 
   let stateClasses =
-    'bg-pink-50 text-pink-600 border border-pink-200 hover:bg-pink-100 hover:border-pink-600';
+    'bg-blue-50 text-blue-600 border border-blue-200 hover:bg-blue-100 hover:border-blue-600';
 
   if (!isSupported) {
     stateClasses =
-      'bg-pink-100 text-pink-800/50 border border-pink-200 cursor-not-allowed';
+      'bg-blue-100 text-blue-800/50 border border-blue-200 cursor-not-allowed';
   } else if (isPlaying) {
     stateClasses =
-      'bg-pink-600 text-white border border-pink-600 ring-4 ring-pink-100 hover:bg-pink-700';
+      'bg-blue-600 text-white border border-blue-600 ring-4 ring-blue-100 hover:bg-blue-700';
   }
 
   const ariaLabel = !isSupported
@@ -53,7 +53,7 @@ export function AudioButton({
             ? 'Hentikan suara'
             : 'Dengarkan pelafalan'
       }
-      className={`inline-flex shrink-0 items-center justify-center rounded-full transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600 ${sizeClasses} ${stateClasses} ${className}`.trim()}
+      className={`inline-flex shrink-0 items-center justify-center rounded-full transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${sizeClasses} ${stateClasses} ${className}`.trim()}
     >
       <Icon
         name={!isSupported ? 'volume_off' : isPlaying ? 'stop_circle' : 'volume_up'}

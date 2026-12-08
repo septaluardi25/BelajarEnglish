@@ -27,10 +27,10 @@ export function MultipleChoiceItem({
   return (
     <article
       id={`question-${question.id}`}
-      className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-5 shadow-[0_2px_6px_rgba(219,39,119,0.05)] sm:p-6"
+      className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-5 shadow-[0_2px_6px_rgba(37,99,235,0.05)] sm:p-6"
     >
       <p className="text-base leading-relaxed font-semibold text-ink-900 sm:text-[17px]">
-        <span className="mr-1.5 text-pink-600 tabular-nums">{number}.</span>
+        <span className="mr-1.5 text-blue-600 tabular-nums">{number}.</span>
         {renderBoldText(question.prompt)}
       </p>
 
@@ -48,8 +48,8 @@ export function MultipleChoiceItem({
             isGraded && !gradedResult?.isCorrect && isSelected;
 
           let cardClass =
-            'border border-border bg-surface hover:border-pink-400';
-          let badgeClass = 'bg-pink-100 text-ink-900';
+            'border border-border bg-surface hover:border-blue-400';
+          let badgeClass = 'bg-blue-100 text-ink-900';
 
           if (isGraded) {
             if (isCorrectOption) {
@@ -60,17 +60,17 @@ export function MultipleChoiceItem({
               badgeClass = 'bg-error text-white';
             } else {
               cardClass = 'border border-border bg-surface opacity-70';
-              badgeClass = 'bg-pink-50 text-ink-500';
+              badgeClass = 'bg-blue-50 text-ink-500';
             }
           } else if (isSelected) {
-            cardClass = 'border-2 border-pink-600 bg-pink-50';
-            badgeClass = 'bg-pink-600 text-white';
+            cardClass = 'border-2 border-blue-600 bg-blue-50';
+            badgeClass = 'bg-blue-600 text-white';
           }
 
           return (
             <label
               key={option.id}
-              className={`flex min-h-[48px] items-center gap-3 rounded-xl px-3.5 py-3 transition-colors duration-150 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-pink-600 ${
+              className={`flex min-h-[48px] items-center gap-3 rounded-xl px-3.5 py-3 transition-colors duration-150 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-blue-600 ${
                 disabled ? 'cursor-default' : 'cursor-pointer'
               } ${cardClass}`}
             >

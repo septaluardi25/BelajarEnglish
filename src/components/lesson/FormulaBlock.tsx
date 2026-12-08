@@ -8,15 +8,15 @@ interface FormulaBlockProps {
 
 export function FormulaBlock({ block, speechIdPrefix }: FormulaBlockProps) {
   return (
-    <section className="flex flex-col gap-3.5 rounded-2xl border border-pink-200 bg-pink-50 p-4 shadow-xs sm:p-5">
+    <section className="flex flex-col gap-3.5 rounded-2xl border border-blue-200 bg-blue-50 p-4 shadow-xs sm:p-5">
       <div>
-        <span className="inline-flex items-center rounded-full bg-pink-600 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white">
+        <span className="inline-flex items-center rounded-full bg-blue-600 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white">
           {block.label}
         </span>
       </div>
 
-      <div className="overflow-x-auto rounded-xl border border-pink-200 bg-surface px-4 py-3">
-        <code className="font-mono text-sm font-medium text-pink-800 sm:text-[15px]">
+      <div className="overflow-x-auto rounded-xl border border-blue-200 bg-surface px-4 py-3">
+        <code className="font-mono text-sm font-medium text-blue-800 sm:text-[15px]">
           {block.pattern}
         </code>
       </div>

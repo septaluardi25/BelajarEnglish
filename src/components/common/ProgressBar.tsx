@@ -21,10 +21,10 @@ export function ProgressBar({
       aria-valuenow={clamped}
       aria-valuemin={0}
       aria-valuemax={100}
-      className={`w-full overflow-hidden rounded-full bg-pink-100 ${heightClass} ${className}`.trim()}
+      className={`w-full overflow-hidden rounded-full bg-blue-100 ${heightClass} ${className}`.trim()}
     >
       <div
-        className="h-full rounded-full bg-pink-600 transition-all duration-300 ease-out"
+        className="h-full rounded-full bg-blue-600 transition-all duration-300 ease-out"
         style={{ width: `${clamped}%` }}
       />
     </div>

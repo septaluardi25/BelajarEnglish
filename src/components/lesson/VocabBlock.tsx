@@ -17,7 +17,7 @@ export function VocabBlock({ block, speechIdPrefix }: VocabBlockProps) {
       {block.items.map((item, index) => (
         <div
           key={index}
-          className="flex items-center justify-between gap-2.5 rounded-xl border border-border bg-surface p-3.5 shadow-[0_1px_3px_rgba(219,39,119,0.04)] transition-colors duration-150 hover:border-pink-400"
+          className="flex items-center justify-between gap-2.5 rounded-xl border border-border bg-surface p-3.5 shadow-[0_1px_3px_rgba(37,99,235,0.04)] transition-colors duration-150 hover:border-blue-400"
         >
           <div className="min-w-0 flex-1">
             <p className="truncate text-base font-semibold text-ink-900">

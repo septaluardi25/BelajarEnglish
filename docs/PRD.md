@@ -1,17 +1,17 @@
 # Product Requirements Document (PRD)
-# Polkadot — Website Belajar Bahasa Inggris dari Dasar
+# Learn English — Website Belajar Bahasa Inggris dari Dasar
 
-> **Catatan Rebrand:** Nama tampilan produk diperbarui dari `DasarEnglish` menjadi **Polkadot**. Kunci `localStorage` (`dasarenglish-progress-v1`) tetap dipertahankan demi kompatibilitas progres pengguna lama.
+> **Catatan Rebrand:** Nama tampilan produk diperbarui menjadi **Learn English** *(sebelumnya DasarEnglish / Polkadot)* dengan tema **Biru Soft Pastel & Putih Bersih**. Kunci `localStorage` (`dasarenglish-progress-v1`) tetap dipertahankan demi kompatibilitas progres pengguna lama.
 
 | Atribut | Detail |
 |---|---|
-| **Versi Dokumen** | 1.5 |
+| **Versi Dokumen** | 1.6 |
 | **Target Pembaca** | Junior Frontend/Backend Engineer & AI Coding Assistant |
 | **Platform** | Web Desktop & Mobile (Responsive SPA — **tidak ada** aplikasi native) |
 | **Bahasa Pengantar** | Bahasa Indonesia (penjelasan & UI), Bahasa Inggris `en-US` (contoh & audio) |
 | **Tech Stack** | React (Vite) + TypeScript + Express + Tailwind CSS v4 |
 | **Deployment** | Vercel (Static SPA + 1 Express Serverless Function) |
-| **Desain UI** | Google Stitch Project [`10679428808495692988`](https://stitch.google.com/projects/10679428808495692988) — tema modern putih & pink (Design System `node_7532509022675231269`, lihat [DESIGN.md](./DESIGN.md)) |
+| **Desain UI** | Tata letak berbasis Stitch Project [`10679428808495692988`](https://stitch.google.com/projects/10679428808495692988) dengan tema **Biru Soft Pastel & Putih Bersih** (lihat [DESIGN.md](./DESIGN.md)) |
 | **Sumber Materi** | 30 file bab TypeScript di `server/data/chapters/<slug>.ts` (format di [docs/content/_FORMAT.md](./content/_FORMAT.md)) & 85 kata kerja di `server/data/verbs.ts` |
 
 ---
@@ -757,7 +757,7 @@ Project Stitch resmi: [`https://stitch.google.com/projects/10679428808495692988`
 
 | Path | Halaman | Komponen | Stitch Screen (Desktop / Mobile) | Deskripsi Singkat |
 |---|---|---|---|---|
-| `/` | Beranda | `HomePage` | `node_5992300751186502452` / `node_7936424308535325881` | Hero pastel pink & putih yang cerah dan modern, progres belajar ringkas, tombol Mulai/Lanjutkan, 3–4 kartu pratinjau bab & keunggulan (suara, latihan, terstruktur) |
+| `/` | Beranda | `HomePage` | `node_5992300751186502452` / `node_7936424308535325881` | Hero biru soft pastel & putih yang tenang dan modern, progres belajar ringkas, tombol Mulai/Lanjutkan, pratinjau bab & keunggulan (suara, latihan, terstruktur) |
 | `/bab` | Daftar Bab | `ChaptersPage` | `node_11121505793559181829` / `node_2658862908573601839` | Progress bar keseluruhan (X dari 30 bab lulus), pencarian topik, tab filter status (`Semua`, `Belum Selesai`, `Lulus`), filter 5 Fase Belajar, grid 30 kartu bab |
 | `/bab/:slug` | Materi Bab | `LessonPage` | `node_256663266932731085` / `node_17747507881100922012` | Breadcrumb, daftar sub-materi (sidebar di desktop / tab horizontal di mobile), kontrol kecepatan suara, isi blok materi + tombol suara, tombol "Tandai Materi Selesai", shortcut Kamus Verb (untuk bab V2/V3), tombol "Mulai Latihan Bab Ini", navigasi Bab Sebelumnya/Berikutnya |
 | `/bab/:slug/latihan` | Latihan Kuis | `QuizPage` | `node_13695289765074137559` / `node_4075378763126374829` | Form `react-hook-form` + `zodResolver`. 10 soal Pilihan Ganda (kartu radio besar mudah diklik). Tombol "Periksa Jawaban". Setelah dinilai: banner skor, pembahasan per soal, tombol "Coba Lagi" dan "Lanjut ke Bab Berikutnya" |
@@ -872,7 +872,7 @@ Kerjakan fase secara berurutan. Jangan melompat ke fase berikutnya sebelum **Def
 - [x] Fitur suara Web Speech API berjalan di contoh kalimat, rumus, tabel berbahasa Inggris, dan kosakata, dengan opsi kecepatan Normal (1.0x) dan Pelan (0.75x) serta fallback aman.
 - [x] Setiap bab punya 10 soal Pilihan Ganda (`A/B/C/D`) yang divalidasi `react-hook-form` + `zodResolver` dan dinilai oleh Express API.
 - [x] Kunci jawaban tidak pernah muncul di response `GET /api/chapters/:slug` (verifikasi lewat tab Network DevTools & live smoke test).
-- [x] Tema modern putih & pink konsisten dengan `docs/DESIGN.md` dan Google Stitch Project `10679428808495692988` (Design System `node_7532509022675231269`).
+- [x] Tema modern **Biru Soft Pastel & Putih Bersih** konsisten dengan `docs/DESIGN.md` (kontras tinggi, nol latar hitam).
 - [x] Tampilan rapi di layar HP (`375px`) dan komputer (`1440px`) tanpa overflow horizontal.
 - [x] `npm run validate:content`, `npm run lint`, `npm run build`, serta smoke test live produksi (`https://plkdtenglish.vercel.app/`) semuanya lulus tanpa error.
 - [ ] Nol credential yang ter-commit; deploy Vercel berhasil baik untuk SPA routing maupun Express `/api/*`.

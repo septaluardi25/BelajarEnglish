@@ -149,7 +149,7 @@ export function ChaptersPage() {
   return (
     <div className="overflow-x-clip">
       {/* Header & Overall Progress Card */}
-      <section className="bg-gradient-to-b from-pink-200 via-pink-100/70 to-canvas py-8 lg:py-12">
+      <section className="bg-gradient-to-b from-blue-200 via-blue-100/70 to-canvas py-8 lg:py-12">
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-6 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
           <div className="flex flex-col gap-2 lg:col-span-7">
             <h1 className="text-[26px] leading-tight font-extrabold text-ink-900 text-balance lg:text-[34px]">
@@ -163,7 +163,7 @@ export function ChaptersPage() {
           </div>
 
           <div className="lg:col-span-5">
-            <article className="rounded-2xl border border-border bg-surface p-5 shadow-[0_6px_18px_-4px_rgba(219,39,119,0.12)] sm:p-6">
+            <article className="rounded-2xl border border-border bg-surface p-5 shadow-[0_6px_18px_-4px_rgba(37,99,235,0.12)] sm:p-6">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h2 className="text-lg font-bold text-ink-900">
@@ -180,7 +180,7 @@ export function ChaptersPage() {
                   onClick={handleResetProgress}
                   disabled={!hasAnyProgress}
                   aria-disabled={!hasAnyProgress}
-                  className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-ink-600 transition-colors hover:border-pink-600 hover:bg-pink-50 hover:text-ink-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-border disabled:hover:bg-surface disabled:hover:text-ink-600"
+                  className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-ink-600 transition-colors hover:border-blue-600 hover:bg-blue-50 hover:text-ink-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-border disabled:hover:bg-surface disabled:hover:text-ink-600"
                 >
                   <Icon name="restart_alt" className="text-[16px]" />
                   <span>Reset Progres</span>
@@ -199,7 +199,7 @@ export function ChaptersPage() {
 
       {/* Search, Filter Pills & 30-Chapter Grid */}
       <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
-        <div className="mb-6 flex flex-col gap-4 rounded-2xl border border-border bg-surface p-4 shadow-[0_2px_6px_rgba(219,39,119,0.05)] sm:p-5">
+        <div className="mb-6 flex flex-col gap-4 rounded-2xl border border-border bg-surface p-4 shadow-[0_2px_6px_rgba(37,99,235,0.05)] sm:p-5">
           <div className="relative">
             <Icon
               name="search"
@@ -212,14 +212,14 @@ export function ChaptersPage() {
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Cari bab atau topik (mis. tenses, rather than, passive, modal)..."
               aria-label="Cari bab atau topik pembelajaran"
-              className="h-12 w-full rounded-xl border border-border bg-canvas/50 pr-11 pl-11 text-base text-ink-900 placeholder:text-ink-500/70 transition-colors focus:border-pink-600 focus:bg-surface focus:ring-2 focus:ring-pink-200 focus:outline-none"
+              className="h-12 w-full rounded-xl border border-border bg-canvas/50 pr-11 pl-11 text-base text-ink-900 placeholder:text-ink-500/70 transition-colors focus:border-blue-600 focus:bg-surface focus:ring-2 focus:ring-blue-200 focus:outline-none"
             />
             {search ? (
               <button
                 type="button"
                 onClick={() => setSearch('')}
                 aria-label="Hapus pencarian bab"
-                className="absolute top-1/2 right-2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-ink-500 transition-colors hover:bg-pink-50 hover:text-ink-900"
+                className="absolute top-1/2 right-2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-ink-500 transition-colors hover:bg-blue-50 hover:text-ink-900"
               >
                 <Icon name="close" className="text-[20px]" />
               </button>
@@ -241,10 +241,10 @@ export function ChaptersPage() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setFilter(option.id)}
-                    className={`inline-flex min-h-[44px] items-center rounded-full px-4 py-2 text-sm font-semibold tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600 ${
+                    className={`inline-flex min-h-[44px] items-center rounded-full px-4 py-2 text-sm font-semibold tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${
                       isActive
-                        ? 'border border-pink-600 bg-pink-600 text-white'
-                        : 'border border-border bg-surface text-ink-600 hover:border-pink-400 hover:bg-pink-50 hover:text-ink-900'
+                        ? 'border border-blue-600 bg-blue-600 text-white'
+                        : 'border border-border bg-surface text-ink-600 hover:border-blue-400 hover:bg-blue-50 hover:text-ink-900'
                     }`}
                   >
                     {option.label} ({option.count})
@@ -272,10 +272,10 @@ export function ChaptersPage() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setPhaseFilter(phase.id)}
-                  className={`inline-flex min-h-[36px] items-center rounded-full px-3 py-1 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600 ${
+                  className={`inline-flex min-h-[36px] items-center rounded-full px-3 py-1 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${
                     active
-                      ? 'border border-pink-600 bg-pink-100 text-pink-800'
-                      : 'border border-border bg-canvas text-ink-600 hover:border-pink-400 hover:bg-pink-50'
+                      ? 'border border-blue-600 bg-blue-100 text-blue-800'
+                      : 'border border-border bg-canvas text-ink-600 hover:border-blue-400 hover:bg-blue-50'
                   }`}
                 >
                   {phase.label}
@@ -287,7 +287,7 @@ export function ChaptersPage() {
 
         {visibleChapters.length === 0 ? (
           <div className="rounded-2xl border border-border bg-surface p-8 text-center shadow-xs sm:p-12">
-            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-pink-200 bg-pink-50 text-pink-600">
+            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-blue-200 bg-blue-50 text-blue-600">
               <Icon
                 name={
                   hasSearchOrPhaseFilter
@@ -316,7 +316,7 @@ export function ChaptersPage() {
             <button
               type="button"
               onClick={resetAllFilters}
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-pink-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-pink-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
             >
               {hasSearchOrPhaseFilter
                 ? 'Reset Pencarian & Filter'
@@ -341,15 +341,15 @@ export function ChaptersPage() {
                 <Link
                   key={chapter.id}
                   to={`/bab/${chapter.slug}`}
-                  className={`group flex h-full flex-col justify-between gap-4 rounded-2xl border bg-surface p-5 shadow-[0_2px_6px_rgba(219,39,119,0.05)] transition-all duration-150 hover:border-pink-600 hover:shadow-[0_10px_24px_-6px_rgba(219,39,119,0.14)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600 sm:p-6 ${
+                  className={`group flex h-full flex-col justify-between gap-4 rounded-2xl border bg-surface p-5 shadow-[0_2px_6px_rgba(37,99,235,0.05)] transition-all duration-150 hover:border-blue-600 hover:shadow-[0_10px_24px_-6px_rgba(37,99,235,0.14)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:p-6 ${
                     status === 'in_progress'
-                      ? 'border-pink-400'
+                      ? 'border-blue-400'
                       : 'border-border'
                   }`}
                 >
                   <div>
                     <div className="mb-4 flex items-center justify-between gap-2">
-                      <span className="inline-flex shrink-0 items-center rounded-full border border-pink-200 bg-pink-50 px-3 py-1 text-xs font-semibold text-pink-700 tabular-nums">
+                      <span className="inline-flex shrink-0 items-center rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700 tabular-nums">
                         {formatChapterNumber(chapter.order)}
                       </span>
 
@@ -359,11 +359,11 @@ export function ChaptersPage() {
                           Lulus {quiz?.bestPercentage ?? 100}%
                         </span>
                       ) : status === 'in_progress' ? (
-                        <span className="inline-flex shrink-0 items-center rounded-full bg-pink-600 px-3 py-1 text-xs font-semibold text-white">
+                        <span className="inline-flex shrink-0 items-center rounded-full bg-blue-600 px-3 py-1 text-xs font-semibold text-white">
                           Sedang dipelajari
                         </span>
                       ) : (
-                        <span className="inline-flex shrink-0 items-center rounded-full border border-pink-100 bg-canvas px-3 py-1 text-xs font-semibold text-ink-500">
+                        <span className="inline-flex shrink-0 items-center rounded-full border border-blue-100 bg-canvas px-3 py-1 text-xs font-semibold text-ink-500">
                           Belum dimulai
                         </span>
                       )}
@@ -372,7 +372,7 @@ export function ChaptersPage() {
                     <h2 className="text-lg font-semibold text-ink-900">
                       {chapter.title}
                     </h2>
-                    <p className="mt-1 text-sm font-semibold text-pink-600">
+                    <p className="mt-1 text-sm font-semibold text-blue-600">
                       {chapter.titleEn}
                     </p>
                     <p className="mt-2 text-sm leading-relaxed text-ink-600 text-pretty">
@@ -388,7 +388,7 @@ export function ChaptersPage() {
                     </span>
                     <Icon
                       name="arrow_forward"
-                      className="text-[18px] text-pink-600 transition-transform duration-150 group-hover:translate-x-0.5"
+                      className="text-[18px] text-blue-600 transition-transform duration-150 group-hover:translate-x-0.5"
                     />
                   </div>
                 </Link>

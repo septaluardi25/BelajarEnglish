@@ -1,25 +1,25 @@
 @import "tailwindcss";
 
 @theme {
-  /* Brand Colors: All-Pink Pastel & Rose (Synced with Stitch node_7532509022675231269) */
-  --color-rose-950: #500724;
-  --color-rose-900: #831843;
-  --color-pink-800: #9D174D;
-  --color-pink-700: #BE185D;
-  --color-pink-600: #DB2777;
-  --color-pink-400: #F472B6;
-  --color-pink-200: #FBCFE8;
-  --color-pink-100: #FCE7F3;
-  --color-pink-50: #FDF2F8;
+  /* Brand Colors: Soft Pastel Blue & Crisp White */
+  --color-navy-950: #0F294A;
+  --color-navy-900: #1E3A5F;
+  --color-blue-800: #1E40AF;
+  --color-blue-700: #1D4ED8;
+  --color-blue-600: #2563EB;
+  --color-blue-400: #60A5FA;
+  --color-blue-200: #BFDBFE;
+  --color-blue-100: #DBEAFE;
+  --color-blue-50: #EFF6FF;
 
-  /* Light Surfaces & Deep Rose Ink */
-  --color-canvas: #FFF5F8;
+  /* Light Surfaces & Deep Navy-Blue Ink */
+  --color-canvas: #F5F9FF;
   --color-surface: #FFFFFF;
-  --color-surface-subtle: #FCE7F3;
-  --color-border: #FBCFE8;
-  --color-ink-900: #500724;
-  --color-ink-600: #831843;
-  --color-ink-500: #9D174D;
+  --color-surface-subtle: #DBEAFE;
+  --color-border: #BFDBFE;
+  --color-ink-900: #0F294A;
+  --color-ink-600: #1E3A5F;
+  --color-ink-500: #3B5B84;
 
   /* Semantic Colors */
   --color-success: #047857;

@@ -1,9 +1,9 @@
 # Desain Penyimpanan Data (Zero-Database Architecture)
-# Polkadot — Website Belajar Bahasa Inggris dari Dasar
+# Learn English — Website Belajar Bahasa Inggris dari Dasar
 
 | Atribut | Detail |
 |---|---|
-| **Versi Dokumen** | 1.6 |
+| **Versi Dokumen** | 1.7 |
 | **Status Arsitektur** | **Tanpa Database (Zero-DB)** sesuai `docs/PRD.md` Guardrail #2 |
 | **Lapis 1 (Server)** | Modul TypeScript statis read-only di `server/data/chapters/<slug>.ts` (30 bab terurut CEFR A0 → A1 → A2 → B1 Bridge, 60 materi, 300 soal Pilihan Ganda) & `server/data/verbs.ts` (Kamus Verb 1–2–3, 85 kata kerja) + indeks `Map` di memori |
 | **Lapis 2 (Client)** | Browser `localStorage` melalui Zustand `persist` (kunci: `dasarenglish-progress-v1` — dipertahankan demi backward compatibility) |
@@ -16,7 +16,7 @@
 Sesuai **[docs/PRD.md](./PRD.md) Bagian 1 (Aturan Keras #2)**, aplikasi versi 1 **tidak menggunakan database eksternal maupun lokal** (tidak ada PostgreSQL, MySQL, MongoDB, SQLite, Supabase, Firebase, Prisma, atau Drizzle).
 
 ### Alasan Teknis
-1. **Data Kurikulum Bersifat Statis:** 11 bab materi dan 110 soal latihan bersifat read-only pada runtime. Menyimpannya sebagai modul TypeScript menghasilkan latensi baca ~0 ms tanpa cold-start koneksi DB di Vercel Serverless Functions.
+1. **Data Kurikulum Bersifat Statis:** 30 bab materi (60 sub-materi), 300 soal latihan, dan 85 kata kerja Kamus Verb bersifat read-only pada runtime. Menyimpannya sebagai modul TypeScript menghasilkan latensi baca ~0 ms tanpa cold-start koneksi DB di Vercel Serverless Functions.
 2. **Tanpa Autentikasi Pengguna:** Tidak ada tabel `users`, `sessions`, atau kredensial yang perlu disimpan di server.
 3. **Nol Kredensial & Nol Biaya Infrastruktur:** Tidak membutuhkan `DATABASE_URL`, secret token, atau layanan DB berbayar/terbatas kuota.
 4. **Progres Lokal Cukup:** Data progres belajar per perangkat berukuran < 4 KB, sangat ideal untuk `localStorage` melalui Zustand `persist`.
@@ -155,7 +155,7 @@ Semua file data disimpan di `server/data/chapters/` dan hanya diakses melalui sa
 
 ```text
 server/data/chapters/
-├── index.ts                     # Repository: ALL_CHAPTERS (order 1..24), CHAPTER_BY_SLUG, helper query
+├── index.ts                     # Repository: ALL_CHAPTERS (order 1..30), CHAPTER_BY_SLUG, helper query
 ├── alphabet-greetings.ts        # order 1
 ├── numbers.ts                   # order 2
 ├── time-dates.ts                # order 3
@@ -210,13 +210,13 @@ Agar performa pencarian selalu $O(1)$ dan kode route tetap bersih:
 |---|---|---|---|---|
 | `id` | `string` | Ya | Unik, sama dengan `slug`, huruf kecil + `-` | Publik |
 | `slug` | `string` | Ya | Unik, regex `^[a-z0-9-]+$` | Publik |
-| `order` | `number` | Ya | Integer unik berurutan `1..11` | Publik |
+| `order` | `number` | Ya | Integer unik berurutan `1..30` | Publik |
 | `title` | `string` | Ya | Min 1 karakter (Bahasa Indonesia) | Publik |
 | `titleEn` | `string` | Ya | Min 1 karakter (Bahasa Inggris) | Publik |
 | `description` | `string` | Ya | Min 1, maks 140 karakter | Publik |
 | `estimatedMinutes` | `number` | Ya | Integer positif (15–30) | Publik |
 | `lessons` | `Lesson[]` | Ya | Minimal 2 item per bab | Publik (detail) |
-| `exercises` | `ServerQuestion[]` | Ya | Tepat 10 item (6 PG lalu 4 Essay) | **Dipisahkan** (lihat 4.4) |
+| `exercises` | `ServerQuestion[]` | Ya | Tepat 10 item (`multiple_choice`) | **Dipisahkan** (lihat 4.4) |
 | `sources` | `string[]` | Ya | Minimal 1 referensi sumber | Publik (detail) |
 
 #### B. Proyeksi `ChapterSummary` (Untuk `GET /api/chapters`)
@@ -330,13 +330,13 @@ Script `npm run validate:content` bertindak sebagai *database constraint checker
 
 | No | Invariant Integritas | Dampak Jika Gagal |
 |---:|---|---|
-| 1 | Semua 24 bab lulus `ServerChapterSchema.parse(chapter)` | Build/validasi gagal (exit code 1) |
-| 2 | Jumlah bab tepat 24 dengan `order` berurutan `1..24` tanpa celah/duplikat | Exit code 1 |
+| 1 | Semua 30 bab lulus `ServerChapterSchema.parse(chapter)` | Build/validasi gagal (exit code 1) |
+| 2 | Jumlah bab tepat 30 dengan `order` berurutan `1..30` tanpa celah/duplikat | Exit code 1 |
 | 3 | Setiap `chapter.id === chapter.slug` dan seluruh `slug` unik | Exit code 1 |
 | 4 | Setiap `lesson.id` unik global dan mengikuti pola `<slug>-m<nomor>` | Exit code 1 |
 | 5 | Setiap bab memiliki tepat 10 soal `multiple_choice` (Q1–Q10) | Exit code 1 |
 | 6 | Setiap `question.id` unik global dan mengikuti pola `<slug>-q<1..10>` | Exit code 1 |
-| 7 | Setiap soal PG punya tepat 4 opsi dengan ID unik `A, B, C, D` dan `correctOptionId` ada di opsi | Exit code 1 |
+| 7 | Setiap soal PG punya tepat 4 opsi dengan ID unik `A, B, C, D`, teks opsi unik, dan `correctOptionId` ada di opsi | Exit code 1 |
 | 8 | Setiap `TableBlock` punya jumlah kolom tiap baris sama dengan `headers.length`, dan setiap indeks di `audioColumns` berada dalam rentang `0 .. headers.length - 1` | Exit code 1 |
 | 9 | Output `toPublicChapter(chapter)` lulus `PublicChapterDetailSchema.parse(...)` dan `JSON.stringify` tidak mengandung key `correctOptionId`, `acceptedAnswers`, `sampleAnswer`, maupun `explanation` | Exit code 1 |
 | 10 | Minimal 10 unit test `normalizeEssayAnswer` & `gradeChapterQuiz` lulus menggunakan `node:assert/strict` | Exit code 1 |

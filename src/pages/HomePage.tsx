@@ -53,7 +53,7 @@ export function HomePage() {
   const lastVisitedSlug = useProgressStore((state) => state.lastVisitedSlug);
 
   if (isLoading) {
-    return <LoadingState message="Memuat beranda Polkadot..." cards={3} />;
+    return <LoadingState message="Memuat beranda Learn English..." cards={3} />;
   }
 
   if (isError || !chapters) {
@@ -103,18 +103,18 @@ export function HomePage() {
 
   return (
     <div className="overflow-x-clip">
-      {/* Hero Section — Pastel Pink Anchor (#FBCFE8) blending smoothly into canvas (tanpa garis pembatas) */}
-      <section className="bg-gradient-to-b from-pink-200 via-pink-100/70 to-canvas py-10 lg:py-16">
+      {/* Hero Section — Soft Pastel Blue Anchor (#BFDBFE) blending smoothly into canvas (tanpa garis pembatas) */}
+      <section className="bg-gradient-to-b from-blue-200 via-blue-100/70 to-canvas py-10 lg:py-16">
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-6 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
           <div className="flex flex-col items-start gap-5 lg:col-span-7 lg:gap-6">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-pink-400/50 bg-surface/90 px-3.5 py-1 text-xs font-semibold text-pink-700">
-              <Icon name="auto_awesome" className="text-[15px] text-pink-600" />
-              Kurikulum Bahasa Inggris Pemula
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-400/50 bg-surface/90 px-3.5 py-1 text-xs font-semibold text-blue-700">
+              <Icon name="auto_awesome" className="text-[15px] text-blue-600" />
+              Learn English · Kurikulum Pemula
             </span>
 
             <h1 className="text-[28px] leading-[1.15] font-extrabold tracking-tight text-ink-900 text-balance lg:text-[40px]">
               Belajar Bahasa Inggris{' '}
-              <span className="text-pink-700">dari Nol</span>, Terstruktur &amp;
+              <span className="text-blue-700">dari Nol</span>, Terstruktur &amp;
               Mudah Dipahami
             </h1>
 
@@ -128,7 +128,7 @@ export function HomePage() {
             <div className="flex w-full flex-col gap-3 pt-1 sm:w-auto sm:flex-row sm:items-center">
               <Link
                 to={primaryCtaTo}
-                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-pink-600 px-6 py-3 text-sm font-semibold text-white shadow-[0_4px_12px_rgba(219,39,119,0.24)] transition-colors hover:bg-pink-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-700 sm:w-auto"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-[0_4px_12px_rgba(37,99,235,0.24)] transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 sm:w-auto"
               >
                 <span>{primaryCtaLabel}</span>
                 <Icon name="arrow_forward" className="text-[20px]" />
@@ -136,9 +136,9 @@ export function HomePage() {
 
               <Link
                 to="/bab"
-                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-pink-400/60 bg-surface/90 px-5 py-3 text-sm font-semibold text-ink-900 transition-colors hover:border-pink-600 hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600 sm:w-auto"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-blue-400/60 bg-surface/90 px-5 py-3 text-sm font-semibold text-ink-900 transition-colors hover:border-blue-600 hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:w-auto"
               >
-                <Icon name="menu_book" className="text-[18px] text-pink-600" />
+                <Icon name="menu_book" className="text-[18px] text-blue-600" />
                 <span>Lihat {chapters.length} Bab</span>
               </Link>
             </div>
@@ -146,7 +146,7 @@ export function HomePage() {
 
           {/* Floating Pure White Progress Card */}
           <div className="lg:col-span-5">
-            <article className="rounded-2xl border border-border bg-surface p-6 shadow-[0_10px_24px_-6px_rgba(219,39,119,0.14)]">
+            <article className="rounded-2xl border border-border bg-surface p-6 shadow-[0_10px_24px_-6px_rgba(37,99,235,0.14)]">
               <header className="mb-4 flex items-start justify-between gap-3">
                 <div>
                   <h2 className="text-lg font-bold text-ink-900">
@@ -159,7 +159,7 @@ export function HomePage() {
                 </div>
 
                 {recommendedChapter ? (
-                  <span className="inline-flex shrink-0 items-center rounded-full border border-pink-200 bg-pink-50 px-3 py-1 text-xs font-semibold text-pink-700 tabular-nums">
+                  <span className="inline-flex shrink-0 items-center rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700 tabular-nums">
                     {formatChapterNumber(recommendedChapter.order)}
                   </span>
                 ) : (
@@ -185,7 +185,7 @@ export function HomePage() {
 
               <Link
                 to={primaryCtaTo}
-                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-pink-400/70 bg-pink-200 px-5 py-2.5 text-sm font-semibold text-ink-900 transition-colors hover:bg-pink-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-blue-400/70 bg-blue-200 px-5 py-2.5 text-sm font-semibold text-ink-900 transition-colors hover:bg-blue-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
               >
                 <span className="truncate">{cardActionLabel}</span>
                 <Icon name="play_arrow" className="text-[20px]" />
@@ -201,10 +201,10 @@ export function HomePage() {
           {features.map((feature) => (
             <article
               key={feature.title}
-              className="flex h-full flex-col justify-between gap-4 rounded-2xl border border-border bg-surface p-6 shadow-[0_2px_6px_rgba(219,39,119,0.05)]"
+              className="flex h-full flex-col justify-between gap-4 rounded-2xl border border-border bg-surface p-6 shadow-[0_2px_6px_rgba(37,99,235,0.05)]"
             >
               <div className="flex flex-col gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-pink-200 bg-pink-50 text-pink-600">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-blue-200 bg-blue-50 text-blue-600">
                   <Icon name={feature.icon} className="text-[22px]" />
                 </div>
                 <h2 className="text-lg font-semibold text-ink-900">
@@ -216,7 +216,7 @@ export function HomePage() {
               </div>
               <Link
                 to={feature.to}
-                className="inline-flex w-fit items-center gap-1 text-sm font-semibold text-pink-700 transition-colors hover:text-pink-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600"
+                className="inline-flex w-fit items-center gap-1 text-sm font-semibold text-blue-700 transition-colors hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
               >
                 <span>{feature.ctaLabel}</span>
                 <Icon name="arrow_forward" className="text-[16px]" />
@@ -240,7 +240,7 @@ export function HomePage() {
           </div>
           <Link
             to="/bab"
-            className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-lg px-2 text-sm font-semibold text-pink-700 transition-colors hover:text-pink-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600"
+            className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-lg px-2 text-sm font-semibold text-blue-700 transition-colors hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
           >
             <span>Lihat Semua {chapters.length} Bab</span>
             <Icon name="arrow_forward" className="text-[18px]" />
@@ -260,11 +260,11 @@ export function HomePage() {
               <Link
                 key={chapter.id}
                 to={`/bab/${chapter.slug}`}
-                className="group flex h-full flex-col justify-between gap-4 rounded-2xl border border-border bg-surface p-6 shadow-[0_2px_6px_rgba(219,39,119,0.05)] transition-all duration-150 hover:border-pink-400 hover:shadow-[0_10px_24px_-6px_rgba(219,39,119,0.14)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600"
+                className="group flex h-full flex-col justify-between gap-4 rounded-2xl border border-border bg-surface p-6 shadow-[0_2px_6px_rgba(37,99,235,0.05)] transition-all duration-150 hover:border-blue-400 hover:shadow-[0_10px_24px_-6px_rgba(37,99,235,0.14)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
               >
                 <div>
                   <div className="mb-4 flex items-center justify-between gap-2">
-                    <span className="inline-flex shrink-0 items-center rounded-full border border-pink-200 bg-pink-50 px-3 py-1 text-xs font-semibold text-pink-700 tabular-nums">
+                    <span className="inline-flex shrink-0 items-center rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700 tabular-nums">
                       {formatChapterNumber(chapter.order)}
                     </span>
 
@@ -274,11 +274,11 @@ export function HomePage() {
                         Lulus {quiz?.bestPercentage ?? 100}%
                       </span>
                     ) : status === 'in_progress' ? (
-                      <span className="inline-flex shrink-0 items-center rounded-full border border-pink-200 bg-pink-100 px-3 py-1 text-xs font-semibold text-pink-700">
+                      <span className="inline-flex shrink-0 items-center rounded-full border border-blue-200 bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-700">
                         Sedang dipelajari
                       </span>
                     ) : (
-                      <span className="inline-flex shrink-0 items-center rounded-full border border-pink-100 bg-canvas px-3 py-1 text-xs font-semibold text-ink-500">
+                      <span className="inline-flex shrink-0 items-center rounded-full border border-blue-100 bg-canvas px-3 py-1 text-xs font-semibold text-ink-500">
                         Belum dimulai
                       </span>
                     )}
@@ -287,7 +287,7 @@ export function HomePage() {
                   <h3 className="text-lg font-semibold text-ink-900">
                     {chapter.title}
                   </h3>
-                  <p className="mt-1 text-sm font-semibold text-pink-600">
+                  <p className="mt-1 text-sm font-semibold text-blue-600">
                     {chapter.titleEn}
                   </p>
                   <p className="mt-2 text-sm leading-relaxed text-ink-600 text-pretty">
@@ -302,7 +302,7 @@ export function HomePage() {
                   </span>
                   <Icon
                     name="arrow_forward"
-                    className="text-[18px] text-pink-600 transition-transform duration-150 group-hover:translate-x-0.5"
+                    className="text-[18px] text-blue-600 transition-transform duration-150 group-hover:translate-x-0.5"
                   />
                 </div>
               </Link>

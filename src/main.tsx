@@ -29,10 +29,10 @@ createRoot(rootElement).render(
           duration: 3500,
           style: {
             background: '#FFFFFF',
-            color: '#500724',
-            border: '1px solid #FBCFE8',
+            color: '#0F294A',
+            border: '1px solid #BFDBFE',
             borderRadius: '12px',
-            boxShadow: '0 4px 16px rgba(131, 24, 67, 0.12)',
+            boxShadow: '0 4px 16px rgba(30, 58, 95, 0.12)',
           },
         }}
       />

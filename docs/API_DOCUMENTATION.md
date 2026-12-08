@@ -1,5 +1,5 @@
 # Dokumentasi REST API
-# Polkadot — Backend Express API
+# Learn English — Backend Express API
 
 | Atribut | Detail |
 |---|---|
@@ -7,7 +7,7 @@
 | **Runtime** | Express (TypeScript) — lokal via `server/local.ts`, produksi via Vercel Serverless (`api/index.ts`) |
 | **Base URL (Lokal via Proxy Vite)** | `/api` (diteruskan otomatis ke `http://localhost:3001/api`) |
 | **Base URL (Lokal Langsung)** | `http://localhost:3001/api` |
-| **Base URL (Produksi Vercel)** | `https://<domain-vercel>/api` |
+| **Base URL (Produksi Vercel)** | `https://plkdtenglish.vercel.app/api` *(atau `<domain-vercel>/api`)* |
 | **Format Pertukaran Data** | `application/json; charset=utf-8` |
 | **Autentikasi** | Tidak ada (API publik, stateless, tanpa kredensial) |
 | **Validasi Input** | `zod` (`shared/schemas.ts`) |
@@ -22,14 +22,14 @@
 2. **Batas Ukuran Request Body:** `express.json({ limit: '50kb' })`. Payload melebihi 50 KB ditolak dengan `413 Payload Too Large`.
 3. **Middleware Wajib pada `server/app.ts` (berurutan):**
    - `app.disable('x-powered-by')` (tidak mengekspos header Express).
-   - Security headers middleware (`X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`, `Cross-Origin-Resource-Policy: same-origin`).
+   - Security headers middleware (`X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`, `Cross-Origin-Resource-Policy: same-origin`, `Content-Security-Policy: default-src 'none'; frame-ancestors 'none'`).
    - `app.use(express.json({ limit: '50kb' }))`.
    - Route `/api/health`, `/api/chapters*`, dan `/api/verbs`.
-   - 404 fallback khusus API: `app.use('/api', ...)` (**JANGAN** memakai wildcard `app.get('/api/*', ...)` agar aman untuk Express v4 & v5).
+   - 404 fallback khusus API: `app.use('/api', ...)` (**JANGAN** memakai wildcard `app.get('/api/*', ...)` agar aman untuk Express v4 & v5) dengan `Cache-Control: no-store`.
    - Global error handler `(err, req, res, next)` untuk menangkap malformed JSON (`400 INVALID_JSON`), payload terlalu besar (`413 PAYLOAD_TOO_LARGE`), dan error tak terduga (`500 INTERNAL_SERVER_ERROR`) tanpa pernah mengirim stack trace ke client.
 4. **Kebijakan Cache HTTP:**
    - `GET /api/chapters`, `GET /api/chapters/:slug`, dan `GET /api/verbs`: `Cache-Control: public, max-age=300, stale-while-revalidate=3600` (data kurikulum & kamus statis).
-   - `GET /api/health` dan `POST /api/chapters/:slug/check`: `Cache-Control: no-store`.
+   - `GET /api/health`, `POST /api/chapters/:slug/check`, serta respons error `400`/`404`: `Cache-Control: no-store`.
 
 ---
 

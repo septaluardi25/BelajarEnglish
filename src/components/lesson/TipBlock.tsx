@@ -15,13 +15,13 @@ export function TipBlock({ block }: TipBlockProps) {
       className={`flex items-start gap-3 rounded-2xl border p-4 sm:p-5 ${
         isWarning
           ? 'border-warning-border bg-warning-soft text-warning'
-          : 'border-pink-200 bg-pink-50 text-ink-900'
+          : 'border-blue-200 bg-blue-50 text-ink-900'
       }`}
     >
       <Icon
         name={isWarning ? 'warning' : 'info'}
         className={`mt-0.5 shrink-0 text-[22px] ${
-          isWarning ? 'text-warning' : 'text-pink-600'
+          isWarning ? 'text-warning' : 'text-blue-600'
         }`}
       />
       <div className="min-w-0 flex-1">

@@ -16,10 +16,10 @@ export function TableBlock({ block, speechIdPrefix }: TableBlockProps) {
         <p className="text-sm font-semibold text-ink-600">{block.caption}</p>
       ) : null}
 
-      <div className="overflow-x-auto rounded-2xl border border-border bg-surface shadow-[0_2px_6px_rgba(219,39,119,0.05)]">
+      <div className="overflow-x-auto rounded-2xl border border-border bg-surface shadow-[0_2px_6px_rgba(37,99,235,0.05)]">
         <table className="w-full border-collapse text-left">
           <thead>
-            <tr className="border-b border-border bg-pink-100 text-pink-800">
+            <tr className="border-b border-border bg-blue-100 text-blue-800">
               {block.headers.map((header, colIdx) => (
                 <th
                   key={colIdx}

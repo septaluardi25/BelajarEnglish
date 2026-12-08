@@ -38,7 +38,7 @@ export function AppLayout() {
       </main>
       <footer className="hidden border-t border-border bg-surface py-6 text-center text-sm text-ink-500 md:block">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          Polkadot — Belajar Bahasa Inggris dari dasar secara terstruktur.
+          Learn English — Belajar Bahasa Inggris dari dasar secara terstruktur.
         </div>
       </footer>
       {!isDesktop ? <MobileBottomNav /> : null}

@@ -35,13 +35,29 @@ function validateAllChapters(): void {
     '"explanation"',
   ];
 
+  const assertBalancedFormatting = (text: string, ctx: string) => {
+    const boldCount = (text.match(/\*\*/g) ?? []).length;
+    assert.equal(
+      boldCount % 2,
+      0,
+      `Format **bold** tidak berpasangan pada ${ctx}: "${text.slice(0, 60)}"`
+    );
+    const withoutBold = text.replace(/\*\*[^*]*\*\*/g, '');
+    const singleCount = (withoutBold.match(/\*/g) ?? []).length;
+    assert.equal(
+      singleCount % 2,
+      0,
+      `Format *italic* tidak berpasangan pada ${ctx}: "${text.slice(0, 60)}"`
+    );
+  };
+
   ALL_CHAPTERS.forEach((chapter, idx) => {
     const expectedOrder = idx + 1;
 
     // Invariant 1: Lulus ServerChapterSchema.parse
     const parsed = ServerChapterSchema.parse(chapter);
 
-    // Invariant 2 (lanjutan): Urutan order 1..24 tanpa celah/duplikat
+    // Invariant 2 (lanjutan): Urutan order 1..30 tanpa celah/duplikat
     assert.equal(
       parsed.order,
       expectedOrder,
@@ -78,21 +94,12 @@ function validateAllChapters(): void {
       );
       seenLessonIds.add(lesson.id);
 
-      // Invariant 8: Validasi TableBlock (jumlah kolom & rentang audioColumns) & balanced **bold**
-      const assertBalancedBold = (text: string, ctx: string) => {
-        const count = (text.match(/\*\*/g) ?? []).length;
-        assert.equal(
-          count % 2,
-          0,
-          `Format **bold** tidak berpasangan pada ${ctx}: "${text.slice(0, 60)}"`
-        );
-      };
-
+      // Invariant 8: Validasi TableBlock (jumlah kolom, rentang audioColumns) & balanced **bold** / *italic*
       lesson.blocks.forEach((block, blockIdx) => {
         if (block.type === 'paragraph' || block.type === 'tip') {
-          assertBalancedBold(block.text, `${lesson.id}#b${blockIdx}`);
+          assertBalancedFormatting(block.text, `${lesson.id}#b${blockIdx}`);
         } else if (block.type === 'example' && block.note) {
-          assertBalancedBold(block.note, `${lesson.id}#b${blockIdx}.note`);
+          assertBalancedFormatting(block.note, `${lesson.id}#b${blockIdx}.note`);
         }
         if (block.type === 'table') {
           const headerCount = block.headers.length;
@@ -102,6 +109,14 @@ function validateAllChapters(): void {
               headerCount,
               `Tabel ${lesson.id} blok #${blockIdx} baris #${rowIdx}: jumlah kolom (${row.length}) != headers (${headerCount}).`
             );
+            row.forEach((cell, colIdx) => {
+              if (!block.audioColumns.includes(colIdx)) {
+                assertBalancedFormatting(
+                  cell,
+                  `Tabel ${lesson.id}#b${blockIdx}.r${rowIdx}c${colIdx}`
+                );
+              }
+            });
           });
           block.audioColumns.forEach((colIdx) => {
             assert.ok(
@@ -132,18 +147,26 @@ function validateAllChapters(): void {
         `Duplikat question.id global: ${question.id}.`
       );
       seenQuestionIds.add(question.id);
+      assertBalancedFormatting(question.prompt, `${question.id}.prompt`);
+      assertBalancedFormatting(question.explanation, `${question.id}.explanation`);
 
       assert.equal(
         question.type,
         'multiple_choice',
         `Soal ${question.id} harus bertipe multiple_choice.`
       );
-      // Invariant 7: Tepat 4 opsi unik A, B, C, D & correctOptionId valid
+      // Invariant 7: Tepat 4 opsi unik A, B, C, D, teks opsi unik & correctOptionId valid
       const optionIds = question.options.map((o) => o.id);
       assert.deepEqual(
         optionIds,
         ['A', 'B', 'C', 'D'],
         `Soal ${question.id} harus memiliki opsi berurutan A, B, C, D.`
+      );
+      const uniqueOptionTexts = new Set(question.options.map((o) => o.text.trim()));
+      assert.equal(
+        uniqueOptionTexts.size,
+        4,
+        `Soal ${question.id} memiliki opsi jawaban duplikat.`
       );
       assert.ok(
         optionIds.includes(question.correctOptionId),

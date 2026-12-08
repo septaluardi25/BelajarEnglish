@@ -131,7 +131,7 @@ function QuizForm({ chapter, navigation }: QuizFormProps) {
       <header className="flex flex-col gap-3 border-b border-border pb-5">
         <Link
           to={`/bab/${chapter.slug}`}
-          className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-pink-700 transition-colors hover:text-pink-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600"
+          className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-blue-700 transition-colors hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
         >
           <Icon name="arrow_back" className="text-[18px]" />
           <span>Kembali ke Materi Bab {chapter.order}</span>
@@ -139,7 +139,7 @@ function QuizForm({ chapter, navigation }: QuizFormProps) {
 
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-sm font-semibold text-pink-600">
+            <p className="text-sm font-semibold text-blue-600">
               {chapter.titleEn}
             </p>
             <h1 className="mt-0.5 text-2xl font-extrabold text-ink-900 sm:text-[30px]">
@@ -147,7 +147,7 @@ function QuizForm({ chapter, navigation }: QuizFormProps) {
             </h1>
           </div>
 
-          <span className="inline-flex items-center rounded-full border border-pink-200 bg-pink-50 px-3.5 py-1 text-xs font-semibold text-pink-700 tabular-nums">
+          <span className="inline-flex items-center rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-xs font-semibold text-blue-700 tabular-nums">
             {multipleChoiceQuestions.length} Soal Pilihan Ganda
           </span>
         </div>
@@ -205,7 +205,7 @@ function QuizForm({ chapter, navigation }: QuizFormProps) {
             <button
               type="submit"
               disabled={checkQuizMutation.isPending}
-              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-pink-600 px-6 py-3 text-base font-semibold text-white shadow-[0_4px_12px_rgba(219,39,119,0.24)] transition-colors hover:bg-pink-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-base font-semibold text-white shadow-[0_4px_12px_rgba(37,99,235,0.24)] transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-60"
             >
               <Icon name="task_alt" className="text-[20px]" />
               <span>
@@ -219,7 +219,7 @@ function QuizForm({ chapter, navigation }: QuizFormProps) {
               <button
                 type="button"
                 onClick={handleRetry}
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-pink-200 bg-surface px-5 py-2.5 text-sm font-semibold text-ink-900 transition-colors hover:border-pink-600 hover:bg-pink-50"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-blue-200 bg-surface px-5 py-2.5 text-sm font-semibold text-ink-900 transition-colors hover:border-blue-600 hover:bg-blue-50"
               >
                 <Icon name="replay" className="text-[18px]" />
                 <span>Coba Lagi</span>
@@ -227,7 +227,7 @@ function QuizForm({ chapter, navigation }: QuizFormProps) {
               {navigation.next ? (
                 <Link
                   to={`/bab/${navigation.next.slug}`}
-                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-pink-600 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-pink-700"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
                 >
                   <span>
                     Lanjut ke Bab {navigation.next.order}:{' '}

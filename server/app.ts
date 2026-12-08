@@ -44,6 +44,7 @@ app.use('/api/chapters', chaptersRouter);
 app.use('/api/verbs', verbsRouter);
 
 app.use('/api', (_req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
   res.status(404).json({
     error: {
       code: 'NOT_FOUND',
@@ -59,6 +60,7 @@ app.use(
     res: Response,
     _next: NextFunction
   ) => {
+    res.setHeader('Cache-Control', 'no-store');
     if (err.type === 'entity.too.large' || err.status === 413) {
       res.status(413).json({
         error: {

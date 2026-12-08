@@ -23,6 +23,7 @@ chaptersRouter.get('/:slug', (req, res) => {
   const chapter = getServerChapterBySlug(slug);
 
   if (!chapter) {
+    res.setHeader('Cache-Control', 'no-store');
     res.status(404).json({
       error: {
         code: 'CHAPTER_NOT_FOUND',
@@ -46,6 +47,7 @@ chaptersRouter.post('/:slug/check', (req, res) => {
   const chapter = getServerChapterBySlug(slug);
 
   if (!chapter) {
+    res.setHeader('Cache-Control', 'no-store');
     res.status(404).json({
       error: {
         code: 'CHAPTER_NOT_FOUND',
